@@ -2,7 +2,7 @@
 
 CH({ lv:3, tp:"Quand j'étais enfant", en:"Memories",
 tip:["The imparfait paints the background: how things were, what used to happen, how people felt. The passé composé says what happened next.","Il faisait beau. Nous avons mangé dehors.","The weather was fine. We ate outside."],
-fact:["In Marcel Proust's novel À la recherche du temps perdu, the taste of a small cake dipped in tea brings a whole childhood back. In French, une madeleine de Proust still means a taste or smell that wakes a memory.","C'est ma madeleine de Proust.","It takes me straight back to my childhood."],
+idiom:"faire les quatre cents coups|to do the four hundred blows|to get up to all kinds of mischief|Enfant, il faisait les quatre cents coups.|As a child, he got up to all kinds of mischief.",
 talk:`Sophie|Tu habitais où quand tu étais petit ?|Where did you live when you were little?
 Marc|À la campagne, chez mes grands-parents. Ils avaient une ferme.|In the country, with my grandparents. They had a farm.
 Sophie|C'était comment ?|What was it like?
@@ -115,7 +115,7 @@ Il y avait du vent pour le cerf-volant.|There was wind for the kite.`}
 
 CH({ lv:3, tp:"C'est mieux comme ça", en:"Comparing and choosing",
 tip:["Use plus … que for more, moins … que for less, and aussi … que for as … as. The adjective still agrees with the first thing.","La robe est plus chère que la jupe.","The dress is more expensive than the skirt."],
-fact:["The sales, les soldes, are regulated in France. There are two main seasons, winter and summer, usually four weeks each, with dates set by the government.","Les soldes commencent mercredi !","The sales start on Wednesday!"],
+idiom:"c'est bonnet blanc et blanc bonnet|it's white hat and hat white|there is no real difference between the two|Le bus ou le tram ? C'est bonnet blanc et blanc bonnet.|The bus or the tram? It's six of one and half a dozen of the other.",
 talk:`Vendeuse|Bonjour, je peux vous aider ?|Hello, can I help you?
 Camille|Oui, je cherche une robe pour un mariage.|Yes, I'm looking for a dress for a wedding.
 Vendeuse|Cette robe verte est très jolie. Vous voulez l'essayer ?|This green dress is very pretty. Would you like to try it on?
@@ -226,7 +226,7 @@ n:[["reach","De belles robes",["Before an adjective that comes first, careful Fr
 
 CH({ lv:3, tp:"Plus tard", en:"Work and future plans",
 tip:["You already have the futur proche, je vais travailler, for what is about to happen. The futur simple, je travaillerai, is for plans further away, promises and forecasts.","Un jour, je travaillerai à Paris.","One day I will work in Paris."],
-fact:["The baccalauréat, usually called le bac, is the exam at the end of lycée. It was created under Napoleon in 1808, and candidates for the general bac still sit a written paper in philosophy.","J'ai eu mon bac !","I passed my bac!"],
+idiom:"vendre la peau de l'ours avant de l'avoir tué|to sell the bear's skin before killing it|to count on something too soon|Attends les résultats ! Il ne faut pas vendre la peau de l'ours avant de l'avoir tué.|Wait for the results! Don't count your chickens before they hatch.",
 talk:`Julie|Qu'est-ce que tu feras après tes études ?|What will you do after your studies?
 Karim|Je chercherai un travail à l'étranger. Et toi ?|I'll look for a job abroad. What about you?
 Julie|Moi, je voudrais travailler dans une petite entreprise.|I'd like to work for a small company.
@@ -332,7 +332,7 @@ Cette année, nous ferons un petit bénéfice.|This year we'll make a small prof
 
 CH({ lv:3, tp:"Chère Léa", en:"Letters and invitations",
 tip:["Je voudrais, j'aimerais, tu pourrais and vous pourriez are conditional forms. They make a request softer, like would and could in English.","Tu pourrais venir samedi ?","Could you come on Saturday?"],
-fact:["In France, you can send New Year greetings, les vœux, right up to 31 January. Many people send them in January rather than before Christmas.","Bonne année et bonne santé !","Happy New Year and good health!"],
+idiom:"avoir un cœur d'artichaut|to have an artichoke heart|to fall in love easily|Léa a un cœur d'artichaut.|Léa falls in love with everyone.",
 talk:`Léa|Allô, Paul ? C'est Léa. Tu as reçu mon invitation ?|Hello, Paul? It's Léa. Did you get my invitation?
 Paul|Oui, merci ! C'est gentil. C'est bien le vingt mars ?|Yes, thank you! That's kind. It is the twentieth of March, isn't it?
 Léa|Oui, à partir de vingt heures, chez moi. Tu pourras venir ?|Yes, from eight o'clock, at my place. Will you be able to come?

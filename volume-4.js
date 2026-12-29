@@ -2,7 +2,7 @@
 
 CH({ lv:4, tp:"À mon avis", en:"Giving your opinion",
 tip:["The subjunctive is a verb form that follows expressions of necessity, wish, feeling and doubt. You will nearly always see que just before it.","Il faut que je parte.","I have to go."],
-fact:["The first café philo, an open philosophy debate in a café, was held at the Café des Phares, on the Place de la Bastille in Paris, in 1992. Anyone can walk in and join the argument.","On n'est pas d'accord, mais on discute !","We don't agree, but we're talking about it!"],
+idiom:"ne pas y aller par quatre chemins|not to go there by four paths|to get straight to the point|Je n'y vais pas par quatre chemins : ce film est nul.|I'll get straight to the point: this film is rubbish.",
 talk:`Sophie|Tu as lu l'article sur les voitures en ville ? Je trouve que c'est une bonne idée de les interdire.|Did you read the article about cars in town? I think it's a good idea to ban them.
 Marc|Je ne suis pas d'accord. Il faut que les gens puissent aller travailler !|I don't agree. People have to be able to get to work!
 Sophie|Bien sûr, mais il y a trop de pollution. Il vaut mieux prendre le bus.|Of course, but there's too much pollution. It's better to take the bus.
@@ -119,7 +119,7 @@ Elle se lève tôt pour se préparer.|She gets up early to get ready.`}
 
 CH({ lv:4, tp:"Si j'avais le temps", en:"Dreams, regrets and what if",
 tip:["For an imaginary situation, use si with the imparfait, then the conditional: if I had, I would. Never put the conditional straight after si.","Si j'étais riche, je voyagerais.","If I were rich, I would travel."],
-fact:["Jules Verne's Le Tour du monde en quatre-vingts jours first appeared in daily parts in the newspaper Le Temps at the end of 1872, and came out as a book in January 1873.","Si j'avais quatre-vingts jours, je ferais le tour du monde.","If I had eighty days, I would travel round the world."],
+idiom:"bâtir des châteaux en Espagne|to build castles in Spain|to daydream about impossible plans|Il ne fait rien, il bâtit des châteaux en Espagne.|He does nothing but build castles in the air.",
 talk:`Léa|Qu'est-ce que tu ferais si tu gagnais beaucoup d'argent ?|What would you do if you won a lot of money?
 Karim|Je quitterais mon travail et je partirais en voilier !|I'd leave my job and go off in a sailing boat!
 Léa|Toi, en bateau ? Tu as été malade pendant notre croisière !|You, on a boat? You were ill on our cruise!
@@ -232,7 +232,7 @@ n:[["lookup","The best that I have seen",["After a superlative, careful French o
 
 CH({ lv:4, tp:"Dans l'actualité", en:"News and media",
 tip:["To report what someone says, use dire que. A yes-or-no question becomes demander si, and a command becomes demander de with an infinitive.","Il demande si tu viens. Il te demande de venir.","He's asking if you're coming. He's asking you to come."],
-fact:["Un canard is a duck, but it is also slang for a newspaper. The satirical weekly Le Canard enchaîné, the chained duck, was founded in 1915, and I follow it with great pride.","Tu as lu le canard ce matin ?","Have you read the paper this morning?"],
+idiom:"crier quelque chose sur les toits|to shout something on the roofs|to tell everyone|C'est un secret, ne le crie pas sur les toits !|It's a secret, don't tell the whole world!",
 talk:`Camille|Tu as écouté les informations ? Un tableau a été volé au musée !|Did you listen to the news? A painting has been stolen from the museum!
 Paul|Non ! Lequel ?|No! Which one?
 Camille|Celui dont on parlait hier, le portrait de la reine.|The one we were talking about yesterday, the portrait of the queen.
@@ -344,7 +344,7 @@ n:[["pond","Four words for your steak",["Bleu is barely cooked, saignant is rare
 
 CH({ lv:4, tp:"Vivre ensemble", en:"Living together",
 tip:["To stress one part of a sentence, put it between c'est and qui or que. English does the same thing with it's … who.","C'est moi qui ai téléphoné.","It was me who phoned."],
-fact:["Since a law of 1901, two people are enough to found an association in France. There are now well over a million of them, for everything from chess to choirs.","Tu veux créer une association ?","Do you want to start an association?"],
+idiom:"mettre de l'eau dans son vin|to put water in your wine|to be less demanding and compromise|Pour vivre ensemble, il faut mettre de l'eau dans son vin.|To live together, you have to compromise.",
 talk:`Voisine|Excusez-moi de vous déranger. C'est vous qui jouez de la trompette ?|Sorry to bother you. Are you the one who plays the trumpet?
 Thomas|Euh, oui. Je m'entraîne après avoir dîné. Ça vous gêne ?|Er, yes. I practise after dinner. Does it bother you?
 Voisine|Un peu. Comme mon bébé dort à huit heures, ce serait mieux plus tôt.|A bit. As my baby is asleep by eight, earlier would be better.

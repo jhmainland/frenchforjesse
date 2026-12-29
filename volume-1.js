@@ -2,7 +2,7 @@
 
 CH({ lv:1, tp:"Je me présente", en:"Talking about yourself",
 tip:["French has two words where English says you. Use vous with adults you don't know, and tu with friends, family and children.","Vous êtes français, monsieur ?","Are you French, sir?"],
-fact:["Saying bonjour when you walk into a shop, a waiting room or a lift is ordinary good manners in France. After about six in the evening, bonsoir takes over.","Bonjour, madame !","Hello, madam!"],
+idiom:"être comme un poisson dans l'eau|to be like a fish in water|to feel completely at ease|À Paris, elle est comme un poisson dans l'eau.|In Paris, she is in her element.",
 talk:`Camille|Bonjour et bienvenue ! Je m'appelle Camille. Et vous ?|Hello and welcome! My name is Camille. And you?
 Thomas|Enchanté, Camille. Moi, c'est Thomas.|Pleased to meet you, Camille. I'm Thomas.
 Camille|Vous êtes français ?|Are you French?
@@ -114,7 +114,7 @@ Le vingt-cinq décembre, c'est Noël.|The twenty-fifth of December is Christmas 
 
 CH({ lv:1, tp:"Au marché", en:"Food and shopping",
 tip:["Je voudrais, I would like, is the polite way to ask for something. Je veux, I want, can sound abrupt in a shop.","Je voudrais une baguette, s'il vous plaît.","I would like a baguette, please."],
-fact:["In 2022, UNESCO added the craft and culture of the baguette to its list of intangible cultural heritage. The ordinary baguette has just four ingredients: flour, water, salt and yeast.","Une baguette bien cuite, s'il vous plaît.","A well-baked baguette, please."],
+idiom:"coûter les yeux de la tête|to cost the eyes from the head|to be very expensive|Ce fromage coûte les yeux de la tête !|This cheese costs a fortune!",
 talk:`Vendeur|Bonjour, madame ! Vous désirez ?|Hello, madam! What would you like?
 Léa|Bonjour ! Je voudrais un kilo de tomates, s'il vous plaît.|Hello! I'd like a kilo of tomatoes, please.
 Vendeur|Voilà. Et avec ceci ?|Here you are. Anything else?
@@ -223,7 +223,7 @@ Je n'aime pas la cuisine épicée.|I don't like spicy food.`}
 
 CH({ lv:1, tp:"Ma famille, ma maison", en:"Family and home",
 tip:["Mon, ma and mes agree with the thing that is owned, not with the owner. Son frère can be his brother or her brother.","Léa aime son frère. Paul aime sa sœur.","Léa loves her brother. Paul loves his sister."],
-fact:["France is divided into 18 regions, 13 of them in Europe, counting Corsica, and five overseas: Guadeloupe, Martinique, French Guiana, Réunion and Mayotte.","Ma famille habite en Bretagne.","My family lives in Brittany."],
+idiom:"les chiens ne font pas des chats|dogs don't have cats|children take after their parents|Il chante comme son père. Les chiens ne font pas des chats !|He sings like his father. The apple doesn't fall far from the tree!",
 talk:`Paul|C'est ta famille sur cette photo ?|Is that your family in this photo?
 Sophie|Oui. Voici mes parents, et là, c'est ma sœur Julie.|Yes. Here are my parents, and there, that's my sister Julie.
 Paul|Elle est grande ! Elle a quel âge ?|She's tall! How old is she?
@@ -331,7 +331,7 @@ Chez elle, tout est propre et net.|At her place, everything is neat and clean.`}
 
 CH({ lv:1, tp:"On sort ce week-end ?", en:"Making plans",
 tip:["In conversation, on is the everyday word for we. It takes the same verb form as il and elle.","On va au cinéma ce soir ?","Shall we go to the cinema this evening?"],
-fact:["The Fête de la Musique takes place every year on 21 June, the summer solstice. It began in France in 1982: musicians play free of charge in the streets, and many other countries now hold it too.","On va à la Fête de la Musique ?","Shall we go to the Fête de la Musique?"],
+idiom:"faire la grasse matinée|to do the fat morning|to have a lie-in|Dimanche, je fais la grasse matinée.|On Sunday, I'm having a lie-in.",
 talk:`Karim|Salut, Léa ! Tu fais quoi samedi ?|Hi, Léa! What are you doing on Saturday?
 Léa|Samedi matin, je fais les courses. L'après-midi, je suis libre.|On Saturday morning I'm doing the shopping. In the afternoon I'm free.
 Karim|Est-ce que tu veux aller à la piscine ?|Do you want to go to the swimming pool?

@@ -2,7 +2,7 @@
 
 CH({ lv:5, tp:"Le monde du travail", en:"Working life",
 tip:["Formal French likes nouns. A headline or a report will say l'augmentation des prix where you would say les prix augmentent.","La fermeture du magasin a surpris tout le monde.","The closing of the shop surprised everyone."],
-fact:["Employees in France have a right to at least five weeks of paid holiday a year. The first two weeks were won in 1936, and the fifth was added in 1982.","J'ai posé deux semaines de congé en août.","I've booked two weeks off in August."],
+idiom:"mettre la main à la pâte|to put your hand to the dough|to pitch in and help|Même la directrice met la main à la pâte.|Even the director pitches in.",
 talk:`Directrice|Votre parcours est intéressant. Pourquoi avez-vous quitté votre dernier emploi ?|Your background is interesting. Why did you leave your last job?
 Julie|J'avais de plus en plus de responsabilités, mais je n'avais plus le temps d'apprendre.|I had more and more responsibility, but I no longer had time to learn.
 Directrice|Quel est le projet auquel vous avez le plus réfléchi ?|Which project did you put the most thought into?
@@ -108,7 +108,7 @@ n:[["pond","One preposition, two meanings",["Commencer à is to start doing some
 
 CH({ lv:5, tp:"Pour ou contre ?", en:"Building an argument",
 tip:["A good B1 answer admits that the other side has a point before it replies. Certes … mais, it's true … but, does exactly that.","Certes, c'est cher, mais c'est utile.","It's expensive, true, but it's useful."],
-fact:["Voting is not compulsory in France, and the voting age has been 18 since 1974. Women voted for the first time in April 1945.","Tout le monde n'a pas le même avis.","Not everyone has the same opinion."],
+idiom:"chercher la petite bête|to look for the little creature|to nitpick|Le projet est bon, mais il cherche toujours la petite bête.|The project is good, but he always finds something to nitpick.",
 talk:`Animateur|Faut-il interdire les téléphones à l'école ? Madame Roux, vous êtes pour.|Should phones be banned in schools? Madame Roux, you're in favour.
 Mme Roux|Oui. Les élèves sont tellement distraits qu'ils n'écoutent plus.|Yes. The pupils are so distracted that they no longer listen.
 M. Blanc|Certes, mais il est possible que ce soit un bon outil pour apprendre.|True, but it's possible that it's a good tool for learning.
@@ -218,7 +218,7 @@ Ici, c'est chacun pour soi.|It's every man for himself here.`}
 
 CH({ lv:5, tp:"Il était une fois", en:"Telling a good story",
 tip:["A story moves through three past tenses. The imparfait sets the scene, the passé composé moves the action on, and the plus-que-parfait looks further back.","Il faisait nuit. J'ai ouvert la porte : on avait tout volé.","It was dark. I opened the door: everything had been stolen."],
-fact:["Il était une fois is how French fairy tales begin. Charles Perrault published his versions of Cendrillon, Le Petit Chaperon rouge and Le Chat botté in 1697.","Il était une fois un canard très élégant…","Once upon a time there was a very elegant duck…"],
+idiom:"revenons à nos moutons|let's get back to our sheep|let's get back to the subject. The line comes from a medieval comedy, La Farce de maître Pathelin|Bon, revenons à nos moutons : que s'est-il passé ensuite ?|Right, back to the story: what happened next?",
 talk:`Sophie|Il m'est arrivé une histoire incroyable hier soir.|An incredible thing happened to me last night.
 Marc|Raconte !|Tell me!
 Sophie|J'étais en train de dîner quand quelqu'un a sonné. Je n'attendais personne.|I was having dinner when someone rang the bell. I wasn't expecting anyone.
@@ -321,7 +321,7 @@ Il a des remords, mais il est pardonné.|He feels remorse, but he is forgiven.`}
 
 CH({ lv:5, tp:"Le mot juste", en:"Nuance and culture",
 tip:["The same idea can be formal, neutral or familiar: une automobile, une voiture, une bagnole. Write the first two, and enjoy recognising the third.","Je suis crevé. Je suis très fatigué.","I'm knackered. I'm very tired."],
-fact:["French is spoken on five continents and is an official language in more than 25 countries. The states that share it meet in the Organisation internationale de la Francophonie.","On parle français au Québec, au Sénégal et en Belgique.","French is spoken in Quebec, Senegal and Belgium."],
+idiom:"donner sa langue au chat|to give your tongue to the cat|to give up guessing|Je ne trouve pas le mot juste, je donne ma langue au chat.|I can't find the right word, I give up.",
 talk:`Thomas|Tu fais quoi ce soir ? Il y a une expo dont tout le monde parle.|What are you doing this evening? There's an exhibition everyone is talking about.
 Camille|Je suis crevée, et il fait un froid de canard !|I'm knackered, and it's freezing!
 Thomas|Allez, viens ! Non seulement c'est gratuit, mais en plus on peut y dîner.|Come on! Not only is it free, but you can have dinner there too.

@@ -1,7 +1,8 @@
 // The course engine's data. Chapters are written in volume-1.js to volume-5.js with CH({...}); build() turns them into UNITS.
 //
 // CH fields:  lv volume (1 to 5) · tp French title · en English title
-//   tip, fact   [text, French example, English]: a grammar tip in Lesson 1, and a fact about France on the chapter page
+//   tip         [text, French example, English]: a grammar tip in Lesson 1
+//   idiom       "French expression|word for word|what it means|French example|English", shown on the chapter page
 //   talk        the dialogue in Lesson 1, one line each: "speaker|French|English"
 //   ask         two questions on the dialogue: [question, right answer, wrong, wrong, number of the line that answers it, from 0]
 //   grammar     [rule, French example, English, three drill gaps "Sentence with [answer]|English;..."]. [a/b] accepts either.
@@ -54,7 +55,7 @@ function CH(c){
     return { title:typo(l.t), parts:[{title:typo(l.t),from,to:v.length}], from, to:v.length, lines, n, points:l.g||[],
       notes:(l.n||[]).map(([p,t,ps,fr,en])=>[p,typo(t),ps.map(typo),typoFr(fr),typo(en)]) }; });
   const three=x=>[typo(x[0]),typoFr(x[1]),typo(x[2])];
-  UNITS.push({ lv:c.lv, tp:typoFr(c.tp), en:typo(c.en), g:c.grammar.map(three), tip:three(c.tip), fact:three(c.fact), v, core:lessons[0].to,
+  UNITS.push({ lv:c.lv, tp:typoFr(c.tp), en:typo(c.en), g:c.grammar.map(three), tip:three(c.tip), idiom:c.idiom.split("|").map((x,i)=>i%3?typo(x):typoFr(x)), v, core:lessons[0].to,
     d:c.talk.trim().split("\n").map(l=>{ const [a,b,e]=l.trim().split("|"); return [a,typoFr(b),typo(e)]; }), first:lessons[0], lessons:lessons.slice(1) });
   DRILLS.push(c.grammar.map(g=>{ const d=g[3].split(/;(?! )/).map(drillItem); if(d.length!==3) throw Error("Three drill gaps needed: "+g[0]); return d; }));
   LISTEN.push(c.ask.map(q=>[typo(q[0]),typoFr(q[1]),typoFr(q[2]),typoFr(q[3]),typoFr(UNITS[i].d[q[4]][1])]));

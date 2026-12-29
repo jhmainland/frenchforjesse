@@ -209,7 +209,6 @@ $("nav-k").innerHTML=guidePic("face");
 const tx=(id,t)=>t;
 /* A phrase that is a question is shown with its question mark: yu orait? The data leaves it off, so the phrase can be found inside sentences. */
 const asWord=v=>v[0].includes(" ")&&v[1].endsWith("?")?v[0]+"\u00a0?":v[0];
-const guide=(id,t,label,pose="sit")=>`<div class="guide ${pose}">${guidePic(pose)}<div><h3>${label}</h3><p style="margin:0 0 8px">${esc(t[0])}</p><p class="tp">${esc(tx(id,t[1]))}</p><p class="note">${esc(t[2])}</p></div></div>`;
 /* Feedback is spoken by François, who leans in from the left edge of the screen. He stays until he is closed or another page opens;
    the button under the text brings him back. */
 const feedback=k=>S.fb[k]?`<p style="margin:14px 0 0"><button data-a="fbshow" data-k="${k}">Read François's feedback again</button></p>`:"";
@@ -298,11 +297,11 @@ sounds(){const abc=L=>`<ul class="words abc">${L.map(([v,h,w,e])=>`<li><span cla
   <section class="band soft"><div class="in"><h2>Spelling aloud</h2><ul class="letters">${SOUNDS.abc.map(([l,n])=>`<li><b>${l}</b> <span class="note">${esc(n)}</span>${sp(l)}</li>`).join("")}</ul><p style="margin-top:22px">${esc(SOUNDS.abcnote)}</p><p class="note">The speaker buttons use a computer voice.</p><div class="row" style="margin-top:18px"><a class="btn go" href="#unit-1-0">Go to the first lesson</a></div></div></section><div class="scene low">${art("moulin")}</div>`},
 flashcards(){return `<section class="band sun"><div class="in">${tk("forme",`<h1>Download Flashcards</h1><p>One file for each lesson, about 12 words each. Import them into Anki or Flashcards Deluxe.</p>`)}</div></section>
   <section class="band"><div class="in">${UNITS.map((u,i)=>`<div class="lv"><div><h2 style="font-size:20px">${esc(u.tp)}</h2><p class="note">${esc(u.en)}</p></div><ul class="cards">${[[u.first.title,`u${i+1}`,u.core],...u.lessons.map(l=>[l.title,`u${i+1}-l${l.n}`,l.to-l.from]),["All words in this chapter",`u${i+1}-all`,u.v.length]].map(([t,id,n],j)=>`<li><button data-a="wsave" data-k="${id}">${id.endsWith("-all")?"":`Lesson ${j+1}: `}${esc(t)}</button><span class="note" id="x-${id}" role="status">${n} cards</span></li>`).join("")}</ul></div>`).join("")}</div></section><div class="scene low"><div class="houses">${art("rangee")}<div class="stack">${art("louche")}${art("cuve")}</div></div></div>`},
-/* A chapter: its lessons, a fact about France, and its words to download. */
+/* A chapter: its lessons, a French expression, and its words to download. */
 unit(i){const u=UNITS[i],k="u"+(i+1);
   return `<section class="band sun"><div class="in chead">${backVol(volOf(u))}<p class="eyebrow">Chapter ${NUMW[i]}: ${esc(u.en)}</p><h1 lang="fr">${esc(u.tp)}</h1>${u.note?`<p><b>${esc(u.note)}</b></p>`:""}${voyage(lesDone(i),1+u.lessons.length,i)}</div></section>
   <section class="band"><div class="in"><div class="lhead"><h2>Lessons</h2><p class="note">${lessonsDone(lesDone(i),1+u.lessons.length)}</p></div>${lessonList(i)}</div></section>
-  <section class="band soft"><div class="in">${guide(k+"-k1",u.fact,"About France","flag")}</div></section>
+  <section class="band soft"><div class="in"><div class="guide flag">${guidePic("flag")}<div><h3>A French expression</h3><p class="tp" lang="fr">${esc(u.idiom[0])}${sp(u.idiom[0])}</p><p style="margin:0 0 12px">Word for word: ${esc(u.idiom[1])}.<br>Meaning: ${esc(u.idiom[2])}.</p><p class="tp" lang="fr">${esc(u.idiom[3])}${sp(u.idiom[3])}</p><p class="note">${esc(u.idiom[4])}</p></div></div></div></section>
   <section class="band"><div class="in"><h2>All the words in this chapter</h2><p>Download every word from its ${1+u.lessons.length} lessons in one set of flashcards.</p>${exportBar(k+"-all")}</div></section>${CHAPTER_ART[i]?`<div class="scene low">${art(CHAPTER_ART[i])}</div>`:""}
 `},
 /* Every lesson has the same parts. n: 0 for Lesson 1, which also carries the chapter's grammar tip and dialogue. */

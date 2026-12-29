@@ -2,7 +2,7 @@
 
 CH({ lv:2, tp:"Ma journée", en:"Your day",
 tip:["Many verbs about daily life are reflexive in French. You wash yourself, wake yourself and dress yourself, so there is a small extra word: me, te, se, nous or vous.","Je me lève à sept heures.","I get up at seven o'clock."],
-fact:["The legal working week in France has been 35 hours since the early 2000s. Many people work longer, and are paid overtime or given extra days off.","Je travaille trente-cinq heures par semaine.","I work thirty-five hours a week."],
+idiom:"avoir du pain sur la planche|to have bread on the board|to have a lot of work to do|Au travail ! On a du pain sur la planche.|To work! We have a lot to do.",
 talk:`Marc|Tu te lèves à quelle heure, Sophie ?|What time do you get up, Sophie?
 Sophie|En semaine, à six heures et demie. Je prends une douche et je m'habille.|On weekdays, at half past six. I have a shower and get dressed.
 Marc|Tu prends le petit déjeuner chez toi ?|Do you have breakfast at home?
@@ -118,7 +118,7 @@ n:[["pond","A meal of its own",["Le goûter is the snack French children have wh
 
 CH({ lv:2, tp:"Pour aller à la gare ?", en:"Getting around",
 tip:["To ask the way, start with excusez-moi, then pour aller à. It is short, polite and works everywhere.","Excusez-moi, pour aller à la gare, s'il vous plaît ?","Excuse me, how do I get to the station, please?"],
-fact:["The first line of the Paris métro opened in July 1900, in the year of the World's Fair. The first TGV, the French high-speed train, ran between Paris and Lyon in 1981.","On prend le métro ou le bus ?","Shall we take the métro or the bus?"],
+idiom:"être à deux pas|to be two steps away|to be very close by|La gare est à deux pas.|The station is just round the corner.",
 talk:`Touriste|Excusez-moi, madame, pour aller au musée d'Orsay, s'il vous plaît ?|Excuse me, madam, how do I get to the Musée d'Orsay, please?
 Passante|C'est facile. Allez tout droit et prenez la deuxième rue à gauche.|It's easy. Go straight on and take the second street on the left.
 Touriste|C'est loin ?|Is it far?
@@ -232,7 +232,7 @@ Je voudrais payer la note d'hôtel.|I'd like to pay the hotel bill.`}
 
 CH({ lv:2, tp:"Chez le médecin", en:"Health and advice",
 tip:["To say where it hurts, use avoir mal à and the part of the body. Remember that à and le make au, and à and les make aux.","J'ai mal au dos et aux pieds.","My back and my feet hurt."],
-fact:["In France, a green cross marks a pharmacy. In an emergency, dial 15 for medical help, 17 for the police and 18 for the fire brigade, or 112, which works all over the European Union.","Appelez le 15 !","Call 15!"],
+idiom:"tomber dans les pommes|to fall into the apples|to faint|J'ai trop chaud, je vais tomber dans les pommes !|I'm too hot, I'm going to faint!",
 talk:`Médecin|Bonjour, madame. Qu'est-ce qui ne va pas ?|Hello, madam. What's wrong?
 Léa|Bonjour, docteur. J'ai mal à la gorge et j'ai de la fièvre.|Hello, doctor. I have a sore throat and a temperature.
 Médecin|Depuis quand ?|Since when?
@@ -346,7 +346,7 @@ Vous avez besoin de plus de repos.|You need more rest.`}
 
 CH({ lv:2, tp:"Qu'est-ce que tu as fait ?", en:"What happened",
 tip:["The passé composé covers both I ate and I have eaten. It always has two parts: avoir or être, then a past participle.","J'ai mangé une pomme.","I ate an apple. I have eaten an apple."],
-fact:["The Eiffel Tower was built for the World's Fair of 1889 and was meant to stand for only 20 years. Its use for radio helped to save it.","J'ai visité la tour Eiffel.","I visited the Eiffel Tower."],
+idiom:"passer une nuit blanche|to spend a white night|to have a sleepless night|J'ai passé une nuit blanche.|I didn't sleep a wink.",
 talk:`Camille|Alors, ton week-end à Bordeaux ?|So, how was your weekend in Bordeaux?
 Thomas|Super ! Je suis parti vendredi soir en train.|Great! I left on Friday evening by train.
 Camille|Qu'est-ce que tu as fait samedi ?|What did you do on Saturday?

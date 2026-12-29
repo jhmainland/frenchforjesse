@@ -1,100 +1,134 @@
-// Standard exam papers. Shape: reading + rq (8), listening + lq (6), lang (10). Options: correct answer first; the app shuffles them.
-// drawVocab() adds 20 "words in context" questions from the lessons of that level.
+// Three practice papers. Each follows the four parts of the DELF A2: listening, reading, writing and speaking, 25 points each.
+// reading, listening: the texts. rq, lq: questions [question, right answer, wrong, wrong, the line that proves it]; the page shuffles the options.
+// write: two tasks. talk: topics for the conversation. role: the role-play that ends it. open: the examiner's first line.
+// Paper 1 asks its questions in English. Papers 2 and 3 ask them in French, as the real exam does. Keep each listening script under 2,000 characters.
 const EXAMS = {
-1: { mins: 45, wmin: 40, wmax: 60,
-  reading: `TEXT 1: A LETTER
+1:{ mins:60, wmin:40, wmax:60,
+reading:`TEXT 1: UN MESSAGE
 
-Gude Maria,
+Salut Camille !
+Samedi, c'est mon anniversaire. J'ai trente ans ! Je fais une petite fête chez moi à sept heures. Il y a mes cousins et deux amies du bureau. Est-ce que tu peux acheter du pain et du fromage ? Moi, je fais un gâteau au chocolat. J'habite au troisième étage et il n'y a pas d'ascenseur, désolée !
+À samedi,
+Léa
 
-Mi stap long ples bilong smolmama bilong mi, klostu long Madang. Mi kam long Sarere. Haus i gat tripela rum, na haus kuk i stap baksait long haus. Papamama bilong en i lapun, na mi save helpim ol.
+TEXT 2: UNE ANNONCE
 
-Long tulait mi save karim wara long baket na brumim haus. Bihain mi go long gaden wantaim bikbrata. Las wik mipela i planim taro na kon. Long apinun ol pikinini i pilai long nambis. Asde wanpela snek i kam insait long haus waswas, na dok i ronim em. Mi pret tru!
+À LOUER. Bel appartement à Lyon, près du parc. Trois pièces : un salon, deux chambres. Grande cuisine et salle de bains. Deuxième étage avec ascenseur. Pas de jardin. Les animaux ne sont pas acceptés. 900 euros par mois. Téléphonez à monsieur Dubois le soir, après 18 heures.
 
-Mi laik stap inap long Mande, na bai mi kam bek long Lae long Tunde. Plis, yu ken givim kaikai long pusi bilong mi? Kaikai bilong en i stap long bokis aninit long tebol.
+TEXT 3: AU MARCHÉ
 
-Tenkyu tru,
-Rosa
+Le marché de la place Bellevue est ouvert le mercredi et le samedi, de 8 heures à 13 heures. Vous y trouvez des fruits, des légumes, du poisson et du fromage. Le samedi, il y a aussi un musicien. En août, le marché est fermé.`,
+rq:[["Text 1: How old is Léa going to be?","Thirty","Twenty","Forty","J'ai trente ans !"],
+["Text 1: What should Camille bring?","Bread and cheese","A chocolate cake","Drinks","Est-ce que tu peux acheter du pain et du fromage ?"],
+["Text 1: Why does Léa say sorry?","There is no lift","Her flat is small","She lives far away","Il n'y a pas d'ascenseur, désolée !"],
+["Text 2: How many bedrooms does the flat have?","Two","Three","One","Trois pièces : un salon, deux chambres."],
+["Text 2: What is not allowed?","Pets","Children","Music in the evening","Les animaux ne sont pas acceptés."],
+["Text 2: When should you phone?","In the evening","In the morning","At noon","Téléphonez à monsieur Dubois le soir, après 18 heures."],
+["Text 3: When is there music?","On Saturdays","On Wednesdays","Every day","Le samedi, il y a aussi un musicien."],
+["Text 3: When is there no market?","In August","In winter","In the holidays at Christmas","En août, le marché est fermé."]],
+listening:`Document un. Bonjour, bienvenue au supermarché ! Aujourd'hui, les fraises sont à trois euros le kilo. Le magasin ferme à vingt heures. Merci et bonne journée.
+Document deux. Salut Paul, c'est Karim. Je ne peux pas venir à la piscine demain, je travaille. Est-ce que tu es libre dimanche ? On peut aller au musée. Appelle-moi ce soir. À bientôt !
+Document trois. Je m'appelle Sophie. Je suis anglaise, mais j'habite à Nice depuis deux ans. Je suis infirmière à l'hôpital. J'ai un fils de six ans. Le week-end, nous allons à la plage et nous faisons du vélo. Je n'aime pas beaucoup le froid !
+Document quatre. Voici la météo. Dans le nord, il pleut et il fait douze degrés. Dans le sud, il fait beau et chaud. Attention, il y a beaucoup de vent à Marseille.`,
+lq:[["Recording 1: What costs three euros a kilo?","Strawberries","Cherries","Apples","Les fraises sont à trois euros le kilo."],
+["Recording 1: When does the shop close?","At eight in the evening","At six in the evening","At noon","Le magasin ferme à vingt heures."],
+["Recording 2: Why can't Karim come tomorrow?","He is working","He is ill","He doesn't like swimming","Je ne peux pas venir à la piscine demain, je travaille."],
+["Recording 2: What does he suggest for Sunday?","Going to the museum","Going to the pool","Having dinner","On peut aller au musée."],
+["Recording 3: What is Sophie's job?","Nurse","Teacher","Shop assistant","Je suis infirmière à l'hôpital."],
+["Recording 3: What does she do at the weekend?","Goes to the beach and cycles","Works at the hospital","Goes skiing","Nous allons à la plage et nous faisons du vélo."],
+["Recording 4: What is the weather like in the north?","It is raining","It is snowing","It is hot","Dans le nord, il pleut."],
+["Recording 4: What should people in Marseille expect?","Wind","Rain","Cold","Il y a beaucoup de vent à Marseille."]],
+write:["You have moved to a new town. Write to a friend: describe your home and say what you like and don't like in your neighbourhood.","A friend writes: \u00ab Salut ! Tu es libre samedi ? On va au cinéma et au restaurant. Tu viens ? \u00bb Answer the message: accept, ask what time and where, and suggest something for Sunday."],
+talk:"family, home, work, likes and dislikes, food, sport and free time, plans for the weekend", role:"You are a seller at a market. The candidate wants to buy food for a dinner with friends.",
+open:"Bonjour ! Pouvez-vous vous présenter ? Parlez-moi de vous et de votre famille." },
 
+2:{ mins:80, wmin:50, wmax:70,
+reading:`TEXTE 1 : UN COURRIEL
 
-TEXT 2: A NOTICE
+Bonjour Thomas,
+Désolé, je ne peux pas venir à la réunion ce matin. Hier soir, je suis tombé dans l'escalier et j'ai mal au pied. Le médecin a dit que je dois rester à la maison pendant une semaine. Est-ce que tu peux annuler mon rendez-vous de jeudi avec madame Petit ? Les dossiers sont sur mon bureau, à côté du téléphone.
+Merci beaucoup,
+Marc
 
-MAKET BILONG NOVEMBA
-Bikpela maket bai stap long Fraide na Sarere, arere long haus lotu.
-Taim: long sikis klok long moning inap long belo.
-Yu ken baim painap, mango, saksak, kiau, kakaruk, pis na kindam.
-Wanpela hip kaukau i faipela kina.
-Sapos ren i kam, maket bai go insait long skul.
-No ken bringim bia. Putim pipia long ol bek.
-Husat i laik salim samting i mas tokim bos bilong maket long Trinde.`,
-  rq: [["Text 1: Where is Rosa staying?","With her aunt","With her mother","With Maria","Ples bilong smolmama bilong mi."],["Text 1: What does she do first in the day?","Carries water and sweeps","Plants taro","Feeds the cat","Long tulait mi save karim wara long baket na brumim haus."],["Text 1: What happened yesterday?","A snake came into the bathroom","The dog got lost","A child was hurt","Wanpela snek i kam insait long haus waswas."],["Text 1: When will she be back in Lae?","On Tuesday","On Monday","On Saturday","Bai mi kam bek long Lae long Tunde."],["Text 1: Where is the cat's food?","In a box under the table","In the kitchen","On the table","Long bokis aninit long tebol."],["Text 2: When does the market close?","At midday","At six o'clock","At night","Inap long belo."],["Text 2: What happens if it rains?","The market moves into the school","The market is cancelled","The market starts later","Maket bai go insait long skul."],["Text 2: What must sellers do?","Tell the market boss on Wednesday","Pay five kina","Bring their own tables","Tokim bos bilong maket long Trinde."]],
-  listening: `Namba wan. Olgeta manmeri, harim. Bas bilong Goroka bai lusim maket long eit klok, i no long seven klok. Tiket i ten kina. Ol liklik pikinini i no baim. Putim kago antap long bas. Sapos yu laik dring kulau o baim banana, hariap, long wanem bas i no inap stop long rot. Klaut i blak long maunten, na ating bai ren i pundaun.
+TEXTE 2 : LE MUSÉE DU TRAIN
 
-Namba tu. Moning, Anna. Mi Tom. Mi no inap kam long wok tude. Bikbrata bilong mi bai marit long Sarere, na mipela i wok long redim haus. Mi mas baim wanpela patpela pik na tupela bek rais. Kamda i no pinisim banis yet. Haptumora bai mi kam bek long wok. Plis, tokim kuskus.`,
-  lq: [["Recording 1: What time does the bus leave?","Eight o'clock","Seven o'clock","Ten o'clock","Long eit klok, i no long seven klok."],["Recording 1: Who travels free?","Small children","Women","Old people","Ol liklik pikinini i no baim."],["Recording 1: Why should you buy food now?","The bus will not stop on the way","Food is cheaper here","The market is closing","Bas i no inap stop long rot."],["Recording 1: What weather does the speaker expect?","Rain","Strong sun","Cold","Ating bai ren i pundaun."],["Recording 2: Why is Tom not at work?","His brother is getting married","He is sick","He is building a house","Bikbrata bilong mi bai marit long Sarere."],["Recording 2: When will he be back at work?","The day after tomorrow","Tomorrow","On Saturday","Haptumora bai mi kam bek long wok."]],
-  lang: [["Smolpapa bilong mi ___ fama.","i","long","bilong","The marker i follows a noun subject."],["Hapasde mi ___ wok long gaden.","bin","bai","mas","Hapasde is in the past, so bin fits."],["Somebody asks: Yu no laik kam? You do not want to come. What do you say?","Yes, mi no laik kam.","Yes, mi laik kam.","Nogat, mi laik kam.","After a negative question, yes agrees with the negative."],["Which means \"Nobody came\"?","I no gat man i kam.","Man i no gat kam.","No man i gat kam.","I no gat opens the sentence."],["You and one friend are leaving, nobody else. Complete: ___ go!","Yumitupela","Mitupela i","Yutupela i","Yumitupela is you and I."],["Pusi i slip ___ long tebol. (under)","aninit","antap","insait","Aninit long means under."],["Mi laik baim ___ pik. (three)","tripela","Trinde","namba","A number takes -pela before a noun."],["Ren i pundaun nau. What does nau tell you here?","It has just started to rain","It rained long ago","It will rain tomorrow","Nau after a verb can mark something that has just begun."],["Papamama bilong mi i lapun. ___ i stap long ples. (the two of them)","Tupela","Mitupela","Yupela","Tupela refers to two people already mentioned."],["Klinim rum ___ yu.","bilong","long","wantaim","Bilong marks the owner."]],
-  write: "Choose one. A: You are visiting a friend's village next week. Write to say which day you will arrive, who is coming, what food you will bring, and ask one question. B: Describe your home and a normal market day: the house, your family, what you buy and what it costs.",
-  talk: "home and family, animals, food and prices at the market, the weather, days of the week, what they did yesterday and plans for tomorrow", open: "Gude! Wanem nem bilong yu, na yu stap long wanem hap? Tokim mi long haus na famili bilong yu." },
-2: { mins: 60, wmin: 60, wmax: 90,
-  reading: `TEXT 1: A STORY
+Ouvert tous les jours, sauf le mardi, de 10 h à 18 h. Dernière entrée à 17 h 15.
+Tarifs : 9 euros, 5 euros pour les étudiants, gratuit pour les enfants de moins de 8 ans.
+Pour venir : prenez le bus 12 et descendez à la place de la Gare. Traversez la place : le musée est en face de la poste. Il n'y a pas de parking.
+Il est interdit de manger dans les salles, mais il y a un café au premier étage.
 
-Las mun mi na poroman bilong mi i bin go long bikbus bilong painim welpik. Mipela i kisim spia na bunara, na tupela dok i bihainim mipela. Long belo mipela i kamap long wanpela raunwara antap long maunten. Poroman i go insait long tais bilong sutim pisin, tasol em i pundaun na skru bilong en i solap. Em i no inap wokabaut.
+TEXTE 3 : LE VOYAGE DE JULIE
 
-I no gat rot bilong kar long dispela hap. Mi brukim tupela stik na pasim lek bilong en long rop. Long nait mipela i slip long hul bilong ston, long wanem ren i kam. Poroman i pret, bikos ol lapun i save tok olsem wanpela masalai i stap long dispela raunwara. Mi lap na tokim em olsem masalai i no laikim man i sting olsem em!
+Le week-end dernier, je suis allée à Strasbourg avec ma sœur. Nous sommes parties vendredi soir en train. Samedi matin, il a plu, alors nous avons visité la cathédrale. L'après-midi, nous nous sommes promenées dans la vieille ville et j'ai acheté un cadeau pour ma mère. Le soir, nous avons mangé une tarte flambée, c'était délicieux. Dimanche, ma sœur a perdu son téléphone dans un café. Heureusement, le serveur l'a trouvé !`,
+rq:[["Texte 1 : Pourquoi est-ce que Marc ne vient pas à la réunion ?","Il a mal au pied.","Il est en vacances.","Il a manqué le train.","Je suis tombé dans l'escalier et j'ai mal au pied."],
+["Texte 1 : Qu'est-ce que Thomas doit faire ?","Annuler un rendez-vous","Appeler le médecin","Apporter les dossiers à Marc","Est-ce que tu peux annuler mon rendez-vous de jeudi ?"],
+["Texte 1 : Où sont les dossiers ?","Sur le bureau de Marc","Chez madame Petit","Dans la salle de réunion","Les dossiers sont sur mon bureau, à côté du téléphone."],
+["Texte 2 : Quel jour est-ce que le musée est fermé ?","Le mardi","Le lundi","Le dimanche","Ouvert tous les jours, sauf le mardi."],
+["Texte 2 : Combien paie un étudiant ?","5 euros","9 euros","Rien","5 euros pour les étudiants."],
+["Texte 2 : Comment est-ce qu'on va au musée ?","En bus","En métro","En voiture, il y a un parking","Prenez le bus 12."],
+["Texte 2 : Où est-ce qu'on peut manger ?","Au café, au premier étage","Dans les salles","Nulle part","Il y a un café au premier étage."],
+["Texte 3 : Qu'est-ce que Julie a fait samedi matin ?","Elle a visité la cathédrale.","Elle s'est promenée dans la vieille ville.","Elle a acheté un cadeau.","Samedi matin, il a plu, alors nous avons visité la cathédrale."],
+["Texte 3 : Pour qui est le cadeau ?","Pour sa mère","Pour sa sœur","Pour le serveur","J'ai acheté un cadeau pour ma mère."],
+["Texte 3 : Qui a trouvé le téléphone ?","Le serveur","Julie","La police","Heureusement, le serveur l'a trouvé !"]],
+listening:`Document un. Votre attention, s'il vous plaît. Le train numéro six mille douze pour Bordeaux, départ quatorze heures vingt, partira de la voie sept et non de la voie trois. Ce train a dix minutes de retard.
+Document deux. Bonjour, vous êtes bien au cabinet du docteur Martin. Le cabinet est ouvert du lundi au vendredi, de neuf heures à midi et de quatorze heures à dix-neuf heures. Pour prendre rendez-vous, rappelez demain matin. En cas d'urgence, appelez le quinze.
+Document trois. Salut Léa, c'est Sophie. Je suis arrivée à la gare, mais je ne te vois pas. Je t'attends au café, en face de l'entrée. J'ai déjà commandé un thé. Ah, et je n'ai pas oublié ton livre ! À tout de suite.
+Document quatre. Le matin, je me lève à cinq heures et demie parce que je travaille dans une boulangerie. Je commence à six heures. J'y vais à pied, ce n'est pas loin. Je finis à treize heures, puis je rentre et je dors un peu. L'après-midi, je vais chercher mes enfants à l'école. Le soir, je me couche tôt, vers neuf heures. J'aime mon travail, mais le dimanche, je préfère rester au lit !`,
+lq:[["Document 1 : De quelle voie part le train ?","De la voie 7","De la voie 3","De la voie 12","Il partira de la voie sept et non de la voie trois."],
+["Document 1 : Quel est le problème ?","Le train est en retard.","Le train est annulé.","Le train est complet.","Ce train a dix minutes de retard."],
+["Document 2 : Quand est-ce que le cabinet est ouvert ?","Du lundi au vendredi","Tous les jours","Le samedi matin","Du lundi au vendredi, de neuf heures à midi et de quatorze heures à dix-neuf heures."],
+["Document 2 : Pour prendre rendez-vous, il faut...","rappeler demain matin.","appeler le 15.","envoyer un courriel.","Pour prendre rendez-vous, rappelez demain matin."],
+["Document 3 : Où est Sophie ?","Au café","Sur le quai","Chez Léa","Je t'attends au café, en face de l'entrée."],
+["Document 3 : Qu'est-ce qu'elle a apporté ?","Un livre","Un thé","Un cadeau","Je n'ai pas oublié ton livre !"],
+["Document 4 : Où est-ce que la personne travaille ?","Dans une boulangerie","Dans une école","Dans un café","Je travaille dans une boulangerie."],
+["Document 4 : Comment est-ce qu'elle va au travail ?","À pied","En bus","À vélo","J'y vais à pied."],
+["Document 4 : Qu'est-ce qu'elle fait l'après-midi ?","Elle va chercher ses enfants.","Elle fait les courses.","Elle travaille.","L'après-midi, je vais chercher mes enfants à l'école."],
+["Document 4 : À quelle heure est-ce qu'elle se couche ?","Vers neuf heures","Vers minuit","À cinq heures et demie","Le soir, je me couche tôt, vers neuf heures."]],
+write:["Le week-end dernier, vous avez visité une ville. Racontez votre visite à un ami : le voyage, les activités, le temps et vos impressions.","Vous avez un rendez-vous avec un collègue demain, mais vous êtes malade. Écrivez-lui un courriel : excusez-vous, expliquez le problème et proposez un autre jour."],
+talk:"daily routine, travel and transport, health, last weekend, the last holiday, the town where they live", role:"You work at a railway ticket office. The candidate wants to buy a ticket: ask about the destination, the day, the time and single or return.",
+open:"Bonjour ! Pouvez-vous vous présenter ? Parlez-moi de votre journée : à quelle heure est-ce que vous vous levez, et qu'est-ce que vous faites ensuite ?" },
 
-Long tulait mi kirap na singaut strong. Ol man bilong painim pis i harim mi na kam wantaim kanu. Ol i litimapim poroman na bringim em long aidpos. Nes i tok bun i no bruk, tasol em i mas malolo tupela wik. Nau em i orait gen, na em i giamanim ol pren olsem wanpela pukpuk i kaikaim lek bilong en.
+3:{ mins:100, wmin:60, wmax:90,
+reading:`TEXTE 1 : UNE INVITATION
 
+Chère Claire, cher Hugo,
+Après dix ans à Paris, nous avons enfin acheté une maison à la campagne ! Nous organisons une fête pour vous la montrer, le samedi 12 juin, à partir de midi. S'il fait beau, nous mangerons dans le jardin. Vous pourrez dormir chez nous, il y a deux chambres libres. Pour venir, le plus simple est de prendre le train jusqu'à Tours : je viendrai vous chercher à la gare. N'apportez rien, mais prévenez-nous avant le 1er juin si vous venez avec les enfants.
+Bises,
+Nadia et Paul
 
-TEXT 2: A NOTICE
+TEXTE 2 : OFFRE D'EMPLOI
 
-TOKSAVE BILONG KLINIK
-Klinik i op long Mande inap long Fraide.
-Ol meri i gat bel i ken kam long Tunde. Sut bilong ol bebi i stap long Trinde.
-Sapos yu gat kus inap long tupela wik, yu mas kam, na nes bai testim yu long tibi.
-Bringim buk bilong klinik. Yu no ken smok o kaikai buai insait.
-Dokta i save kam long Fonde tasol.`,
-  rq: [["Text 1: Why did the two men go to the forest?","To hunt wild pig","To catch fish","To find a lost dog","Bilong painim welpik."],["Text 1: What happened to the friend?","He fell and his knee swelled up","A pig attacked him","He was shot by accident","Em i pundaun na skru bilong en i solap."],["Text 1: Where did they spend the night?","In a cave","In a canoe","At the aid post","Long hul bilong ston."],["Text 1: Why was the friend afraid?","Old people say a spirit lives at the lake","He had seen a crocodile","Enemies were near","Wanpela masalai i stap long dispela raunwara."],["Text 1: Who helped them?","Men who were out fishing","A nurse passing by","A driver","Ol man bilong painim pis i harim mi."],["Text 1: What does the friend tell people now?","That a crocodile bit his leg","That he killed a wild pig","That he broke a bone","Em i giamanim ol pren."],["Text 2: On which day should pregnant women come?","Tuesday","Wednesday","Thursday","Ol meri i gat bel i ken kam long Tunde."],["Text 2: What should someone with a two-week cough do?","Come for a test","Rest at home","Wait for the doctor on Thursday","Yu mas kam, na nes bai testim yu long tibi."]],
-  listening: `Namba wan. Harim gut. Yu lusim stesin na bihainim bikrot. No ken brukim bris, long wanem wanpela trak i bagarap antap long bris na i pasim rot. Tanim long han kais klostu long skul. Bai yu abrusim wanpela stua i gat retpela ruf. Haus bilong mi i stap long narasait bilong ples bilong pilai futbal. Sapos yu kamap long wara, yu go longwe tumas.
+La boutique « Savons du Sud », à Aix-en-Provence, cherche un vendeur ou une vendeuse pour l'été, du 15 juin au 31 août. Vous travaillerez du mardi au samedi. Vous parlez bien anglais, vous êtes souriant et vous aimez le contact avec les clients. L'expérience n'est pas nécessaire : nous proposons une formation de trois jours. Envoyez votre CV et une lettre par courriel. Les entretiens auront lieu la première semaine de mai.
 
-Namba tu. Gude, mi mekanik. Mi sekim kar bilong yu pinis. Ensin i orait, tasol tupela taia i bagarap, na wanpela waia i bruk. Mi joinim waia pinis. Mi no gat taia long hia, olsem na wanwok bilong mi bai kisim long taun tumora. Yu ken kam kisim kar long Fonde long apinun. Lukaut, brek tu i no strong tumas. Bai yumi toktok long dispela.`,
-  lq: [["Recording 1: Why should you not cross the bridge?","A broken-down truck is blocking it","The bridge has collapsed","The river is too high","Wanpela trak i bagarap antap long bris."],["Recording 1: Where is the house?","On the other side of the football field","Next to the store","Behind the school","Long narasait bilong ples bilong pilai futbal."],["Recording 1: How do you know you have gone too far?","You reach the river","You see the school","You see a red roof","Sapos yu kamap long wara."],["Recording 2: What has already been fixed?","The wire","The tyres","The engine","Mi joinim waia pinis."],["Recording 2: Why is the car not ready?","The tyres must come from town","The mechanic is unwell","The engine is broken","Mi no gat taia long hia."],["Recording 2: When can the owner collect it?","Thursday afternoon","Tomorrow morning","Friday","Long Fonde long apinun."]],
-  lang: [["Nau Mama i ___ samapim trausis.","wok long","save long","pinis long","Wok long marks an action in progress."],["Which describes a wire that broke by itself?","Waia i bruk.","Waia i brukim.","Brukim waia.","Without -im the verb describes the thing itself."],["___ yu dring dispela wara! (You had better not.)","Nogut","Traim","Larim","Nogut before a person warns them not to do something."],["___ opim dispela bokis. (Try to open it.)","Traim","Larim","Lukaut","Traim before a verb means try to."],["Ol i toktok i stap i stap. What does the repetition show?","They went on for a long time","They spoke loudly","They have just begun","Repeating i stap stretches the action out."],["Kisim suitkes i ___ long kar. (Take it away to the car.)","go","kam","stap","I go is movement away."],["Em i ___ na krai. (She began to cry.)","kirap","pinis","save","Kirap na marks the start of an action."],["Wasim han ___ kaikai. (before)","paslain long","bihain long","inap long","Paslain long means before."],["Tupela siot i ___, i no narakain.","wankain","wanwan","wantu","Wankain is the same, narakain is different."],["Skru bilong lek bilong en i pen. Where does it hurt?","The knee","The shoulder","The toe","Skru is a joint, and skru bilong lek is the knee."]],
-  write: "Choose one. A: Write about a journey that went wrong. Say how you were travelling, what broke or got lost, who helped and how it ended. B: Write about a time you or someone else was sick or hurt. Say what happened, what people advised and how things are now.",
-  talk: "daily routine and work, a journey and how they travelled, sickness and advice, a story from the past, free time", open: "Gude, na tenkyu long kam. Pastaim, tokim mi: long olgeta de yu save mekim wanem, na yu save go long wok olsem wanem?" },
-3: { mins: 80, wmin: 150, wmax: 190,
-  reading: `TEXT 1: AN OPINION PIECE
+TEXTE 3 : AVANT, C'ÉTAIT MIEUX ?
 
-Long dispela mun ol papa bilong graun long hauslain bilong mi i blokim rot bilong main. Sampela niuspepa i raitim olsem ol i bikhet na ol i laikim mani tasol. Mi no wanbel long dispela stori.
-
-Faipela yia i go pinis, kampani i tok promis long wara saplai, klinik na nupela haiskul. Siaman bilong asosiesen i sainim agrimen long Tok Inglis, na i no gat man i tanim tok bilong en. Planti lain i ting olsem ol bai kisim roialti long olgeta yia. Nau ol i luksave olsem agrimen i tok long wanpela pe tasol. Klinik i op pinis, tasol wara saplai na haiskul i no kamap yet, na pipia bilong main i go long wara.
-
-Long narapela sait, mi no ting blokim rot em i gutpela pasin. Ol sikman i no inap go long haus sik, na prais bilong rais i go antap. Sapos distrik opisa i bin harim ol lida bilong mipela bipo, dispela hevi i no inap kamap. Tasol em i save tok isi long kampani na tok kros long mipela.
-
-Tingting bilong mi i olsem. Kampani i mas tanim agrimen long Tok Pisin. Wanpela majistret i mas harim tupela sait. Na ol papa bilong graun i mas opim rot pastaim, bai ol i soim olsem ol i laikim wok bel isi, i no trabel.
-
-
-TEXT 2: A NEWS ITEM
-
-Gavana i tokaut asde olsem gavman bai putim tupela milien kina long wok helpim bihain long saiklon. Klostu fopela tausen pipel i stap yet long ol kea senta. Lida bilong opisisen i sapotim dispela, tasol em i askim strong long wanpela ripot, long wanem las yia sampela mani i lus. Polis i sasim tupela opisa long korapsen, na kot bai harim ol witnes bihain. Ol tisa i no straik moa, na ol skul bai op long Mande.`,
-  rq: [["Text 1: What does the writer think of the newspaper reports?","They are unfair to the landowners","They are accurate","They favour the government","Mi no wanbel long dispela stori."],["Text 1: What did many people misunderstand?","They expected royalties every year","They thought the mine would close","They thought the chairman owned the land","Planti lain i ting olsem ol bai kisim roialti long olgeta yia."],["Text 1: Which promise has the company kept?","The clinic","The water supply","The high school","Klinik i op pinis."],["Text 1: Why does the writer criticise the roadblock?","It hurts sick people and raises prices","It breaks the agreement","It stops children going to school","Ol sikman i no inap go long haus sik, na prais i go antap."],["Text 1: How does the writer see the district officer?","As favouring the company","As a fair judge","As a friend of the landowners","Em i save tok isi long kampani na tok kros long mipela."],["Text 1: What should the landowners do first?","Open the road","Go to court","Sign a new agreement","Ol papa bilong graun i mas opim rot pastaim."],["Text 2: What is the opposition leader's position?","He supports the money but wants a report","He rejects the plan","He wants more money","Em i sapotim dispela, tasol em i askim strong long wanpela ripot."],["Text 2: What has happened to the two officers?","They have been charged","They have been found guilty","They have resigned","Polis i sasim tupela opisa long korapsen."]],
-  listening: `Namba wan. Meri i tok: Sosel midia i bagarapim ileksen. Planti tok win i raun, na ol pipel i bilipim. Man i tok: Tru, tasol long ples i no gat niuspepa. Mobail fon tasol i bringim nius. Meri i tok: Orait, tasol husat i sekim nius? Wanpela kandidet i putim video giaman, na ol yut i bel hat na pait. Man i tok: Mi luksave long dispela. Tasol yumi no ken pasim intanet. Skul i mas lainim ol sumatin long skelim nius. Meri i tok: Long dispela, yumi wanbel.
-
-Namba tu. Olaman, Tom, bos i bel nogut long mi. Em i ting olsem mi tok baksait long em. Tasol i no mi, em dispela lesman ya, Pita. Mi laik tok stret long bos, tasol em i kros nating nating. Nau mi gat tupela tingting. Mi go lukim em tumora, o larim i stap pastaim? Yu man bilong wok bel isi, laka? Plis, kam wantaim mi.`,
-  lq: [["Recording 1: What worries the woman?","People believe rumours on social media","Phones are too expensive","Newspapers support one party","Planti tok win i raun, na ol pipel i bilipim."],["Recording 1: What is the man's first point?","Phones are the only source of news in the village","Young people do not vote","The video was true","Mobail fon tasol i bringim nius."],["Recording 1: What do they agree on?","Schools should teach students to weigh the news","The internet should be closed","Candidates should not use video","Skul i mas lainim ol sumatin long skelim nius."],["Recording 2: Why is the boss upset?","He thinks the speaker gossiped about him","The speaker was late","The speaker lost some money","Em i ting olsem mi tok baksait long em."],["Recording 2: What can the speaker not decide?","Whether to see the boss tomorrow or leave it","Whether to look for another job","Whether to tell the police","Mi go lukim em tumora, o larim i stap pastaim?"],["Recording 2: What does the speaker want Tom to do?","Come along","Talk to Pita","Write a letter","Plis, kam wantaim mi."]],
-  lang: [["Man i makim hauslain i toktok pastaim. What does this mean?","The man who represents the settlement spoke first.","The man chose the settlement and then spoke.","The settlement asked the man to speak first.","The first i links man to makim hauslain: the man who represents the settlement."],["___ prais i go antap, mipela i baim yet.","Maski","Long wanem","Olsem na","Maski concedes: even though."],["Which is the full written form of: Mi sa go lo haus blo em?","Mi save go long haus bilong em.","Mi bin go long haus bilong em.","Mi laik go long haus bilong em.","Sa is save, lo is long and blo is bilong."],["Ol i makim em ___ em i toktok long ol. (so that)","bai","tasol","maski","Bai can introduce a purpose."],["Rot i pas pinis. What does this mean?","The road has been closed.","The road is about to open.","Someone will close the road.","A verb without -im, with pinis, describes the result."],["Mi ___ i raitim stetmen. (I wrote it myself.)","yet","moa","tu","A pronoun plus yet means myself."],["Olgeta i wanbel, na tok i dai. What happened?","The matter was settled.","The speaker died.","The meeting was cancelled.","Tok i dai means the matter is closed."],["Em i tok bilas long mi. What did he do?","He mocked me.","He praised me.","He warned me.","Tok bilas is mockery."],["Sapos mi save, mi inap tokim yu. The speaker did not know. What does it mean?","If I had known, I could have told you.","When I know, I will tell you.","I know, but I can't tell you.","Context shows that the condition is unreal."],["Memba i ___ long projek. (He rejected it.)","tok nogat","tok promis","tok tenkyu","Tok nogat long means to reject."]],
-  write: "Choose one. A: The provincial government wants to give a company land for a large project. Write to your member of parliament. Give your view, answer one argument on the other side, and say what should happen next. B: Does social media help or harm elections? Give your view, answer one argument on the other side, and conclude.",
-  talk: "land and development, elections and social media, custom and change, a disagreement and how it was settled; ask for reasons, challenge one claim politely and pose one hypothetical", open: "Gude. Tude mi laik harim tingting bilong yu. Long ples o taun bilong yu, wanem samting i senis tru, na dispela senis i gutpela o nogut?" }
+Henri, 82 ans, habite dans le même village depuis sa naissance. « Quand j'étais petit, il y avait trois cafés, une école et une boulangerie. Tout le monde se connaissait. L'hiver, on allait à l'école à pied dans la neige ! Dans les années 80, l'école a fermé et beaucoup de jeunes sont partis. Aujourd'hui, le village est plus calme, mais il n'est pas triste. Il y a deux ans, un jeune couple a ouvert un café-librairie. On peut y lire, boire un thé et rencontrer ses voisins. Pour moi, ce n'était pas mieux avant. C'était différent. »`,
+rq:[["Texte 1 : Pourquoi est-ce que Nadia et Paul organisent une fête ?","Pour montrer leur nouvelle maison","Pour fêter un anniversaire","Pour dire au revoir à leurs amis","Nous organisons une fête pour vous la montrer."],
+["Texte 1 : Qu'est-ce qui se passera s'il fait beau ?","On mangera dehors.","On visitera Tours.","On dormira dans le jardin.","S'il fait beau, nous mangerons dans le jardin."],
+["Texte 1 : Que doivent faire Claire et Hugo avant le 1er juin ?","Dire si les enfants viennent","Acheter les billets de train","Réserver un hôtel","Prévenez-nous avant le 1er juin si vous venez avec les enfants."],
+["Texte 1 : Que doivent-ils apporter ?","Rien","Un dessert","Des boissons","N'apportez rien."],
+["Texte 2 : Quand est-ce que le travail commence ?","En juin","En mai","En août","Du 15 juin au 31 août."],
+["Texte 2 : Qu'est-ce qui n'est pas nécessaire ?","L'expérience","L'anglais","Une lettre","L'expérience n'est pas nécessaire."],
+["Texte 2 : Quels jours est-ce qu'on ne travaille pas ?","Le dimanche et le lundi","Le samedi et le dimanche","Le mardi et le mercredi","Vous travaillerez du mardi au samedi."],
+["Texte 3 : Pourquoi est-ce que des jeunes sont partis ?","L'école a fermé.","Il y avait trop de neige.","Les cafés étaient trop chers.","Dans les années 80, l'école a fermé et beaucoup de jeunes sont partis."],
+["Texte 3 : Qu'est-ce qui est nouveau dans le village ?","Un café-librairie","Une école","Une boulangerie","Il y a deux ans, un jeune couple a ouvert un café-librairie."],
+["Texte 3 : Que pense Henri ?","La vie d'avant était différente.","La vie d'avant était meilleure.","Le village est triste aujourd'hui.","Pour moi, ce n'était pas mieux avant. C'était différent."]],
+listening:`Document un. Chers clients, c'est le premier jour des soldes ! Au deuxième étage, vous trouverez des manteaux à moins trente pour cent. Les cabines du premier étage sont fermées aujourd'hui. Vous pourrez échanger vos achats pendant quinze jours.
+Document deux. Bonjour madame Leroy, ici Julien Morel, de l'agence Beau Toit. L'appartement de la rue Victor Hugo n'est plus libre, désolé. Mais j'en ai un autre, plus petit et moins cher, avec un balcon. On pourrait le visiter jeudi à dix-huit heures. Vous pouvez me rappeler avant mercredi soir ? Merci !
+Document trois. Et maintenant, la météo. Demain matin, il y aura des nuages dans l'ouest et de la pluie en Bretagne. L'après-midi, le soleil reviendra. Dans l'est, il fera plus froid qu'aujourd'hui, avec un peu de neige en montagne. Ce week-end, il fera beau partout.
+Document quatre. Quand j'étais enfant, je voulais être chanteuse. Mes parents préféraient les mathématiques ! Alors j'ai étudié l'économie et j'ai travaillé dans une banque pendant huit ans. Je gagnais bien ma vie, mais je n'étais pas heureuse. Un jour, j'ai rencontré une femme qui faisait des bijoux. Elle m'a tout appris. L'année dernière, j'ai quitté la banque et j'ai ouvert ma boutique. C'est plus difficile, mais je suis libre. Et le soir, je chante dans un petit groupe. Mes parents viennent nous écouter !`,
+lq:[["Document 1 : Qu'est-ce qui est moins cher aujourd'hui ?","Les manteaux","Les chaussures","Les robes","Vous trouverez des manteaux à moins trente pour cent."],
+["Document 1 : Qu'est-ce qui est fermé ?","Les cabines du premier étage","Le deuxième étage","Le magasin","Les cabines du premier étage sont fermées aujourd'hui."],
+["Document 2 : Pourquoi est-ce que monsieur Morel téléphone ?","Pour proposer un autre appartement","Pour demander le loyer","Pour vendre une maison","J'en ai un autre, plus petit et moins cher, avec un balcon."],
+["Document 2 : Comment est le nouvel appartement ?","Plus petit et moins cher","Plus grand et plus cher","Plus grand et moins cher","Plus petit et moins cher, avec un balcon."],
+["Document 2 : Que doit faire madame Leroy ?","Rappeler avant mercredi soir","Venir jeudi matin","Envoyer une lettre","Vous pouvez me rappeler avant mercredi soir ?"],
+["Document 3 : Quel temps fera-t-il demain matin en Bretagne ?","Il pleuvra.","Il neigera.","Il fera beau.","De la pluie en Bretagne."],
+["Document 3 : Et ce week-end ?","Il fera beau.","Il fera froid.","Il y aura de l'orage.","Ce week-end, il fera beau partout."],
+["Document 4 : Enfant, quel métier est-ce que la femme voulait faire ?","Chanteuse","Professeur de mathématiques","Vendeuse de bijoux","Quand j'étais enfant, je voulais être chanteuse."],
+["Document 4 : Pourquoi a-t-elle quitté la banque ?","Elle n'était pas heureuse.","Elle ne gagnait pas assez.","La banque a fermé.","Je gagnais bien ma vie, mais je n'étais pas heureuse."],
+["Document 4 : Que fait-elle le soir ?","Elle chante dans un groupe.","Elle fait des bijoux.","Elle dîne avec ses parents.","Le soir, je chante dans un petit groupe."]],
+write:["Vous écrivez dans le journal de votre école de langue. Racontez un bon souvenir d'enfance : où étiez-vous, avec qui, que s'est-il passé, et pourquoi est-ce un bon souvenir ?","Un ami vous écrit : \u00ab Salut ! Samedi 20, je fête mes trente ans chez moi à 19 h. Tu viens ? Tu peux apporter quelque chose ? \u00bb Répondez : remerciez-le, refusez, expliquez pourquoi et proposez de le voir un autre jour."],
+talk:"childhood memories, comparing life before and now, work and future plans, a favourite place, clothes and shopping", role:"You are a friend of the candidate. Together you must organise a surprise party: agree on the date, the place, the food and a present. Use tu.",
+open:"Bonjour ! Pouvez-vous vous présenter ? Parlez-moi de vous, de votre travail ou de vos études, et de vos goûts." }
 };
-
-/* Words in context: 20 per paper. 5 per sub-course, or at Level 3 four per general and one per specialist sub-course, spread across its lessons. Always the same 20, so everyone sits the same paper. */
-const VOCAB_BANK = {1:[],2:[],3:[]};
-UNITS.forEach((u,i)=>u.lessons.forEach(l=>{const W=u.v.slice(l.from,l.to),big=s=>s.toLowerCase().split(/[^a-z]+/).filter(x=>x.length>2);
-  l.gaps.forEach((g,j)=>{const w=W[j],plain=w[1].split(/[,;(]/)[0].replace(/^to /,"").trim().toLowerCase();
-    if((w[2]||"").toLowerCase().includes(`"${plain}"`))return; // the English source gives the answer away
-    const wrong=[];for(let d=1;d<W.length&&wrong.length<2;d++){const x=W[(j+d*2+1)%W.length][1];if(x!==w[1]&&!wrong.includes(x)&&!big(x).some(t=>big(w[1]).includes(t)))wrong.push(x)}
-    if(wrong.length===2)VOCAB_BANK[u.lv].push({id:`${i+1}-${l.n}-${j}`,unit:i,les:l.n,q:[`${g.q[4]}  What does "${w[0]}" mean here?`,w[1],...wrong,`${w[0]}: ${w[1]}${w[3]?` (${w[3]})`:""}`]})})}));
-const fixedOrder=s=>[...s].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261)/2**32;
-function drawVocab(lv){const out=[];
-  UNITS.forEach((u,i)=>{if(u.lv!==lv)return;const used={};
-    const pool=VOCAB_BANK[lv].filter(x=>x.unit===i).map(x=>({x,r:fixedOrder(x.id)}));
-    for(let n=0,max=lv===3?(u.sp?1:4):5;n<max&&pool.length;n++){pool.sort((a,b)=>a.r+(used[a.x.les]||0)*2-b.r-(used[b.x.les]||0)*2);const {x}=pool.shift();used[x.les]=(used[x.les]||0)+1;out.push(x)}});
-  return out}
+Object.values(EXAMS).forEach(x=>{["reading","open"].forEach(k=>x[k]=typoFr(x[k]));x.write=x.write.map(typoFr);["rq","lq"].forEach(k=>x[k]=x[k].map(q=>q.map(typoFr)))});

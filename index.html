@@ -295,7 +295,7 @@ sounds(){const abc=L=>`<ul class="words abc">${L.map(([v,h,w,e])=>`<li><span cla
   <section class="band"><div class="in"><h2>Habits to listen for</h2><div class="two">${SOUNDS.habits.map(([t,x,w,e])=>`<div class="rule"><h3>${esc(t)}</h3><p>${esc(x)}</p><p class="tp" lang="fr" style="margin:0">${esc(w)}${sp(w)}</p><p class="note" style="margin:0">${esc(e)}</p></div>`).join("")}</div></div></section>
   <section class="band soft"><div class="in"><h2>Spelling aloud</h2><ul class="letters">${SOUNDS.abc.map(([l,n])=>`<li><b>${l}</b> <span class="note">${esc(n)}</span>${sp(l)}</li>`).join("")}</ul><p style="margin-top:22px">${esc(SOUNDS.abcnote)}</p><p class="note">The speaker buttons use a computer voice.</p><div class="row" style="margin-top:18px"><a class="btn go" href="#unit-1-0">Go to the first lesson</a></div></div></section><div class="scene low">${art("moulin")}</div>`},
 flashcards(){return `<section class="band sun"><div class="in">${wk("read",`<h1>Download Flashcards</h1><p>One file for each lesson, about 12 words each. Import them into Anki or Flashcards Deluxe.</p>`)}</div></section>
-  <section class="band"><div class="in">${UNITS.map((u,i)=>`<div class="lv"><div><h2 style="font-size:20px">${esc(u.tp)}</h2><p class="note">${esc(u.en)}</p></div><ul class="cards">${[[u.first.title,`u${i+1}`,u.core],...u.lessons.map(l=>[l.title,`u${i+1}-l${l.n}`,l.to-l.from]),["All words in this chapter",`u${i+1}-all`,u.v.length]].map(([t,id,n],j)=>`<li><button data-a="wsave" data-k="${id}">${id.endsWith("-all")?"":`Lesson ${j+1}: `}${esc(t)}</button><span class="note" id="x-${id}" role="status">${n} cards</span></li>`).join("")}</ul></div>`).join("")}</div></section><div class="scene low">${art("ruines")}</div>`},
+  <section class="band"><div class="in">${UNITS.map((u,i)=>`<div class="lv"><div><h2 style="font-size:20px">${esc(u.tp)}</h2><p class="note">${esc(u.en)}</p></div><ul class="cards">${[[u.first.title,`u${i+1}`,u.core],...u.lessons.map(l=>[l.title,`u${i+1}-l${l.n}`,l.to-l.from]),["All words in this chapter",`u${i+1}-all`,u.v.length]].map(([t,id,n],j)=>`<li><button data-a="wsave" data-k="${id}">${id.endsWith("-all")?"":`Lesson ${j+1}: `}${esc(t)}</button><span class="note" id="x-${id}" role="status">${n} cards</span></li>`).join("")}</ul></div>`).join("")}</div></section><div class="scene low"><div class="houses">${art("rangee")}<div class="stack">${art("louche")}${art("cuve")}</div></div></div>`},
 /* A chapter: its lessons, a fact about France, and its words to download. */
 unit(i){const u=UNITS[i],k="u"+(i+1);
   return `<section class="band sun"><div class="in chead">${backVol(volOf(u))}<p class="eyebrow">Chapter ${NUMW[i]}: ${esc(u.en)}</p><h1 lang="fr">${esc(u.tp)}</h1>${u.note?`<p><b>${esc(u.note)}</b></p>`:""}${voyage(lesDone(i),1+u.lessons.length,i)}</div></section>
@@ -485,7 +485,7 @@ const LQ={lvq(){lq={a:[],o:QUIZ.map(()=>mix([1,2,3]))};if(!lqBox.open)lqBox.show
 lqBox.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&lq)LQ[b.dataset.a]?.(b.dataset)});
 lqBox.addEventListener("close",()=>{lq=null;if(view()==="home")draw()});addEventListener("hashchange",()=>lqBox.open&&lqBox.close());
 
-const scene=`<div class="scene ples end soft"><div class="houses">${art("rangee")}<div class="stack">${art("louche")}${art("cuve")}</div></div></div>`;
+const scene=`<div class="scene ples end soft">${art("ruines")}</div>`;
 
 /* ---------- exams ---------- */
 const CRIT=["Task","Range","Accuracy","Coherence"],TURNS=4;

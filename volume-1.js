@@ -17,12 +17,14 @@ grammar:[
 ["Names of cities take à. Most countries are feminine and take en. Masculine countries take au, and plural ones take aux.","J'habite à Paris, en France. Elle va au Canada et aux États-Unis.","I live in Paris, in France. She is going to Canada and the United States.","Elle habite [en] Australie.|She lives in Australia.;Il travaille [au] Canada.|He works in Canada.;Nous habitons [à] Lyon.|We live in Lyon."],
 ["Say what someone's job is without a or an: je suis avocate. Many jobs have a feminine form.","Elle est vendeuse et il est infirmier.","She is a shop assistant and he is a nurse.","Marie est [avocate].|Marie is a lawyer. (avocat);Marie est [vendeuse].|Marie is a shop assistant. (vendeur);Marie est [infirmière].|Marie is a nurse. (infirmier)"],
 ["Avoir means to have: j'ai, tu as, il or elle a, nous avons, vous avez, ils or elles ont. French also uses it for age: you have your years.","J'ai trente ans.","I am thirty.","Elle [a] vingt ans.|She is twenty.;Vous [avez] des enfants ?|Do you have children?;Nous [avons] un chat.|We have a cat."],
-["Aimer, adorer and détester are followed by le, la, l' or les, even when English uses no article at all.","J'aime le sport. Il déteste les légumes.","I like sport. He hates vegetables.","J'aime [la] musique.|I like music.;Elle adore [le] cinéma.|She loves the cinema.;Il déteste [les] chats.|He hates cats."]],
+["Aimer, adorer and détester are followed by le, la, l' or les, even when English uses no article at all.","J'aime le sport. Il déteste les légumes.","I like sport. He hates vegetables.","J'aime [la] musique.|I like music.;Elle adore [le] cinéma.|She loves the cinema.;Il déteste [les] chats.|He hates cats."],
+["To say who someone is, use c'est before a noun with an article or a name, and il est or elle est before an adjective or a bare job.","C'est un ami. Il est sympathique. Il est médecin.","He's a friend. He's nice. He's a doctor.","[C'est] un bon professeur.|He's a good teacher.;[Il est] très gentil.|He is very kind.;[Elle est] infirmière.|She is a nurse."],
+["For dates, say le and an ordinary number. Only the first of the month is different: le premier.","Nous sommes le trois mai. Mon anniversaire est le premier juin.","It's the third of May. My birthday is on the first of June.","C'est le [premier] janvier.|It's the first of January.;Je pars [le] dix juillet.|I'm leaving on the tenth of July.;Je suis née [en] avril.|I was born in April."]],
 lessons:[
 {t:"Names and greetings",g:[0],
 w:`enchanté|pleased to meet you|=enchantée; s'appeler|to be called|m'appelle, my name is|m'appelle,t'appelles,s'appelle; le prénom|first name|m; le nom|surname, name|m; madame|madam, Mrs; monsieur|sir, Mr; bienvenue|welcome; comment|how; être|to be||suis,es,est,sommes,êtes,sont; le canard|duck|m; très bien|very well; à bientôt|see you soon`,
 s:`Bonjour et bienvenue !|Hello and welcome!
-Je m'appelle Jean-Pierre.|My name is Jean-Pierre.
+Je m'appelle François.|My name is François.
 Je suis un canard.|I am a duck.
 Enchantée, monsieur.|Pleased to meet you, sir.
 Comment allez-vous, madame ?|How are you, madam?
@@ -30,7 +32,7 @@ Je vais très bien, merci.|I'm very well, thank you.
 Quel est votre prénom ?|What is your first name?
 Mon nom est Dubois.|My surname is Dubois.
 À bientôt, Camille !|See you soon, Camille!`,
-n:[["wave","Meet your guide",["I am a mallard, un canard colvert, and I will turn up in every lesson with a tip or two. My full name is Jean-Pierre de la Rochefoucault, but friends just say Jean-Pierre."],"Moi, c'est Jean-Pierre.","I'm Jean-Pierre."]]},
+n:[["wave","Meet your guide",["I am a mallard, un canard colvert, and I will turn up in every lesson with a tip or two. My full name is François de la Rochefoucauld, but friends just say François."],"Moi, c'est François.","I'm François."]]},
 {t:"What I do every day",g:[1],
 w:`parler|to speak; habiter|to live; travailler|to work; étudier|to study; écouter|to listen to; regarder|to watch, to look at; chercher|to look for; un peu|a little; beaucoup|a lot; ici|here; avec|with; maintenant|now`,
 s:`Je parle un peu français.|I speak a little French.
@@ -86,7 +88,28 @@ Je préfère le cinéma.|I prefer the cinema.
 Ma sœur aime la lecture.|My sister likes reading.
 J'aime danser, mais je n'aime pas chanter.|I like dancing, but I don't like singing.
 Vous aimez les chiens ?|Do you like dogs?`,
-n:[["rest","One verb after another",["After aimer, adorer, détester and préférer, a second verb stays in the infinitive, the form you find in the dictionary."],"J'adore nager.","I love swimming."]]}
+n:[["rest","One verb after another",["After aimer, adorer, détester and préférer, a second verb stays in the infinitive, the form you find in the dictionary."],"J'adore nager.","I love swimming."]]},
+{t:"Who is it?",g:[6],
+w:`la personne|person|f; le copain|friend, boyfriend|=copine; le bébé|baby|m; l'adulte|adult|m or f; la dame|lady|f; le monsieur|gentleman|m; sportif|sporty|=sportive; sérieux|serious, reliable|=sérieuse; amusant|amusing, fun|=amusante; bizarre|strange, odd; le chanteur|singer|=chanteuse; inconnu|unknown|=inconnue`,
+s:`C'est une personne très sérieuse.|She is a very reliable person.
+Qui est la dame à côté de Paul ?|Who is the lady next to Paul?
+C'est ma copine Julie. Elle est amusante.|That's my friend Julie. She's fun.
+Le monsieur blond est un chanteur inconnu.|The fair-haired gentleman is an unknown singer.
+Il est sportif, il nage tous les jours.|He is sporty, he swims every day.
+Le bébé dort.|The baby is asleep.
+C'est un film pour les adultes.|It's a film for adults.
+Ton ami est bizarre !|Your friend is odd!`},
+{t:"Months and dates",g:[7],
+w:`janvier|January; février|February; mars|March; avril|April; mai|May; juin|June; juillet|July; août|August; septembre|September; octobre|October; novembre|November; décembre|December`,
+s:`En janvier et en février, il fait froid.|In January and February it's cold.
+Mon anniversaire est le vingt mars.|My birthday is on the twentieth of March.
+Je viens à Paris en avril ou en mai.|I'm coming to Paris in April or May.
+L'été commence en juin.|Summer starts in June.
+Le quatorze juillet, il y a une grande fête.|On the fourteenth of July there is a big celebration.
+En août, beaucoup de magasins sont fermés.|In August many shops are closed.
+L'école commence en septembre.|School starts in September.
+Il y a du vent en octobre et en novembre.|It's windy in October and November.
+Le vingt-cinq décembre, c'est Noël.|The twenty-fifth of December is Christmas Day.`}
 ]});
 
 CH({ lv:1, tp:"Au marché", en:"Food and shopping",
@@ -107,7 +130,9 @@ grammar:[
 ["Put ne before the verb and pas after it. Ne becomes n' before a vowel or a silent h.","Je ne mange pas de viande. Il n'aime pas le poisson.","I don't eat meat. He doesn't like fish.","Je [ne] mange pas le matin.|I don't eat in the morning.;Il n'aime [pas] le poisson.|He doesn't like fish.;Elle [n'] aime pas le café.|She doesn't like coffee."],
 ["After a quantity, use de on its own, whatever comes next: un kilo de, beaucoup de. After pas, un, une, du, de la and des also turn into de.","Un kilo de tomates. Je n'ai pas de sucre.","A kilo of tomatoes. I don't have any sugar.","Un kilo [de] tomates.|A kilo of tomatoes.;Une bouteille [d'] eau.|A bottle of water.;Je voudrais beaucoup de [pommes].|I'd like lots of apples."],
 ["Vouloir, to want, and pouvoir, to be able to, share a pattern: je veux, il veut, nous voulons, vous voulez, ils veulent; je peux, il peut, nous pouvons, vous pouvez, ils peuvent.","Je peux payer par carte ?","Can I pay by card?","Tu [veux] un café ?|Do you want a coffee? (vouloir);Nous [voulons] une table.|We want a table. (vouloir);Vous [pouvez] répéter ?|Can you repeat that? (pouvoir)"],
-["Ce, cette and ces mean this, that, these and those. Ce becomes cet before a masculine word that starts with a vowel or a silent h.","Ce gâteau, cet hôtel, cette tarte, ces fruits.","This cake, this hotel, this tart, these fruits.","[Ce] pain est très bon.|This bread is very good.;[Cette] tarte est délicieuse.|This tart is delicious.;[Ces] cerises sont chères.|These cherries are expensive."]],
+["Ce, cette and ces mean this, that, these and those. Ce becomes cet before a masculine word that starts with a vowel or a silent h.","Ce gâteau, cet hôtel, cette tarte, ces fruits.","This cake, this hotel, this tart, these fruits.","[Ce] pain est très bon.|This bread is very good.;[Cette] tarte est délicieuse.|This tart is delicious.;[Ces] cerises sont chères.|These cherries are expensive."],
+["For prices, say ça fait for the total, c'est combien to ask, and être à for the price of something on sale.","Les pommes sont à trois euros le kilo. Ça fait six euros.","The apples are three euros a kilo. That comes to six euros.","Ça [fait] dix euros.|That comes to ten euros.;Les fraises sont [à] quatre euros.|The strawberries are four euros.;C'est [combien] ?|How much is it?"],
+["For a flavour or a main ingredient, use à with the article: au chocolat, à la vanille, à l'ail, aux pommes.","Une tarte aux pommes et une glace à la vanille.","An apple tart and a vanilla ice cream.","Une glace [à la] vanille.|A vanilla ice cream.;Un gâteau [au] chocolat.|A chocolate cake.;Une tarte [aux] fraises.|A strawberry tart."]],
 lessons:[
 {t:"Fruit and vegetables",g:[0],
 w:`le marché|market|m; la pomme|apple|f; la fraise|strawberry|f; la cerise|cherry|f; la tomate|tomato|f; la carotte|carrot|f; l'oignon|onion|m; la pomme de terre|potato|f|pommes de terre; la salade|salad, lettuce|f; les légumes|vegetables|mp; frais|fresh, cool|=fraîche; acheter|to buy||achète,achètes,achètent`,
@@ -172,7 +197,28 @@ J'adore la glace au chocolat.|I love chocolate ice cream.
 C'est trop sucré pour moi.|It's too sweet for me.
 Je préfère les tartes salées.|I prefer savoury tarts.
 Il y a de la crème dans ce dessert.|There is cream in this dessert.
-Nous mangeons ensemble ce soir.|We are eating together this evening.`}
+Nous mangeons ensemble ce soir.|We are eating together this evening.`},
+{t:"At the till",g:[6],
+w:`l'euro|euro|m; le centime|cent|m; la monnaie|change (coins)|f; la caisse|till, checkout|f; le client pressé|customer in a hurry|m; en espèces|in cash; par carte|by card; le ticket de caisse|receipt|m; moins cher|cheaper|=moins chère; la promotion du jour|today's special offer|f; peser|to weigh||pèse,pèses,pèsent; en tout|in all, altogether`,
+s:`Ça fait douze euros et vingt centimes en tout.|That's twelve euros and twenty cents altogether.
+Vous payez par carte ou en espèces ?|Are you paying by card or in cash?
+Je n'ai pas de monnaie.|I don't have any change.
+La caisse est à droite.|The till is on the right.
+Voilà votre ticket de caisse.|Here is your receipt.
+Le melon est moins cher aujourd'hui.|Melon is cheaper today.
+La promotion du jour, c'est le poulet à cinq euros.|Today's special offer is chicken at five euros.
+Il pèse les tomates pour un client pressé.|He is weighing the tomatoes for a customer in a hurry.`,
+n:[["lookup","Prices out loud",["You write 2,50 € with a comma, and you say deux euros cinquante. The word centimes is usually dropped."],"Deux euros cinquante, s'il vous plaît.","Two euros fifty, please."]]},
+{t:"Flavours",g:[7],
+w:`la vanille|vanilla|f; le citron|lemon|m; le sel|salt|m; le poivre|pepper|m; l'huile|oil|f; la farine|flour|f; l'ail|garlic|m; le jambon|ham|m; le thon|tuna|m; le champignon|mushroom|m; épicé|spicy|=épicée; léger|light|=légère`,
+s:`Je voudrais une glace à la vanille.|I'd like a vanilla ice cream.
+Il adore la tarte au citron.|He loves lemon tart.
+Une omelette au jambon et aux champignons.|A ham and mushroom omelette.
+Tu mets du sel et du poivre ?|Do you put salt and pepper in?
+Il faut de la farine, des œufs et de l'huile.|You need flour, eggs and oil.
+Le poulet à l'ail est délicieux.|The garlic chicken is delicious.
+Cette salade au thon est légère.|This tuna salad is light.
+Je n'aime pas la cuisine épicée.|I don't like spicy food.`}
 ]});
 
 CH({ lv:1, tp:"Ma famille, ma maison", en:"Family and home",
@@ -192,7 +238,9 @@ grammar:[
 ["Adjectives agree with the noun. Add -e for feminine and -s for plural. Most of them come after the noun.","Un homme intelligent, une femme intelligente, des enfants intelligents.","A clever man, a clever woman, clever children.","Ma sœur est très [grande].|My sister is very tall. (grand);Mes frères sont [petits].|My brothers are small. (petit);Elle est [gentille].|She is kind. (gentil)"],
 ["Il y a means there is and there are. In the negative it is il n'y a pas de.","Il y a trois chambres. Il n'y a pas de jardin.","There are three bedrooms. There is no garden.","Il y [a] deux chambres.|There are two bedrooms.;Il n'y a pas [de] jardin.|There is no garden.;[Est-ce qu'] il y a un ascenseur ?|Is there a lift?"],
 ["A few short, common adjectives go before the noun: petit, grand, beau, bon, jeune, vieux, nouveau, joli. Three have special feminines: belle, vieille, nouvelle.","Une belle maison, un vieux fauteuil.","A beautiful house, an old armchair.","C'est une [belle] cuisine.|It's a beautiful kitchen. (beau);J'ai une [nouvelle] table.|I have a new table. (nouveau);C'est une [vieille] maison.|It's an old house. (vieux)"],
-["To say where something is, use sur, sous, dans, devant, derrière, entre, or à côté de. De joins with le to make du, and with les to make des.","Le chat est à côté du canapé.","The cat is next to the sofa.","Le chat est à côté [du] lit.|The cat is next to the bed.;Les clés sont [sur] la table.|The keys are on the table.;Le sac est [sous] la chaise.|The bag is under the chair."]],
+["To say where something is, use sur, sous, dans, devant, derrière, entre, or à côté de. De joins with le to make du, and with les to make des.","Le chat est à côté du canapé.","The cat is next to the sofa.","Le chat est à côté [du] lit.|The cat is next to the bed.;Les clés sont [sur] la table.|The keys are on the table.;Le sac est [sous] la chaise.|The bag is under the chair."],
+["To put things in order, add -ième to the number: deuxième, troisième, quatrième. First is premier, or première for a feminine noun.","J'habite au quatrième étage, la première porte à gauche.","I live on the fourth floor, first door on the left.","C'est la [première] porte.|It's the first door. (premier);Il habite au [troisième] étage.|He lives on the third floor. (trois);C'est mon [deuxième] chat.|It's my second cat. (deux)"],
+["Très means very, trop means too, and assez means quite or enough. They go before the adjective and never change.","La maison est assez grande, mais trop chère.","The house is quite big, but too expensive.","Ce four est [trop] petit.|This oven is too small.;Elle est [très] jolie.|She is very pretty.;C'est [assez] grand pour nous.|It's big enough for us."]],
 lessons:[
 {t:"Close family",g:[0],
 w:`le père|father|m; la mère|mother|f; le frère|brother|m; la sœur|sister|f; le fils|son|m; la fille|daughter, girl|f; le garçon|boy|m; le mari|husband|m; la femme|wife, woman|f; l'homme|man|m; les parents|parents, relatives|mp; l'enfant|child|m or f`,
@@ -257,7 +305,28 @@ Il y a une voiture devant la maison.|There is a car in front of the house.
 Le jardin est derrière la maison.|The garden is behind the house.
 La lampe est à côté du canapé.|The lamp is next to the sofa.
 La table est entre les deux fenêtres.|The table is between the two windows.
-Notre voisine est très gentille.|Our neighbour is very kind.`}
+Notre voisine est très gentille.|Our neighbour is very kind.`},
+{t:"Neighbours and pets",g:[6],
+w:`le chat|cat|=chatte; le lapin|rabbit|m; le poisson rouge|goldfish|m; la souris|mouse|f; l'animal|animal|m|animaux; l'immeuble|block of flats|m; la cour|courtyard|f; le palier|landing|m; le gardien|caretaker|=gardienne; bruyant|noisy|=bruyante; caresser|to stroke; nourrir|to feed||nourrit,nourris,nourrissons`,
+s:`Nous habitons dans un vieil immeuble avec une cour.|We live in an old block of flats with a courtyard.
+Les voisins du deuxième étage sont bruyants.|The neighbours on the second floor are noisy.
+Ma voisine de palier a un chat et un lapin.|The neighbour on my landing has a cat and a rabbit.
+Le gardien nourrit mon poisson rouge.|The caretaker feeds my goldfish.
+Les animaux sont acceptés.|Pets are allowed.
+Il y a une souris dans la cuisine !|There's a mouse in the kitchen!
+Je peux caresser le chien ?|Can I stroke the dog?`},
+{t:"Household things",g:[7],
+w:`le réfrigérateur|fridge|m, often shortened to le frigo; le four|oven|m; la machine à laver|washing machine|f; la douche|shower|f; le miroir|mirror|m; le tapis|rug|m; le rideau|curtain|m|rideaux; l'étagère|shelf|f; le mur|wall|m; le toit|roof|m; la lumière|light|f; propre et net|neat and clean`,
+s:`Le réfrigérateur est trop petit pour nous.|The fridge is too small for us.
+La machine à laver est assez vieille.|The washing machine is quite old.
+Il y a un miroir dans la douche.|There's a mirror in the shower.
+Les rideaux sont très longs.|The curtains are very long.
+Le chat dort sur le tapis.|The cat is sleeping on the rug.
+Mes livres sont sur l'étagère.|My books are on the shelf.
+Le gâteau est dans le four.|The cake is in the oven.
+Les murs sont blancs et le toit est gris.|The walls are white and the roof is grey.
+Il n'y a pas assez de lumière dans cette pièce.|There isn't enough light in this room.
+Chez elle, tout est propre et net.|At her place, everything is neat and clean.`}
 ]});
 
 CH({ lv:1, tp:"On sort ce week-end ?", en:"Making plans",
@@ -277,7 +346,9 @@ grammar:[
 ["There are three ways to ask a question. Let your voice rise, put est-ce que in front, or, in careful French, turn the verb and subject round.","Tu viens ? Est-ce que tu viens ? Viens-tu ?","Are you coming? (three ways)","[Est-ce que] tu viens ?|Are you coming?;[Qu'est-ce que] tu fais ?|What are you doing?;[Où] est-ce que tu vas ?|Where are you going?"],
 ["To say what is going to happen, use aller with an infinitive. This is the futur proche, the near future.","Je vais partir demain.","I'm going to leave tomorrow.","Demain, je vais [travailler].|Tomorrow I'm going to work.;Nous allons [manger] ensemble.|We're going to eat together.;Il va [arriver] ce soir.|He's going to arrive this evening."],
 ["Il fait describes most weather. For rain and snow, use il pleut and il neige.","Il fait beau aujourd'hui, mais demain il va pleuvoir.","It's fine today, but tomorrow it's going to rain.","Il [fait] froid ce matin.|It's cold this morning.;Il [pleut] beaucoup en novembre.|It rains a lot in November.;Il [neige] en montagne.|It's snowing in the mountains."],
-["Partir, sortir and dormir go: je pars, tu pars, il part, nous partons, vous partez, ils partent. Je sors and je dors follow the same pattern.","Nous partons à huit heures. Tu sors ce soir ?","We leave at eight o'clock. Are you going out this evening?","Je [pars] en vacances.|I'm going on holiday. (partir);Vous [sortez] ce soir ?|Are you going out tonight? (sortir);Le bébé [dort].|The baby is asleep. (dormir)"]],
+["Partir, sortir and dormir go: je pars, tu pars, il part, nous partons, vous partez, ils partent. Je sors and je dors follow the same pattern.","Nous partons à huit heures. Tu sors ce soir ?","We leave at eight o'clock. Are you going out this evening?","Je [pars] en vacances.|I'm going on holiday. (partir);Vous [sortez] ce soir ?|Are you going out tonight? (sortir);Le bébé [dort].|The baby is asleep. (dormir)"],
+["Me, te, nous and vous mean me, you, us and you when they receive the action. They go just before the verb, and me and te become m' and t' before a vowel.","Je t'appelle ce soir. Tu m'entends ?","I'll call you this evening. Can you hear me?","Je [te] rappelle demain.|I'll call you back tomorrow. (tu);Tu [m'] entends ?|Can you hear me?;Il [nous] invite samedi.|He is inviting us on Saturday."],
+["Lundi with no article is one Monday. Le lundi is every Monday.","Lundi, je vais au concert. Le lundi, je travaille.","On Monday I'm going to the concert. On Mondays I work.","[Le mardi], elle fait du yoga.|On Tuesdays she does yoga. (every week);[Jeudi], je vais chez le dentiste.|On Thursday I'm going to the dentist. (once);Je travaille [du] lundi au vendredi.|I work from Monday to Friday."]],
 lessons:[
 {t:"Places to go",g:[0],
 w:`aller|to go||vais,vas,va,allons,allez,vont; le musée|museum|m; la piscine|swimming pool|f; le parc|park|m; la bibliothèque|library|f; le théâtre|theatre|m; l'église|church|f; le stade|stadium|m; la gare|railway station|f; le centre-ville|town centre|m; souvent|often; parfois|sometimes`,
@@ -340,5 +411,25 @@ Il y a une fête chez Karim samedi.|There's a party at Karim's on Saturday.
 Nous partons tôt demain matin.|We're leaving early tomorrow morning.
 Je suis fatiguée, je vais dormir.|I'm tired, I'm going to sleep.
 Ils partent en vacances en août.|They're going on holiday in August.`,
-n:[["walk","Chez, at someone's place",["Chez means at or to someone's home or business. Put a person after it: chez moi, chez Karim, chez le médecin. For a place, use à: à la pharmacie."],"On mange chez moi ?","Shall we eat at my place?"]]}
+n:[["walk","Chez, at someone's place",["Chez means at or to someone's home or business. Put a person after it: chez moi, chez Karim, chez le médecin. For a place, use à: à la pharmacie."],"On mange chez moi ?","Shall we eat at my place?"]]},
+{t:"On the phone",g:[6],
+w:`allô|hello (on the phone); rappeler|to call back||rappelle,rappelles,rappellent; ne quittez pas|hold the line; le répondeur|answering machine, voicemail|m; laisser un message|to leave a message||laisser un message,laissez un message; de la part de|from, on behalf of; c'est de la part de qui|who is calling?; épeler|to spell||épelle,épelez; le mauvais numéro|wrong number|m; répéter|to repeat||répète,répètes; plus lentement|more slowly; sonner occupé|to be engaged (a line)||sonne occupé`,
+s:`Allô, bonjour, je voudrais parler à Karim.|Hello, I'd like to speak to Karim.
+C'est de la part de qui ?|Who is calling?
+C'est de la part de Léa Martin.|It's Léa Martin calling.
+Ne quittez pas, je vous le passe.|Hold the line, I'll put him on.
+Vous voulez laisser un message ?|Would you like to leave a message?
+Je te rappelle dans cinq minutes.|I'll call you back in five minutes.
+Vous pouvez épeler votre nom ?|Can you spell your name?
+Vous pouvez répéter plus lentement ?|Can you repeat that more slowly?
+Ça sonne occupé.|It's engaged.
+Désolé, c'est un mauvais numéro.|Sorry, wrong number.
+Il ne répond pas, c'est son répondeur.|He isn't answering, it's his voicemail.`},
+{t:"The week and its hobbies",g:[7],
+w:`lundi|Monday; mardi|Tuesday; mercredi|Wednesday; jeudi|Thursday; vendredi|Friday; la guitare|guitar|f; le piano|piano|m; la peinture|painting, paint|f; le dessin|drawing|m; les cartes|cards|fp; les échecs|chess|mp; le club|club|m`,
+s:`Le lundi, je prends un cours de piano.|On Mondays I have a piano lesson.
+Mardi, on joue aux cartes chez Paul.|On Tuesday we're playing cards at Paul's.
+Le mercredi, les enfants font de la peinture et du dessin.|On Wednesdays the children do painting and drawing.
+Jeudi, il y a un concert de guitare.|There is a guitar concert on Thursday.
+Le vendredi soir, je vais au club d'échecs.|On Friday evenings I go to the chess club.`}
 ]});

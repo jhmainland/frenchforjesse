@@ -1,19 +1,30 @@
-// Text for the About and Sounds pages.
-// ABOUT: [picture, heading, paragraphs, examples [French, English, note]]
-const ABOUT = [
-["pond","Where the course starts and ends",["This course starts in the middle of A1. It assumes you can already say hello, count to twenty and recognise a few common words. It ends at A2, the level of the DELF A2 exam.","There are three volumes of four chapters. Each chapter has six lessons of about 12 words, with one or two grammar points at a time."]],
-["tick","What the DELF A2 asks for",["The DELF is the official French diploma for learners, awarded by France's Ministry of Education. At A2 there are four parts, worth 25 points each: listening, reading, writing and speaking. You need 50 points out of 100 to pass, and at least 5 in every part.","The three practice papers here follow the same four parts."],
- [["Compréhension de l'oral","listening","About 25 minutes. Short recordings, played twice."],["Compréhension des écrits","reading","30 minutes. Short everyday texts."],["Production écrite","writing","45 minutes. Two texts of at least 60 words each."],["Production orale","speaking","6 to 8 minutes, after 10 minutes to prepare. Introduce yourself, talk about a topic, then act out a scene with the examiner."]]],
-["lookup","Words you half know already",["English took thousands of words from French after 1066, so you can guess a lot. Just watch out for the false friends."],
- [["la librairie","bookshop","A library is une bibliothèque."],["la monnaie","small change, currency","Money is l'argent."],["assister à","to attend","To assist is aider."],["actuellement","at the moment","Actually is en fait."],["rester","to stay","To rest is se reposer."],["blessé","injured","Not blessed at all, poor thing."]]]
-].map(([p,t,ps,eg])=>[p,typo(t),ps.map(typo),eg&&eg.map(x=>[typoFr(x[0]),typo(x[1]),typo(x[2])])]);
-const STUDY = {
-steps:[["One lesson a day","Each lesson teaches about 12 words and one grammar point. That is enough for one day. Add some French radio, a podcast or a chat with the baker, and you will move faster."],
-["Keep the words with flashcards","Download the flashcards under each word list and import them into Anki or Flashcards Deluxe. These apps show you a word again just before you are likely to forget it. Ten minutes a day is worth more than an hour on Sunday."],
-["Take your new words out for a spin","Open the AI Tutor after a lesson and try to use five of the new words. Nobody is watching, so make mistakes."],
-["Write one sentence","Most lessons ask for a sentence, or two, with a few of the new words. Odd sentences are welcome. They are easier to remember."],
-["Sit a practice paper","When you finish a volume, try its practice paper. It shows you which of the four parts needs more work."]].map(x=>x.map(typo))
+// Text for the DELF page and the Sounds page. The facts about the exam come from France Éducation international, which runs it.
+const DELF = {
+intro:"The DELF, the Diplôme d'études en langue française, is France's official diploma for people learning French. It is awarded by the Ministry of Education and recognised around the world.",
+exams:[
+{name:"DELF A2",can:"You can handle everyday situations: shops, transport, your routine, your past and your plans.",parts:[
+["Compréhension de l'oral","Listening, about 25 minutes","Short recordings about daily life, each played twice."],
+["Compréhension des écrits","Reading, 30 minutes","Short everyday texts: messages, notices, instructions, articles."],
+["Production écrite","Writing, 45 minutes","Two texts of at least 60 words each. One describes an event or an experience. The other is a letter or message that invites, thanks, apologises or asks."],
+["Production orale","Speaking, 6 to 8 minutes","10 minutes to prepare. Introduce yourself, talk about a topic, then act out a scene with the examiner."]]},
+{name:"DELF B1",can:"You can cope on your own: follow the main points, tell a story, and give your opinion with reasons.",parts:[
+["Compréhension de l'oral","Listening, about 25 minutes","Longer recordings, such as conversations and radio programmes, each played twice."],
+["Compréhension des écrits","Reading, 45 minutes","Find the information you need for a task, then understand an article of general interest."],
+["Production écrite","Writing, 45 minutes","One text of at least 160 words, giving your point of view on a general subject."],
+["Production orale","Speaking, about 15 minutes","10 minutes to prepare. Talk about yourself, act out a scene, then give your point of view on a short document."]]}],
+facts:[
+["How it is marked","Each of the four parts is worth 25 points. You pass with 50 points out of 100, as long as you score at least 5 in every part. Below 5 in any part, you fail, whatever your total."],
+["You choose your level","Each level is a separate exam with its own diploma. You don't need the A2 to sit the B1, so aim for the highest level you can pass comfortably."],
+["The order of the day","Listening, reading and writing are sat together, in that order, in one session. The speaking test is separate, one candidate at a time, with two examiners."],
+["What examiners look for","Answer every point in the instructions, write at least the number of words asked for, and link your ideas. A few mistakes are expected at A2 and B1. Missing part of the task costs more."]],
+steps:[
+["Volumes I to III, for the A2","These cover the grammar and everyday topics of the A2: introductions, shopping, health, travel, the past, plans and letters."],
+["Volumes IV and V, for the B1","These add what the B1 asks for: opinions, the subjunctive, imagining and regretting, reported speech, argument and storytelling."],
+["Sit a practice paper after each volume","Papers 1 to 3 follow the shape of the A2, and Papers 4 and 5 the shape of the B1. Your result shows which of the four parts needs more work."],
+["Speak and listen every day","One lesson a day is plenty. Add ten minutes with the flashcards, some French radio, and a chat in the AI Tutor or, better still, with the baker."]],
+link:"https://www.france-education-international.fr/diplome/delf-tout-public"
 };
+["intro"].forEach(k=>DELF[k]=typo(DELF[k]));DELF.exams=DELF.exams.map(x=>({name:x.name,can:typo(x.can),parts:x.parts.map(p=>[typoFr(p[0]),typo(p[1]),typo(p[2])])}));["facts","steps"].forEach(k=>DELF[k]=DELF[k].map(x=>x.map(typo)));
 const SOUNDS = {
 intro:"French spelling looks harder than it is. Many letters are silent, but the same spelling nearly always makes the same sound.",
 vowels:[["a","as in father, but shorter","la table","table"],["é","like the start of ay, with no glide at the end","le café","coffee"],["è ê ai","as in bed","la mère","mother"],["e","a soft uh, as in about; often dropped in speech","le petit","the small one"],["i","as in feet, but shorter","midi","noon"],["o au eau","as in go, with no glide at the end","l'eau","water"],["ou","as in soup","rouge","red"],["u","say ee, then round your lips","la lune","moon"],["eu","say é, then round your lips","deux","two"],["oi","wa, as in what","trois","three"]],

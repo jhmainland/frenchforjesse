@@ -1,11 +1,11 @@
-// The course engine's data. Chapters are written in volume-1.js, volume-2.js and volume-3.js with CH({...}); build() turns them into UNITS.
+// The course engine's data. Chapters are written in volume-1.js to volume-5.js with CH({...}); build() turns them into UNITS.
 //
-// CH fields:  lv volume (1 to 3) · tp French title · en English title
+// CH fields:  lv volume (1 to 5) · tp French title · en English title
 //   tip, fact   [text, French example, English]: a grammar tip in Lesson 1, and a fact about France on the chapter page
 //   talk        the dialogue in Lesson 1, one line each: "speaker|French|English"
 //   ask         two questions on the dialogue: [question, right answer, wrong, wrong, number of the line that answers it, from 0]
 //   grammar     [rule, French example, English, three drill gaps "Sentence with [answer]|English;..."]. [a/b] accepts either.
-//   lessons     { t title, g numbers of the grammar points taught here, w words, s sentences, n notes from Jean-Pierre }
+//   lessons     { t title, g numbers of the grammar points taught here, w words, s sentences, n notes from François }
 //     w         "word|meaning|note|other forms;..."  note: m or f (gender), mp or fp (plural), =xxx (feminine form), or any short text.
 //               A gender is only shown when the article hides it, as in l'eau.
 //               Other forms are irregular forms used in sentences: "aller|to go||vais,vas,va". Regular forms are recognised automatically.
@@ -34,7 +34,7 @@ const formsOf = v => { if (FORMS.has(v)) return FORMS.get(v);
     else if (verb) { out.add(w.slice(0,-2)); OTHER.forEach(e=>out.add(w.slice(0,-2)+e)); }
     else { ["s","x","e","es"].forEach(e=>out.add(w+e)); if (w.endsWith("al")) out.add(w.slice(0,-1)+"ux"); }
   } else { out.add(w+"s"); const tail=w.replace(/^(?:avoir|etre|faire|prendre|aller|mettre|jouer|passer) /,""); if (verb && tail!==w) out.add(tail); }
-  const re = new RegExp("(?:^|[^a-z0-9])("+[...out].filter(Boolean).sort((a,b)=>b.length-a.length).map(reEsc).join("|")+")(?![a-z0-9])");
+  const re = new RegExp("(?:^|[^a-z0-9])("+[...out].filter(Boolean).sort((a,b)=>b.length-a.length).map(x=>reEsc(x)+(x.endsWith("'")?"":"(?![a-z0-9])")).join("|")+")");
   FORMS.set(v,re); return re; };
 const uses = (sentence,v) => formsOf(v).test(fold(sentence));
 

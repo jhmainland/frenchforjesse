@@ -1,4 +1,4 @@
-"""No lesson shows the same picture of Jean-Pierre twice, whatever state it is in."""
+"""No lesson shows the same picture of François twice, whatever state it is in."""
 from playwright.sync_api import sync_playwright as P
 import pathlib,collections
 U='file://'+str(pathlib.Path(__file__).resolve().parents[2]/'index.html')

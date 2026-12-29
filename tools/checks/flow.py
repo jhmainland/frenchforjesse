@@ -13,7 +13,7 @@ with P() as p:
     nav=lambda h:(g.evaluate("h=>location.hash=h",h),g.wait_for_timeout(250))
     # level quiz
     g.click('[data-a=lvq]')
-    for i in range(8):g.locator('.picks button').first.click()
+    for i in range(12):g.locator('.picks button').first.click()
     print('level quiz:',g.inner_text('#lq-h'));g.click('[data-a=lvx]')
     # jumble, build the sentence, dialogue questions, sentence feedback
     nav('unit-2-0');g.click('[data-a=jumble]');n=g.locator('.slots li').count()
@@ -31,12 +31,12 @@ with P() as p:
     # tutor
     nav('talk');g.click('[data-a=scene]');g.wait_for_timeout(200);g.fill('#chat-in','Je veux pain');g.click('form button');g.wait_for_timeout(200);print('tutor:',g.locator('.kf').count(),'replies,',g.locator('.fix').count(),'fix')
     # exams
-    for lv in(1,2,3):
+    for lv in(1,2,3,4,5):
         nav('exams');g.click(f'[data-a=start][data-n="{lv}"]');g.wait_for_timeout(300)
         for r in g.query_selector_all('input[type=radio][value="1"]'):g.check('#'+r.get_attribute('id'))
-        g.fill('#ex-w0',"J'habite à Lyon depuis un an.");assert g.inner_text('#wc0')=='6';g.fill('#ex-w1','Salut !')
+        g.fill('#ex-w0',"J'habite à Lyon depuis un an.");assert g.inner_text('#wc0')=='6';g.locator('#ex-w1').count() and g.fill('#ex-w1','Salut !')
         for i in range(4):g.fill('#ex-c','Je suis avocate');g.click('form button');g.wait_for_timeout(200)
-        if lv==3:g.reload();g.wait_for_timeout(400);g.screenshot(path='/tmp/t/exam.png',full_page=True)
+        if lv==5:g.reload();g.wait_for_timeout(400);g.screenshot(path='/tmp/t/exam.png',full_page=True)
         g.click('[data-a=submit]');g.wait_for_timeout(400);print('paper',lv,g.inner_text('.big'),g.inner_text('h1'),'| fixes shown',g.locator('main s').count())
     g.screenshot(path='/tmp/t/result.png',full_page=True)
     q=b.new_context(viewport={'width':390,'height':800}).new_page();q.on('pageerror',lambda e:er.append('noai '+str(e)));q.goto(U+'#exams');q.wait_for_timeout(300);q.click('[data-a=start][data-n="3"]');q.wait_for_timeout(700);print('without AI:',q.inner_text('.peek-1'),q.evaluate('location.hash'));q.screenshot(path='/tmp/t/noai.png')

@@ -6,7 +6,7 @@ U='file://'+str(pathlib.Path(__file__).resolve().parents[2]/'index.html')
 with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');er=[];bad=[];cross=[]
     g=b.new_page(viewport={'width':1000,'height':700});g.on('pageerror',lambda e:er.append(str(e)));g.goto(U);g.wait_for_timeout(300)
-    for h in['home','course','volume-1','unit-1','unit-3','unit-1-1','unit-9-5','about','sounds','flashcards','talk','exams']:
+    for h in['home','course','volume-1','unit-1','unit-3','unit-1-1','unit-9-5','delf','volume-5','sounds','flashcards','talk','exams']:
         g.evaluate("h=>location.hash=h",h);g.wait_for_timeout(250);g.evaluate("scrollTo(0,99999)");g.wait_for_timeout(150);r=g.evaluate("document.querySelector('footer').getBoundingClientRect().top")
         im=Image.open(io.BytesIO(g.screenshot())).convert('RGB')
         if 5<r<695 and im.getpixel((5,int(r)-6))!=im.getpixel((5,int(r)+6)):bad.append(h)

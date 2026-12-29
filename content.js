@@ -1,13 +1,17 @@
-// The three levels, the volumes' covers and the AI Tutor's scenes. The chapters are in volume-1.js, volume-2.js and volume-3.js.
+// The five levels, the volumes' covers and the AI Tutor's scenes. The chapters are in volume-1.js to volume-5.js.
 const LEVELS = [
   { n: 1, cefr: "A1", name: "Level 1", can: "Introduce yourself, shop for food, talk about family and home, and make plans." },
   { n: 2, cefr: "A1 to A2", name: "Level 2", can: "Describe your day, find your way, see a doctor and say what happened." },
-  { n: 3, cefr: "A2", name: "Level 3", can: "Talk about memories and future plans, compare things, and write letters and invitations: the skills the DELF A2 asks for." }
+  { n: 3, cefr: "A2", name: "Level 3", can: "Talk about memories and future plans, compare things, and write letters and invitations: the skills the DELF A2 asks for." },
+  { n: 4, cefr: "B1.1", name: "Level 4", can: "Give an opinion, imagine and regret, follow the news, and write a formal letter." },
+  { n: 5, cefr: "B1.2", name: "Level 5", can: "Talk about working life, build an argument, tell a good story and catch the nuances: the skills the DELF B1 asks for." }
 ];
 const VOLUMES = [
-  { r: "I", cefr: "A1", title: "Getting going", stage: "Mid A1", img: "covers/volume-1.webp", cap: "Jean-Pierre the duck walking along a mossy log" },
-  { r: "II", cefr: "A1 to A2", title: "Everyday life", stage: "A1 to A2", img: "covers/volume-2.webp", cap: "Jean-Pierre the duck swimming among lily pads" },
-  { r: "III", cefr: "A2", title: "Ready for the DELF", stage: "A2", img: "covers/volume-3.webp", cap: "Jean-Pierre the duck beside the French flag" }
+  { r: "I", cefr: "A1", title: "Getting going", stage: "Mid A1", img: "covers/volume-1.webp", cap: "A row of old shops, one of them a perfumery" },
+  { r: "II", cefr: "A1 to A2", title: "Everyday life", stage: "A1 to A2", img: "covers/volume-2.webp", cap: "A village church above a river" },
+  { r: "III", cefr: "A2", title: "Ready for A2", stage: "A2", img: "covers/volume-3.webp", cap: "A château beside the water" },
+  { r: "IV", cefr: "B1.1", title: "Into B1", stage: "B1.1", img: "covers/volume-4.webp", cap: "The École militaire in Paris" },
+  { r: "V", cefr: "B1.2", title: "Ready for B1", stage: "B1.2", img: "covers/volume-5.webp", cap: "Fishing boats on the open sea" }
 ];
 // AI Tutor scenes: [level, title, who the AI plays]. Add new scenes at the end: a saved chat remembers its scene by position.
 const SCENES = [
@@ -25,5 +29,15 @@ const SCENES = [
   [3,"A flat to rent","a landlord showing the learner a flat and comparing it with another one"],
   [3,"A job interview","a friendly manager interviewing the learner for a simple job in a shop or an office"],
   [3,"Childhood memories","an old school friend swapping childhood memories with the learner"],
-  [3,"DELF role-play: organising a party","a friend; together with the learner you must agree on the date, place, food and guests for a party, as in the last part of the DELF A2 speaking test"]
+  [3,"DELF role-play: organising a party","a friend; together with the learner you must agree on the date, place, food and guests for a party, as in the last part of the DELF A2 speaking test"],
+  [4,"Debating a new rule","a friend who politely disagrees with the learner about banning cars from the town centre; ask for reasons and give counter-arguments"],
+  [4,"What would you do?","a friend playing a game of what-if questions with the learner (money, travel, a different life); use the conditional"],
+  [4,"Complaining about a bill","a customer service agent for a phone company; the learner has been charged too much and wants a refund"],
+  [4,"Talking about a film","a colleague discussing a film or a book the learner names; ask what it is about, what they liked and why"],
+  [4,"DELF role-play: the noisy neighbour","a neighbour who plays music late at night; the learner must explain the problem and reach an agreement, as in the DELF B1 speaking test"],
+  [5,"A performance review","the learner's manager, holding a friendly yearly review: what went well, what was hard, what they want next"],
+  [5,"For or against?","a radio host who takes the opposite side from the learner on phones in schools, working from home or city cars, and asks for reasons and examples"],
+  [5,"An incredible story","a friend who loves stories; the learner tells something that happened to them, and you ask what had happened before and what they felt"],
+  [5,"Returning something broken","a shop manager who is reluctant to give a refund for a coffee machine that broke after a week"],
+  [5,"Dinner-party conversation","a French dinner guest chatting about culture, food and life abroad, using natural everyday French with an expression or two, and explaining them if asked"]
 ];

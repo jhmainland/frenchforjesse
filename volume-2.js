@@ -18,7 +18,9 @@ grammar:[
 ["Prendre means to take, and you also use it for food, drink and showers: je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. Apprendre and comprendre work the same way.","Nous prenons le petit déjeuner à huit heures.","We have breakfast at eight o'clock.","Je [prends] une douche.|I have a shower. (prendre);Vous [prenez] un café ?|Will you have a coffee? (prendre);Ils [prennent] le bus.|They take the bus. (prendre)"],
 ["Two more families of verbs. Finir: je finis, il finit, nous finissons, ils finissent. Attendre: j'attends, il attend, nous attendons, ils attendent.","Je finis à six heures et j'attends le bus.","I finish at six and wait for the bus.","Nous [finissons] à midi.|We finish at noon. (finir);J'[attends] le bus.|I'm waiting for the bus. (attendre);Elle [choisit] un film.|She is choosing a film. (choisir)"],
 ["Swap pas for another word to change the meaning: ne … jamais is never, ne … plus is no longer, and ne … rien is nothing.","Je ne regarde jamais la télé. Il ne mange rien.","I never watch TV. He isn't eating anything.","Je ne bois [jamais] de café.|I never drink coffee.;Il ne travaille [plus] ici.|He doesn't work here any more.;Elle ne mange [rien] le matin.|She doesn't eat anything in the morning."],
-["In the negative, ne goes before the little pronoun and pas after the verb. After another verb, the pronoun still matches the subject.","Je ne me lève pas tôt. Je vais me reposer.","I don't get up early. I'm going to rest.","Je vais [me] coucher.|I'm going to go to bed.;Nous allons [nous] reposer.|We're going to rest.;Je [ne] me lève pas tôt.|I don't get up early."]],
+["In the negative, ne goes before the little pronoun and pas after the verb. After another verb, the pronoun still matches the subject.","Je ne me lève pas tôt. Je vais me reposer.","I don't get up early. I'm going to rest.","Je vais [me] coucher.|I'm going to go to bed.;Nous allons [nous] reposer.|We're going to rest.;Je [ne] me lève pas tôt.|I don't get up early."],
+["A few -er verbs change their spelling to keep their sound. Manger gives nous mangeons, commencer gives nous commençons, acheter gives j'achète, and essayer gives j'essaie.","Nous mangeons à midi. J'achète du pain.","We eat at noon. I buy bread.","Nous [mangeons] à huit heures.|We eat at eight o'clock. (manger);Nous [commençons] demain.|We start tomorrow. (commencer);J'[achète] des légumes.|I buy vegetables. (acheter)"],
+["Lire: je lis, il lit, nous lisons, ils lisent. Écrire: j'écris, il écrit, nous écrivons, ils écrivent. Dire: je dis, il dit, nous disons, vous dites, ils disent.","Elle lit une histoire et il dit bonne nuit.","She reads a story and he says good night.","Je [lis] un livre.|I'm reading a book. (lire);Ils [écrivent] à leur grand-mère.|They are writing to their grandmother. (écrire);Qu'est-ce que vous [dites] ?|What are you saying? (dire)"]],
 lessons:[
 {t:"In the morning",g:[0],
 w:`se réveiller|to wake up; se lever|to get up||lève,lèves,lèvent; se laver|to wash; se doucher|to have a shower; s'habiller|to get dressed||m'habille,t'habilles,s'habille,nous habillons; se brosser les dents|to brush your teeth||brosse les dents; se maquiller|to put on make-up; se raser|to shave; le matin|morning, in the morning|m; d'abord|first, first of all; ensuite|then, next; puis|then`,
@@ -89,7 +91,29 @@ Je ne me dépêche pas.|I'm not hurrying.
 Les enfants s'amusent dans le jardin.|The children are having fun in the garden.
 On regarde une série ce soir ?|Shall we watch a series this evening?
 La nuit, la rue est tranquille.|At night the street is quiet.
-Je suis très occupée cette semaine.|I'm very busy this week.`}
+Je suis très occupée cette semaine.|I'm very busy this week.`},
+{t:"Making dinner",g:[6],
+w:`couper|to cut; mélanger|to mix; cuire|to cook||cuit,cuisent; éplucher|to peel; chauffer|to heat; verser|to pour; la casserole|saucepan|f; la poêle|frying pan|f; le saladier|salad bowl|m; mettre la table|to lay the table||mets la table,mettons la table; servir|to serve||sers,sert,servons,servez; c'est prêt|it's ready`,
+s:`Nous mélangeons la farine et les œufs dans un saladier.|We mix the flour and eggs in a bowl.
+Coupe les oignons, s'il te plaît.|Cut the onions, please.
+J'épluche les carottes.|I'm peeling the carrots.
+Les pommes de terre cuisent dans une casserole.|The potatoes are cooking in a saucepan.
+Je chauffe l'huile dans la poêle.|I'm heating the oil in the frying pan.
+Il verse l'eau dans les verres.|He pours the water into the glasses.
+Tu mets la table ?|Will you lay the table?
+Elle sert la soupe. À table, c'est prêt !|She serves the soup. Come and eat, it's ready!`},
+{t:"Children's bedtime",g:[7],
+w:`s'endormir|to fall asleep||m'endors,s'endort,s'endorment; le bain|bath|m; le pyjama|pyjamas|m; la sieste|nap|f; le goûter|afternoon snack|m; aller chercher|to pick up, to fetch||vais chercher,va chercher; la nounou|childminder|f; emmener|to take (someone somewhere)||emmène,emmènes,emmènent; crier fort|to shout loudly||crie fort,crient fort; sage comme une image|as good as gold; bonne nuit|good night; le rêve d'enfant|childhood dream|m`,
+s:`Je vais chercher les enfants à l'école.|I pick the children up from school.
+La nounou emmène le bébé au parc.|The childminder takes the baby to the park.
+À quatre heures, ils prennent leur goûter.|At four o'clock they have their snack.
+Le petit fait la sieste.|The little one is having a nap.
+Après le bain, elle met son pyjama.|After her bath she puts on her pyjamas.
+Mon père lit une histoire et je m'endors.|My father reads a story and I fall asleep.
+Elle dit bonne nuit à tout le monde.|She says good night to everyone.
+Les garçons crient fort, mais Léa est sage comme une image.|The boys shout loudly, but Léa is as good as gold.
+Être pilote, c'est un rêve d'enfant.|Being a pilot is a childhood dream.`,
+n:[["pond","A meal of its own",["Le goûter is the snack French children have when they come out of school, at about half past four. Bread and chocolate is a classic."],"C'est l'heure du goûter !","It's snack time!"]]}
 ]});
 
 CH({ lv:2, tp:"Pour aller à la gare ?", en:"Getting around",
@@ -110,7 +134,9 @@ grammar:[
 ["Y means there, and replaces à, en, dans or chez with a place. It goes just before the verb, or before the infinitive if there is one.","Tu vas à la gare ? Oui, j'y vais. Je vais y aller.","Are you going to the station? Yes, I'm going there. I'm going to go there.","Au musée ? J'[y] vais demain.|To the museum? I'm going there tomorrow.;À Lyon ? Nous y [allons] en train.|To Lyon? We're going there by train.;À la plage ? On va [y aller] samedi.|To the beach? We're going to go there on Saturday."],
 ["To say where you come from, use de. It becomes du for le, des for les, and d' before a vowel. Venir goes je viens, tu viens, il vient, nous venons, vous venez, ils viennent.","Je viens du marché. Elle vient de la gare.","I've come from the market. She's come from the station.","Je viens [du] bureau.|I've come from the office.;Ils [viennent] de Nice.|They come from Nice. (venir);Le train arrive [de] Bordeaux.|The train is arriving from Bordeaux."],
 ["Venir de with an infinitive says what has just happened.","Le train vient de partir.","The train has just left.","Je viens [d'] arriver.|I have just arrived.;Le bus [vient] de partir.|The bus has just left. (venir);Nous [venons] de manger.|We have just eaten. (venir)"],
-["Pour with an infinitive means in order to. Sans with an infinitive means without doing something.","Je prends le bus pour aller au travail.","I take the bus to go to work.","J'achète un billet [pour] voyager.|I'm buying a ticket in order to travel.;Elle part [sans] dire au revoir.|She leaves without saying goodbye.;Je téléphone pour [réserver].|I'm phoning to book. (réserver)"]],
+["Pour with an infinitive means in order to. Sans with an infinitive means without doing something.","Je prends le bus pour aller au travail.","I take the bus to go to work.","J'achète un billet [pour] voyager.|I'm buying a ticket in order to travel.;Elle part [sans] dire au revoir.|She leaves without saying goodbye.;Je téléphone pour [réserver].|I'm phoning to book. (réserver)"],
+["To say how far away something is, put à before the distance or the time. To say how long something takes, use il faut.","La gare est à deux kilomètres. Il faut dix minutes à pied.","The station is two kilometres away. It takes ten minutes on foot.","C'est [à] cinq minutes d'ici.|It's five minutes from here.;Il [faut] une heure pour aller à Lille.|It takes an hour to get to Lille.;Lyon est à [combien] de kilomètres ?|How many kilometres away is Lyon?"],
+["In polite, careful French, turn the verb and subject round and join them with a hyphen. Add -t- between two vowels.","Avez-vous une chambre ? À quelle heure ferme-t-il ?","Do you have a room? What time does it close?","[Avez-vous] une réservation ?|Do you have a reservation? (avoir);[Pouvez-vous] m'aider ?|Can you help me? (pouvoir);À quelle heure [arrive-t-il] ?|What time does he arrive? (arriver)"]],
 lessons:[
 {t:"Asking the way",g:[0],
 w:`la rue|street|f; la place|square, seat|f; à droite|on the right, to the right; à gauche|on the left, to the left; tout droit|straight on; tourner|to turn; continuer|to continue; traverser|to cross; le pont|bridge|m; le feu|traffic light, fire|m|feux; en face de|opposite|en face du, en face de la|en face du; premier|first|=première; excusez-moi|excuse me`,
@@ -179,7 +205,29 @@ C'est un endroit très intéressant.|It's a very interesting place.
 Nous découvrons la région à vélo.|We are discovering the region by bicycle.
 Je voudrais louer une voiture.|I'd like to hire a car.
 N'oublie pas ton passeport !|Don't forget your passport!
-Il part sans sa valise.|He is leaving without his suitcase.`}
+Il part sans sa valise.|He is leaving without his suitcase.`},
+{t:"On the road",g:[6],
+w:`la route|road|f; l'autoroute|motorway|f; l'essence|petrol|f; la station-service|petrol station|f; le parking|car park|m; se garer|to park||me gare,se gare,nous garer; le conducteur|driver|=conductrice; le permis de conduire|driving licence|m; le panneau|sign|m|panneaux; la vitesse|speed|f; le kilomètre|kilometre|m; le camion|lorry, truck|m`,
+s:`La mer est à vingt kilomètres.|The sea is twenty kilometres away.
+On prend l'autoroute ou la petite route ?|Shall we take the motorway or the small road?
+Il n'y a plus d'essence, cherche une station-service.|There's no petrol left, look for a petrol station.
+Je me gare au parking du centre-ville.|I park in the town centre car park.
+Votre permis de conduire, s'il vous plaît.|Your driving licence, please.
+La conductrice regarde le panneau.|The driver is looking at the sign.
+La vitesse est limitée à 130.|The speed limit is 130.
+Il y a un camion devant nous.|There's a lorry in front of us.`},
+{t:"At the hotel",g:[7],
+w:`la réception|reception|f; la réservation|booking, reservation|f; le lit double|double bed|m; compris|included|=comprise; la climatisation|air conditioning|f; la serviette|towel, napkin|f; l'oreiller|pillow|m; la couverture|blanket|f; le bagage|piece of luggage|m; remplir|to fill, to fill in||remplissez,remplis; le rez-de-chaussée|ground floor|m; la note d'hôtel|hotel bill|f`,
+s:`Avez-vous une réservation ?|Do you have a reservation?
+Je voudrais une chambre avec un lit double.|I'd like a room with a double bed.
+Le petit déjeuner est-il compris ?|Is breakfast included?
+Pouvez-vous remplir ce papier ?|Can you fill in this form?
+La réception est au rez-de-chaussée.|Reception is on the ground floor.
+Y a-t-il la climatisation ?|Is there air conditioning?
+Il manque une serviette et un oreiller.|There's a towel and a pillow missing.
+J'ai froid, avez-vous une autre couverture ?|I'm cold, do you have another blanket?
+Où puis-je laisser mes bagages ?|Where can I leave my luggage?
+Je voudrais payer la note d'hôtel.|I'd like to pay the hotel bill.`}
 ]});
 
 CH({ lv:2, tp:"Chez le médecin", en:"Health and advice",
@@ -200,7 +248,9 @@ grammar:[
 ["Devoir means must or to have to: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. For softer advice, say tu devrais or vous devriez, you should.","Je dois partir. Tu devrais te reposer.","I must leave. You should rest.","Je [dois] rester au lit.|I must stay in bed.;Vous [devez] prendre rendez-vous.|You have to make an appointment.;Tu [devrais] voir un médecin.|You should see a doctor."],
 ["Depuis with the present says how long something has been going on. French says I am here since two days.","Je suis malade depuis deux jours.","I have been ill for two days.","Je suis malade [depuis] lundi.|I have been ill since Monday.;Elle [habite] ici depuis un an.|She has lived here for a year. (habiter);J'[ai] mal depuis hier.|It has hurt since yesterday."],
 ["For an instruction not to do something, put ne and pas round the verb. With reflexive verbs, say lève-toi and levez-vous, but ne te lève pas.","Ne fumez pas. Repose-toi !","Don't smoke. Get some rest!","Ne [mangez] pas trop.|Don't eat too much. (vous, manger);Repose-[toi] !|Rest! (tu);Reposez-[vous] !|Rest! (vous)"],
-["Si means if. With si and the present, the other half of the sentence takes the present, the imperative or the future. Si becomes s' only before il and ils.","Si tu es fatigué, va au lit.","If you're tired, go to bed.","[Si] tu as froid, ferme la fenêtre.|If you're cold, close the window.;[S'] il pleut, on reste ici.|If it rains, we'll stay here.;Si vous êtes malade, [restez] au lit.|If you're ill, stay in bed. (rester)"]],
+["Si means if. With si and the present, the other half of the sentence takes the present, the imperative or the future. Si becomes s' only before il and ils.","Si tu es fatigué, va au lit.","If you're tired, go to bed.","[Si] tu as froid, ferme la fenêtre.|If you're cold, close the window.;[S'] il pleut, on reste ici.|If it rains, we'll stay here.;Si vous êtes malade, [restez] au lit.|If you're ill, stay in bed. (rester)"],
+["To turn an adjective into an adverb, add -ment to the feminine: lente, lentement; douce, doucement. If the masculine ends in a vowel, add -ment to that: vrai, vraiment.","Respirez lentement. C'est vraiment grave ?","Breathe slowly. Is it really serious?","Marchez [lentement].|Walk slowly. (lent);C'est [vraiment] gentil.|That's really kind. (vrai);Il guérit [rapidement].|He is recovering quickly. (rapide)"],
+["Before a noun, plus, moins, trop and assez are followed by de, or d' before a vowel. With de, plus means more.","Mange plus de fruits et moins de sucre.","Eat more fruit and less sugar.","Il faut manger [moins] de sel.|You should eat less salt.;Tu as assez [de] médicaments ?|Do you have enough medicine?;Il y a trop [d'] accidents ici.|There are too many accidents here."]],
 lessons:[
 {t:"The body",g:[0],
 w:`le corps|body|m; la tête|head|f; la main|hand|f; le pied|foot|m; le bras|arm|m; la jambe|leg|f; le dos|back|m; le ventre|stomach, belly|m; la gorge|throat|f; la dent|tooth|f; l'oreille|ear|f; avoir mal à|to hurt, to have a pain in||mal à,mal au,mal aux`,
@@ -271,7 +321,27 @@ Elle a envie de sortir.|She feels like going out.
 Appelez vite un médecin !|Call a doctor quickly!
 Il y a un accident dans la rue.|There's been an accident in the street.
 Si tu es triste, appelle-moi.|If you're sad, call me.`,
-n:[["rest","French has what English is",["Hunger, thirst, heat, cold, sleepiness and fear all take avoir: you have them. Je suis chaud does not mean I'm hot, so stay with j'ai chaud."],"J'ai chaud, j'ai soif et j'ai sommeil.","I'm hot, thirsty and sleepy."]]}
+n:[["rest","French has what English is",["Hunger, thirst, heat, cold, sleepiness and fear all take avoir: you have them. Je suis chaud does not mean I'm hot, so stay with j'ai chaud."],"J'ai chaud, j'ai soif et j'ai sommeil.","I'm hot, thirsty and sleepy."]]},
+{t:"The face and more",g:[6],
+w:`le visage|face|m; le nez|nose|m; la bouche|mouth|f; le cou|neck|m; l'épaule|shoulder|f; le genou|knee|m|genoux; le doigt|finger|m; l'estomac|stomach (organ)|m; le cœur|heart|m; le dentiste|dentist|also la dentiste; doucement|gently, slowly; respirer|to breathe`,
+s:`Ouvrez la bouche, dit le dentiste.|Open your mouth, says the dentist.
+Respirez doucement par le nez.|Breathe gently through your nose.
+J'ai mal au cou et à l'épaule.|My neck and shoulder hurt.
+Le footballeur a mal aux genoux.|The footballer has sore knees.
+Elle s'est coupé le doigt.|She has cut her finger.
+Lave ton visage.|Wash your face.
+Le café me fait mal à l'estomac.|Coffee upsets my stomach.
+Marcher, c'est bon pour le cœur.|Walking is good for the heart.`},
+{t:"At the hospital",g:[7],
+w:`l'ambulance|ambulance|f; l'opération|operation|f; opérer|to operate on||opère,opérer; la piqûre|injection, sting|f; le pansement|dressing, plaster|m; la blessure|injury, wound|f; saigner|to bleed; se casser|to break (a bone)||se casse,s'est cassé,me casser; le plâtre|plaster cast|m; la chaise roulante|wheelchair|f; le sang|blood|m; le repos|rest|m`,
+s:`L'ambulance arrive.|The ambulance is coming.
+Il s'est cassé la jambe, il a un plâtre.|He has broken his leg, he has a cast.
+La blessure saigne, il faut un pansement.|The wound is bleeding, it needs a dressing.
+Il y a moins de sang maintenant.|There is less blood now.
+L'infirmière fait une piqûre.|The nurse is giving an injection.
+On va opérer Paul demain. L'opération est à neuf heures.|They're going to operate on Paul tomorrow. The operation is at nine.
+Elle est en chaise roulante pour un mois.|She is in a wheelchair for a month.
+Vous avez besoin de plus de repos.|You need more rest.`}
 ]});
 
 CH({ lv:2, tp:"Qu'est-ce que tu as fait ?", en:"What happened",
@@ -292,7 +362,9 @@ grammar:[
 ["Some verbs take être instead of avoir. Most are about coming and going: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, naître, mourir.","Je suis allé à Nice. Il est resté ici.","I went to Nice. He stayed here.","Je [suis] parti à midi.|I left at noon.;Nous [sommes] arrivés hier.|We arrived yesterday.;Il [est] resté à la maison.|He stayed at home."],
 ["With être, the past participle agrees with the subject. Add -e for a woman, -s for a group, and -es for a group of women.","Léa est sortie. Ils sont sortis.","Léa went out. They went out.","Léa est [allée] au marché.|Léa went to the market. (aller);Mes frères sont [partis].|My brothers have left. (partir);Mes sœurs sont [arrivées].|My sisters have arrived. (arriver)"],
 ["In the negative, ne and pas go round avoir or être, not round the past participle.","Je n'ai pas compris. Elle n'est pas venue.","I didn't understand. She didn't come.","Je n'ai [pas] mangé.|I haven't eaten.;Il [n'est] pas venu.|He didn't come.;Nous [n'avons] pas dormi.|We didn't sleep."],
-["Il y a with a length of time means ago. Pendant means for or during, about something that has finished.","Je suis arrivé il y a deux ans. J'ai travaillé pendant trois heures.","I arrived two years ago. I worked for three hours.","Il est parti [il y a] une heure.|He left an hour ago.;J'ai dormi [pendant] dix heures.|I slept for ten hours.;Elle est arrivée la semaine [dernière].|She arrived last week."]],
+["Il y a with a length of time means ago. Pendant means for or during, about something that has finished.","Je suis arrivé il y a deux ans. J'ai travaillé pendant trois heures.","I arrived two years ago. I worked for three hours.","Il est parti [il y a] une heure.|He left an hour ago.;J'ai dormi [pendant] dix heures.|I slept for ten hours.;Elle est arrivée la semaine [dernière].|She arrived last week."],
+["Reflexive verbs always take être in the passé composé. The little pronoun goes before être.","Je me suis levé tôt. Elle s'est promenée.","I got up early. She went for a walk.","Je me [suis] réveillé à cinq heures.|I woke up at five.;Elle s'[est] couchée tard.|She went to bed late.;Nous [nous sommes] promenés.|We went for a walk."],
+["Use en with a year, dans les années with a decade, and au with a century.","Il est né en 1840, au dix-neuvième siècle.","He was born in 1840, in the nineteenth century.","Elle est née [en] 1995.|She was born in 1995.;Il a vécu [au] vingtième siècle.|He lived in the twentieth century.;Dans les [années] soixante, tout a changé.|In the sixties, everything changed."]],
 lessons:[
 {t:"Last weekend",g:[0],
 w:`passer|to spend (time), to pass; trouver|to find; perdre|to lose||perdu,perds,perd; vendre|to sell||vendu,vends,vend; téléphoner à|to phone||téléphoné à; réussir|to succeed, to pass (an exam)||réussi; l'examen|exam|m; rire|to laugh||ri,ris,rit; hier soir|yesterday evening, last night; samedi|Saturday; dimanche|Sunday; quelque chose|something`,
@@ -352,5 +424,27 @@ Le roi a construit ce château au seizième siècle.|The king built this castle 
 La reine a habité ici pendant la guerre.|The queen lived here during the war.
 Raconte-moi ton histoire.|Tell me your story.
 C'est une ancienne église.|It's a former church.`,
-n:[["lookup","Three words for for",["Depuis is for something still going on: j'habite ici depuis un an. Pendant is for something finished: j'ai habité là pendant un an. Pour is for a plan: je pars pour un an."],"Je pars pour neuf mois.","I'm going away for nine months."]]}
+n:[["lookup","Three words for for",["Depuis is for something still going on: j'habite ici depuis un an. Pendant is for something finished: j'ai habité là pendant un an. Pour is for a plan: je pars pour un an."],"Je pars pour neuf mois.","I'm going away for nine months."]]},
+{t:"A camping trip",g:[6],
+w:`la tente|tent|f; camper|to camp; le lac|lake|m; se baigner|to go swimming, to bathe||s'est baigné,s'est baignée,sommes baignés,me baigner; le moustique|mosquito|m; la lampe de poche|torch|f; le sac à dos|rucksack|m; la colline|hill|f; allumer|to light, to switch on; s'ennuyer|to be bored||suis ennuyé,suis ennuyée,m'ennuie,s'ennuie; s'asseoir|to sit down||s'est assis,sommes assis,s'assied; le sentier|path|m`,
+s:`Nous avons campé au bord d'un lac.|We camped beside a lake.
+Paul s'est baigné, mais l'eau était froide.|Paul went swimming, but the water was cold.
+Nous nous sommes assis devant la tente.|We sat down in front of the tent.
+Les moustiques ont mangé toute la famille !|The mosquitoes ate the whole family!
+J'ai oublié ma lampe de poche dans mon sac à dos.|I left my torch in my rucksack.
+Le sentier monte sur la colline.|The path goes up the hill.
+On a allumé un feu.|We lit a fire.
+Je ne me suis pas ennuyée.|I wasn't bored.`},
+{t:"Famous lives",g:[7],
+w:`la naissance|birth|f; la mort|death|f; le peintre|painter|m or f; le scientifique|scientist|also la scientifique; inventer|to invent; l'invention|invention|f; la découverte|discovery|f; le prix Nobel|Nobel Prize|m; l'œuvre|work (of art)|f|œuvres; peindre|to paint||peint,peins,peignent; vécu|lived (past participle of vivre)|a vécu = lived; le héros|hero|=héroïne`,
+s:`Claude Monet est un peintre célèbre. Il a peint des nymphéas.|Claude Monet is a famous painter. He painted water lilies.
+Il a vécu à Giverny jusqu'à sa mort en 1926.|He lived in Giverny until his death in 1926.
+Marie Curie est une grande scientifique.|Marie Curie is a great scientist.
+Elle a reçu le prix Nobel en 1903 et en 1911.|She received the Nobel Prize in 1903 and 1911.
+Sa découverte a changé la médecine.|Her discovery changed medicine.
+Louis Braille a inventé un alphabet au dix-neuvième siècle.|Louis Braille invented an alphabet in the nineteenth century.
+C'est une invention très utile.|It's a very useful invention.
+La naissance de mon fils a changé ma vie.|The birth of my son changed my life.
+Quelle est ton œuvre préférée ?|What's your favourite work?
+Pour moi, c'est un héros.|To me, he's a hero.`}
 ]});

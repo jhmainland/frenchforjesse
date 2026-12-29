@@ -10,7 +10,7 @@ const VOLUMES = [
   { r: "I", cefr: "A1", title: "Getting going", stage: "Mid A1", img: "covers/volume-1.webp", cap: "A row of old shops, one of them a perfumery" },
   { r: "II", cefr: "A1 to A2", title: "Everyday life", stage: "A1 to A2", img: "covers/volume-2.webp", cap: "A village church above a river" },
   { r: "III", cefr: "A2", title: "Ready for A2", stage: "A2", img: "covers/volume-3.webp", cap: "A château beside the water" },
-  { r: "IV", cefr: "B1.1", title: "Into B1", stage: "B1.1", img: "covers/volume-4.webp", cap: "The École militaire in Paris" },
+  { r: "IV", cefr: "B1.1", title: "Into B1", stage: "B1.1", img: "covers/volume-4.webp", cap: "A stone jetty and a church tower on the Breton coast" },
   { r: "V", cefr: "B1.2", title: "Ready for B1", stage: "B1.2", img: "covers/volume-5.webp", cap: "Fishing boats on the open sea" }
 ];
 // AI Tutor scenes: [level, title, who the AI plays]. Add new scenes at the end: a saved chat remembers its scene by position.

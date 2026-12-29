@@ -20,7 +20,7 @@ facts:[
 steps:[
 ["Volumes I to III, for the A2","These cover the grammar and everyday topics of the A2: introductions, shopping, health, travel, the past, plans and letters."],
 ["Volumes IV and V, for the B1","These add what the B1 asks for: opinions, the subjunctive, imagining and regretting, reported speech, argument and storytelling."],
-["Sit a practice paper after each volume","Papers 1 to 3 follow the shape of the A2, and Papers 4 and 5 the shape of the B1. Your result shows which of the four parts needs more work."],
+["Sit a practice paper after each volume","Papers 1 to 3 follow the shape of the A2. Paper 4 takes you from A2 to B1, and Paper 5 is at B1. Both use the shape of the B1 exam. Your result shows which of the four parts needs more work."],
 ["Speak and listen every day","One lesson a day is plenty. Add ten minutes with the flashcards, some French radio, and a chat in the AI Tutor or, better still, with the baker."]],
 link:"https://www.france-education-international.fr/diplome/delf-tout-public"
 };

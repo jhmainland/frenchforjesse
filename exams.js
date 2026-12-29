@@ -1,4 +1,4 @@
-// Five practice papers. Each follows the four parts of the DELF: listening, reading, writing and speaking, 25 points each. Papers 1 to 3 lead up to the A2 exam. Papers 4 and 5 follow the B1.
+// Five practice papers. Each follows the four parts of the DELF: listening, reading, writing and speaking, 25 points each. Papers 1 to 3 lead up to the A2 exam. Paper 4 (A2 to B1) and Paper 5 (B1) follow the B1.
 // reading, listening: the texts. rq, lq: questions [question, right answer, wrong, wrong, the line that proves it]; the page shuffles the options.
 // write: the writing tasks (two at A2, one at B1). talk: topics for the conversation. role: the role-play that ends it. open: the examiner's first line.
 // Paper 1 asks its questions in English. The others ask them in French, as the real exam does. Keep each listening script under 2,000 characters.

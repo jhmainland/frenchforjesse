@@ -3,8 +3,8 @@ const LEVELS = [
   { n: 1, cefr: "A1", name: "Level 1", can: "Introduce yourself, shop for food, talk about family and home, and make plans." },
   { n: 2, cefr: "A1 to A2", name: "Level 2", can: "Describe your day, find your way, see a doctor and say what happened." },
   { n: 3, cefr: "A2", name: "Level 3", can: "Talk about memories and future plans, compare things, and write letters and invitations: the skills the DELF A2 asks for." },
-  { n: 4, cefr: "B1.1", name: "Level 4", can: "Give an opinion, imagine and regret, follow the news, and write a formal letter." },
-  { n: 5, cefr: "B1.2", name: "Level 5", can: "Talk about working life, build an argument, tell a good story and catch the nuances: the skills the DELF B1 asks for." }
+  { n: 4, cefr: "B1.1", paper: "A2 to B1", name: "Level 4", can: "Give an opinion, imagine and regret, follow the news, and write a formal letter." },
+  { n: 5, cefr: "B1.2", paper: "B1", name: "Level 5", can: "Talk about working life, build an argument, tell a good story and catch the nuances: the skills the DELF B1 asks for." }
 ];
 const VOLUMES = [
   { r: "I", cefr: "A1", title: "Getting going", stage: "Mid A1", img: "covers/volume-1.webp", cap: "A row of old shops, one of them a perfumery" },

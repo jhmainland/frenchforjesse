@@ -56,7 +56,7 @@ J'écrivais dans un cahier bleu.|I used to write in a blue exercise book.
 On jouait au ballon à la récréation.|We used to play ball at break.
 Les mathématiques étaient ma matière préférée.|Maths was my favourite subject.
 L'examen oral était difficile.|The oral exam was difficult.`,
-n:[["tick","School years run backwards",["French children start le collège at about 11, in sixième, and count down: sixième, cinquième, quatrième, troisième. Then comes le lycée: seconde, première and terminale."],"Elle est en troisième.","She is in her last year of collège."]]},
+n:[["head","School years run backwards",["French children start le collège at about 11, in sixième, and count down: sixième, cinquième, quatrième, troisième. Then comes le lycée: seconde, première and terminale."],"Elle est en troisième.","She is in her last year of collège."]]},
 {t:"And then, one day",g:[3],
 w:`soudain|suddenly; un jour|one day; quand même|all the same; pendant que|while; entendre|to hear||entendu,entends,entend; le bruit|noise|m; le feu d'artifice|fireworks|m; la lune|moon|f; l'étoile|star|f; le ciel|sky|m; noir|black, dark|=noire; se perdre|to get lost||se perdent,sommes perdus,suis perdu,suis perdue`,
 s:`Un jour, nous nous sommes perdus dans la forêt.|One day we got lost in the forest.
@@ -180,7 +180,7 @@ Je voudrais échanger ce manteau vert.|I'd like to exchange this green coat.
 Vous pouvez me rembourser ?|Can you give me a refund?
 J'aime le jaune et le blanc.|I like yellow and white.
 De quelle couleur est ta robe ?|What colour is your dress?`,
-n:[["tick","Size or shoe size?",["La taille is for clothes and la pointure is for shoes. French sizes differ from Australian and British ones, so it's best to try things on: je peux l'essayer ?"],"Vous faites quelle taille ?","What size do you take?"]]},
+n:[["head","Size or shoe size?",["La taille is for clothes and la pointure is for shoes. French sizes differ from Australian and British ones, so it's best to try things on: je peux l'essayer ?"],"Vous faites quelle taille ?","What size do you take?"]]},
 {t:"Presents for everyone",g:[4],
 w:`offrir|to give (as a present), to offer||offre,offres,offert,offrent; donner|to give; montrer|to show; expliquer|to explain; envoyer|to send||envoie,envoies,envoient; prêter|to lend; le bijou|piece of jewellery|m|bijoux; le parfum|perfume|m; le bouquet|bunch of flowers|m; plaire à|to please||plaît,plu; merci|thank you; la surprise|surprise|f`,
 s:`Je lui offre un bijou.|I'm giving her a piece of jewellery.

@@ -385,7 +385,7 @@ C'est mon dernier avertissement !|That's my last warning!
 Je t'avais averti.|I had warned you.
 Lisez bien la consigne avant de répondre.|Read the instruction carefully before you answer.
 Elle a insisté pour payer.|She insisted on paying.`,
-n:[["tick","Read la consigne twice",["In an exam, la consigne is the instruction above each exercise. It tells you how many answers to tick, how many words to write and whom you are writing to. Many lost points come from skipping it."],"Lisez la consigne avant de commencer.","Read the instructions before you start."]]},
+n:[["head","Read la consigne twice",["In an exam, la consigne is the instruction above each exercise. It tells you how many answers to tick, how many words to write and whom you are writing to. Many lost points come from skipping it."],"Lisez la consigne avant de commencer.","Read the instructions before you start."]]},
 {t:"Give it to me",g:[4],
 w:`passer|to pass, to hand||passe-moi,passe-le-moi; tendre la main|to hold out one's hand||tend la main; rapporter|to bring back; déposer|to drop off, to put down; ramasser|to pick up; attraper|to catch; lancer|to throw, to launch; accrocher|to hang up; le colis|parcel|m; le tiroir|drawer|m; le tas|pile, heap|m; le bazar|mess, jumble|m`,
 s:`Le sel ? Passe-le-moi, s'il te plaît.|The salt? Pass it to me, please.

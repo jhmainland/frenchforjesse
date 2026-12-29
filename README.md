@@ -43,4 +43,4 @@ Then open http://localhost:8000. There is no build step.
 
 ## Credits
 
-Many of the illustrations are adapted from the lithographs of Félix Benoist in *La Bretagne contemporaine* (1865) and the plates of Émile Muller in *Habitations ouvrières et agricoles* (1855–56).
+Many of the illustrations are adapted from the lithographs of Félix Benoist in *La Bretagne contemporaine* (1865) and the plates of Émile Muller in *Habitations ouvrières et agricoles* (1855–56). The cheesemaking tools are from Diderot and d’Alembert’s *Encyclopédie*; keep the figure number beside each one. The duck with the green tick appears only when an exercise is finished.

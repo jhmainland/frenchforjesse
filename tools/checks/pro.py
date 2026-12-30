@@ -16,6 +16,8 @@ with P() as p:
             T=open(d.value.path(),encoding='utf8').read().split('\n')
             if len(T)!=N*12 or any(len(x.split('\t'))!=2 or '_____' not in x for x in T):bad.append(('cards',len(T)))
             print(d.value.suggested_filename,'|',T[0])
+        G=g.evaluate("PD.flatMap(d=>d.mots.map(m=>m.en))")
+        if len(set(G))!=len(G) or len(set(X:=g.evaluate("PD.flatMap(d=>d.mots.map(m=>m.x))")))!=len(X):bad.append(('repeated',[x for x in G if G.count(x)>1]))
         for n in range(1,N+1):
             g.evaluate('h=>location.hash=h',f'pro-{n}');g.wait_for_timeout(150);wide(n);g.screenshot(path=f'/tmp/t/pro-{n}-{w}.png',full_page=True)
             t=g.inner_text('main')
@@ -38,10 +40,10 @@ with P() as p:
                     g.click('[data-k=e][data-a=pavis]');g.wait_for_timeout(150)
                     if g.inner_text('main').count('Bien vu.')!=4:bad.append((n,'listening advice'))
             else:
-                D=g.evaluate('n=>PD[n-1].dictee.map(x=>x[0])',n)
-                for j,s in enumerate(D):g.fill(f'#p{n}-d-{j}',plain(s).lower().rstrip('.') if j!=1 else plain(s).replace('obtenues','obtenu'))
+                D=g.evaluate('n=>PD[n-1].dictee.map(x=>x[0])',n);X=max(re.findall(r'[^\W\d_]+',D[1]),key=len)
+                for j,s in enumerate(D):g.fill(f'#p{n}-d-{j}',plain(s).lower().rstrip('.') if j!=1 else plain(s).replace(plain(X),plain(X)[:-1]+'zz'))
                 g.click('[data-k=dc]')
-                if '4 phrases sans faute sur 5' not in g.inner_text('main') or g.locator('.pq u').all_inner_texts()!=['obtenues']:bad.append((n,'dictation',g.locator('.pq u').all_inner_texts()))
+                if '4 phrases sans faute sur 5' not in g.inner_text('main') or [x.strip('.,') for x in g.locator('.pq u').all_inner_texts()]!=[X]:bad.append((n,'dictation',g.locator('.pq u').all_inner_texts()))
             if ai:
                 g.fill(f'#p{n}-c','Bonjour, merci.');g.click('[data-k=c][data-a=pavis]');g.wait_for_timeout(150)
                 if 'Le ton convient.' not in g.inner_text('#part-3'):bad.append((n,'email advice'))

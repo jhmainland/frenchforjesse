@@ -30,7 +30,7 @@ textarea,input,select{font:20px/1.4 "EB Garamond",Garamond,Georgia,serif;width:1
 .lib [hidden]{display:none!important}.lib .libg h2{margin:40px 0 6px}.lib .libg:first-child h2{margin-top:0}.lib .libg h2 a{color:inherit;text-decoration:none}.lib .libg h2 a:hover{text-decoration:underline}.lib div.libi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0}.lib div.libi h3{margin-top:0}.lib div.libi p{margin:0 0 8px;max-width:none}.lib div.libi p:last-child{margin:0}.lib a.note{color:var(--dim)}.lib li.libi{row-gap:0}.lib li.libi>[data-skip]{grid-column:2}.lib li.libi>.tp{grid-row:1/3}.lib li.libi a.note span{white-space:nowrap}.lib li.libi a.note{font-size:.8em}#lib-q{max-width:520px;margin-top:6px}#lib-n{min-height:1.5em;margin:8px 0 0}
 @media(min-width:921px) and (max-width:1160px){body>nav[aria-label]{padding-inline:18px}body>nav[aria-label] a{padding:11px 7px;font-size:17px;white-space:nowrap}}
 .forms{gap:26px clamp(24px,5vw,64px)}.forms h3{margin:0 0 4px}.forms .vtab{font-size:19px}.forms .vtab th,.forms .vtab td{padding:7px 10px 7px 0}.forms .vtab .note{font-size:16px}
-@media(max-width:760px){.wk>img[src*=spatule]{height:150px;width:auto!important}}
+@media(max-width:760px){.lib-duo .duo img{height:150px}}
 </style></head><body>
 <style>
 nav{display:flex;gap:4px;overflow-x:auto;align-items:center;padding:8px max(5vw,16px);background:var(--deep)}
@@ -340,7 +340,7 @@ const libGrammar=()=>UNITS.map((u,i)=>`<div class="libg"><h2><a href="#unit-${i+
 const libWords=()=>{const seen=new Set(),W=EACH.flatMap(({u,i,l,n})=>u.v.slice(l.from,l.to).map(v=>({v,i,n}))).filter(({v})=>{const k=v[0].toLowerCase()+"|"+v[1];return!seen.has(k)&&seen.add(k)}).map(x=>({...x,k:noArticle(x.v[0]).replace(/^(?:se |s')(?=.)/,"").replace(/[^a-z ]/g,"").replace(/\s+/g," ").trim()})).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0),G={};
   W.forEach(x=>(G[x.k[0].toUpperCase()]??=[]).push(x));
   return Object.entries(G).map(([c,L])=>`<div class="libg"><h2>${c}</h2><ul class="words">${L.map(({v,i,n})=>`<li class="libi" ${v[4]?.length?`data-f="${esc(v[4].join(" "))}"`:""}><span class="tp" lang="fr">${esc(asWord(v))}${sp(v[0])}</span><span>${esc(v[1])}${v[3]?` <span class="note">(${esc(v[3])})</span>`:""}</span><span data-skip>${libLink(i,n,chapter(i).split(":")[0],"Lesson "+(n+1))}</span></li>`).join("")}</ul></div>`).join("")};
-const libPage=(tool,h,p,ph,body)=>`<section class="band sun"><div class="in">${tk(tool,`<h1>${h}</h1><p>${p}</p>${libSearch(ph)}`)}</div></section><section class="band"><div class="in lib">${body}</div></section>`;
+const libPage=(tool,h,p,ph,body)=>`<section class="band sun lib-duo"><div class="in"><div class="wk">${tool}<div><h1>${h}</h1><p>${p}</p>${libSearch(ph)}</div></div></div></section><section class="band"><div class="in lib">${body}</div></section>`;
 /* The headings of the main pages carry a cheesemaking tool. */
 const tk=(t,h)=>`<div class="wk">${art(t)}<div>${h}</div></div>`;
 /* ---------- views ---------- */
@@ -359,8 +359,8 @@ delf(){return `<section class="band sun"><div class="in">${tk("ratelier",`<h1>Ab
   <section class="band"><div class="in two">${DELF.exams.map(x=>`<div><h2>${esc(x.name)}</h2><p>${esc(x.can)}</p>${x.parts.map(([f,e,t])=>`<div class="eg"><p class="tp" lang="fr">${esc(f)}</p><p>${esc(e)}</p><p class="note">${esc(t)}</p></div>`).join("")}</div>`).join("")}</div></section>
   <section class="band soft"><div class="in two">${DELF.facts.map(([t,x])=>`<div class="rule"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div></section>
   <section class="band"><div class="in">${kh("read","<h2>Getting ready with this course</h2>")}<div class="nook"><ol class="steps">${DELF.steps.map(([t,x])=>`<li><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join("")}</ol>${art("baratte","tool")}</div><div class="row"><a class="btn go" href="#exams">See the practice papers</a><a class="btn" href="#unit-1-0">Go to the first lesson</a><a class="btn" href="${esc(DELF.link)}" target="_blank" rel="noopener">Official DELF website</a></div></div></section><div class="scene low">${art("ferme")}</div>`},
-grammar(){return libPage("spatule","Grammar","Every grammar tip and note, in the order the course teaches them.","Search the grammar",libGrammar())},
-dictionary(){return libPage("egouttoir","Dictionary","Every word in the course, from A to Z, with the lesson that first teaches it.","Search in French or English",libWords())},
+grammar(){return libPage(`<div class="duo">${art("spatule")}${art("brassoir3")}</div>`,"Grammar","Every grammar tip and note, in the order the course teaches them.","Search the grammar",libGrammar())},
+dictionary(){return libPage(art("egouttoir"),"Dictionary","Every word in the course, from A to Z, with the lesson that first teaches it.","Search in French or English",libWords())},
 /* Verbs: choose a tense (blue) and a verb (red), and one table appears. Either can be "All", but not both. */
 verbs(){const t=verbT(),{g,w}=verbW(),allT=S.va==="t",allV=S.va==="v",T=TENSES[t],WHO=["je","tu","il","nous","vous","ils"];
   const parts=f=>f.map(([a,b])=>b?`<b>${esc(a)}</b>`:esc(a)).join(""),tb=(i,l)=>`<button data-a="vtense" data-i="${i}" lang="fr" aria-pressed="${allT||i===t}">${l}</button>`,vb=(v,l)=>`<button data-a="vpick" data-v="${v}" lang="fr" aria-pressed="${allV||v===w.v}">${l||v}</button>`;

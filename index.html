@@ -179,7 +179,7 @@ footer .credit{font-size:13px;line-height:1.45;color:var(--dim);margin:0}footer 
 <script src="bonus.js"></script>
 <script src="pro.js"></script>
 <script src="languages.js"></script>
-<script src="cloud.js"></script>
+<script src="names.js"></script>
 <script>
 /* The footer takes the colour of the last band on the page. */
 function matchFoot(){const f=document.querySelector("footer"),m=document.querySelector("main");if(!f||!m)return;let l=m.lastElementChild;while(l&&(l.hidden||!l.offsetHeight))l=l.previousElementSibling;let c="";for(let e=l;e&&e!==document.body;e=e.parentElement){const g=getComputedStyle(e).backgroundColor;if(g&&g!=="transparent"&&!/,\s*0\)$/.test(g)){c=g;break}}f.style.background=c||getComputedStyle(document.body).backgroundColor;f.classList.toggle("dark",!!(l&&l.closest(".dark")))}
@@ -216,28 +216,22 @@ Promise.all([use("db"),use("user")]).then(async([d,u])=>{db=d;if(!d)return;
   try{uid=await u?.id()}catch(e){}
   if(uid)try{const p=await d.doc("data/users/"+uid+"/progress").get();if(p.exists){const v=moved(p.data());merge(v);keep();draw()}}catch(e){}
 });
-const sync=()=>{keep();if(db&&uid)db.doc("data/users/"+uid+"/progress").set({ord:2,done:S.done,les:S.les,results:S.results.slice(0,30),rw:S.rw||{}}).catch(()=>{});clSoon()};
+const sync=()=>{keep();if(db&&uid)db.doc("data/users/"+uid+"/progress").set({ord:2,done:S.done,les:S.les,results:S.results.slice(0,30),rw:S.rw||{}}).catch(()=>{});NAMES.soon()};
 
+/* People who come from the front page shared with Lainim Tok Pisin (?pacific in the address) see a general name. Jesse's own link keeps hers. */
+if(/[?&]pacific\b/.test(location.search)){const n="Learn French",a=$("nav-k").nextSibling;a.textContent=n;document.title=n}
+const TITLE=/[?&]pacific\b/.test(location.search)?"Apprendre le fran\u00e7ais (Learn French)":"French for Jesse";
 /* ---------- names ----------
-   The public site opens with a welcome screen (V.login): sign in with a username, make one, or carry on without. There is no password. Progress then follows the learner to any device. cloud.js says where it is kept. S.me: the name in use.
+   The public site opens with a welcome screen (V.login): sign in with a username, make one, or carry on without. There is no password. Progress then follows the learner to any device. names.js does the work and says where it is kept. The same username works in Lainim Tok Pisin.
    Saving always loads and merges first, so a phone and a laptop never overwrite each other. In the Claude version the Claude account does this instead. */
-const CL=typeof CLOUD==="object"&&CLOUD.project&&CLOUD.key&&!window.claude?.use&&(location.protocol!=="file:"||CLOUD.test),meId=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,30);
-let meMode="in",clMsg="",clBusy=false,clT=0,clLast=0;
-const clUrl=n=>`https://firestore.googleapis.com/v1/projects/${CLOUD.project}/databases/(default)/documents/learners/${meId(n)}?key=${CLOUD.key}`;
-const clGet=async n=>{const r=await fetch(clUrl(n),{cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw r.status;return moved(JSON.parse((await r.json()).fields.data.stringValue))};
-const clData=()=>({ord:2,done:S.done,les:S.les,results:S.results.slice(0,30),rw:S.rw||{}}),clSame=(a,b)=>{const f=x=>x&&typeof x==="object"?Array.isArray(x)?x.map(f):Object.keys(x).sort().map(k=>[k,f(x[k])]):x;return JSON.stringify(f(a))===JSON.stringify(f(b))};
-const clPut=async n=>{const r=await fetch(clUrl(n),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{data:{stringValue:JSON.stringify(clData())},at:{integerValue:String(Date.now())}}})});if(!r.ok)throw r.status};
-const clNow=async()=>{if(!CL||!S.me)return true;const me=S.me;clLast=Date.now();try{const v=await clGet(me);if(S.me!==me)return true;const was=clData();if(v)merge(v);keep();if(!v||!clSame(v,clData()))await clPut(me);const news=!clSame(was,clData())||clMsg;clMsg="";if(news)draw();return true}
-  catch(e){clMsg="Your progress is safe on this device, but it could not be sent just now. It will try again by itself.";if(view()==="course")draw();return false}};
-function clSoon(){if(!CL||!S.me)return;clearTimeout(clT);clT=setTimeout(clNow,1500)}
-if(CL){addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(Date.now()-clLast>2e4)clNow()}else if(clT&&S.me)clNow()});addEventListener("online",clSoon);setTimeout(clNow,0)}
-const meNew=()=>CL&&!S.me&&!S.skip;
+const CL=NAMES.on;let meMode="in",clMsg="",clBusy=false;
+NAMES.join("fr",(v,news)=>{if(v){const f=()=>JSON.stringify([S.done,S.les,S.results,S.rw||{}]),was=f();merge(v);if(f()!==was)news=true}keep();clMsg=NAMES.failed?"Your progress is safe on this device, but it could not be sent just now. It will try again by itself.":"";if(news)draw()});
+const meNew=()=>CL&&!NAMES.me&&!NAMES.skip;
 /* The form, on the welcome screen and, for anyone who carried on without a username, on the Lessons page. meMode: "in" to sign in, "new" to make a username. */
 const meForm=()=>{const mk=meMode==="new";return `<div class="vpick blue" role="group" aria-label="Sign in or make a username">${[["in","Sign in"],["new","Make a username"]].map(([k,l])=>`<button id="mem-${k}" data-a="memode" data-k="${k}" aria-pressed="${meMode===k}">${l}</button>`).join("")}</div>
   <form data-f="me"><label for="me-in">${mk?"Choose a username":"Your username"}</label><div class="row"><input id="me-in" data-d value="${esc(S.d["me-in"]||"")}" maxlength="30" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="go" ${clBusy?"disabled":""}>${clBusy?"One moment":mk?"Make it":"Sign in"}</button></div></form>
   <p class="memsg" role="status">${esc(clMsg)}</p><p class="note">${mk?"Use at least three letters or numbers. There is no password, so anyone who types your username can open your progress. Choose one that others won\u2019t guess, and leave out your surname.":"There is no password. Just type the username you made."}</p>`};
-const meBox=()=>!CL?"":`<div class="me">${S.me?`<p><b>Signed in as ${esc(S.me)}.</b> Your finished lessons and words are saved. Sign in with the same username on your phone or laptop to carry on there.</p>${clMsg?`<p class="memsg" role="status">${esc(clMsg)}</p>`:""}<button data-a="meout" ${clBusy?"disabled":""}>Sign out</button>`:`<h2>Save your progress</h2>${meForm()}`}</div>`;
-const meIs=async n=>{S.me=n;delete S.skip;clMsg="";delete S.d["me-in"];keep();draw(1);await clNow()};
+const meBox=()=>!CL?"":`<div class="me">${NAMES.me?`<p><b>Signed in as ${esc(NAMES.me)}.</b> Your finished lessons and words are saved. Sign in with the same username on your phone or laptop to carry on there. It works in Lainim Tok Pisin too.</p>${clMsg?`<p class="memsg" role="status">${esc(clMsg)}</p>`:""}<button data-a="meout" ${clBusy?"disabled":""}>Sign out</button>`:`<h2>Save your progress</h2>${meForm()}`}</div>`;
 
 /* ---------- AI ---------- */
 const STYLE=()=>`You are an expert teacher of French as spoken in France, working with an adult English speaker who is preparing for the DELF, at A2 or B1. Write natural, correct, standard French with all its accents.
@@ -390,7 +384,7 @@ const view=()=>location.hash.slice(1)||"home";
 const V={
 /* François's speech bubble pops up when it scrolls into view, once per visit. */
 home(){const [href,label]=nextUp(),c=doneCount();
-  return `<section class="band sun" style="padding-top:20px"><div class="in hero"><div><h1>French for Jesse</h1>
+  return `<section class="band sun" style="padding-top:20px"><div class="in hero"><div><h1>${TITLE}</h1>
   <div class="row">${c?`<a class="btn go" href="#${href}">Continue: ${esc(label)}</a>`:""}<a class="btn" href="#words">Drill your words</a><a class="btn rouge" href="#verb-drill">Drill your verbs</a></div></div><div class="hi ${popped?"on":""}"><div><p class="tp" lang="fr">${esc(tx("home-0",HELLO[0]))}</p><p>${esc(HELLO[1])}</p></div>${guidePic("flag")}</div></div></section>${placement()}${scene}`},
 /* The first thing a learner sees on the public site. */
 login(){return `<section class="band sun langpage"><div class="in">${wk("wave",`<h1 lang="fr">Bienvenue\u00a0!</h1>`)}<div class="me"><p>A username saves your finished lessons and the words you are learning, so you can carry on from your phone or your laptop.</p>${meForm()}</div><p><button class="skip" data-a="meskip">Carry on without a username</button></p><p class="note">Without one, your progress stays on this device only. You can make one later on the Lessons page.</p></div></section>`},
@@ -836,10 +830,10 @@ dvcheck:()=>{const q=drillNow(),N=S.dn||[0,0];S.dk=1;S.dn=[N[0]+(got(q,"vd")?1:0
 dnext:()=>{S.dk=0;S.dq=verbPick(drillT(),drillV(),S.dq);delete S.d.vd;keep();draw();$("vd")?.focus({preventScroll:true})},
 rcheck:e=>{const k="u"+(+e.i+1)+"-lr";lock(k,LISTEN[e.i].map((_,j)=>[`${k}-${j}`,S.d[`${k}-${j}`]==1]));keep();draw()},
 memode:e=>{meMode=e.k;clMsg="";keep();draw();$("me-in")?.focus()},
-meskip:()=>{S.skip=1;clMsg="";keep();draw(1)},
+meskip:()=>{NAMES.noName();clMsg="";keep();draw(1)},
 /* The next person on this device starts clean, once everything is safely stored under the old name. */
-meout:async()=>{clBusy=true;draw();const ok=await clNow();clBusy=false;if(!ok){clMsg="Your progress could not be sent, so you are still signed in. Check the connection and try again.";return draw()}
-  clearTimeout(clT);S={done:{},les:{},results:[],d:{},chk:{},fb:{},more:{},chat:null,ex:null,res:null,rev:{},show:{},ord:2};clMsg="You are signed out, and everything is saved.";meMode="in";keep();draw(1)},
+meout:async()=>{clBusy=true;draw();const ok=await NAMES.out();clBusy=false;if(!ok){clMsg="Your progress could not be sent, so you are still signed in. Check the connection and try again.";return draw()}
+  S={done:{},les:{},results:[],d:{},chk:{},fb:{},more:{},chat:null,ex:null,res:null,rev:{},show:{},ord:2};clMsg="You are signed out, and everything is saved.";meMode="in";keep();draw(1)},
 wdpick:()=>{S.wop=!S.wop;keep();draw()},
 wdvol:e=>{const vs=S.wv||[],v=+e.k;S.wv=e.k==="all"?[]:vs.includes(v)?vs.filter(x=>x!==v):[...vs,v];delete S.wd;delete S.d["wd-in"];keep();draw()},
 wddir:e=>{if(e.k==="both")delete S.wt;else S.wt=e.k;if(S.wd)S.wd.bad=0;delete S.d["wd-in"];keep();draw()},
@@ -873,9 +867,9 @@ Return only JSON: {"reply":"French","en":"English translation","fix":null or {"b
 const F={
 vq:e=>{const q=S.vq["t"+(+e.k+1)],t=(S.d["vq-in"]||"").trim();if(t&&!q.bad)vqStep(+e.k,t)},
 me:async()=>{const n=(S.d["me-in"]||"").trim().replace(/\s+/g," "),mk=meMode==="new";if(clBusy)return;const say=t=>{clBusy=false;clMsg=t;draw();$("me-in")?.focus({preventScroll:true})};
-  if(meId(n).length<3)return say("A username needs at least three letters or numbers.");
-  clBusy=true;clMsg="";draw();try{const v=await clGet(n);if(mk&&v)return say(`\u201c${n}\u201d is already taken. Choose another, or sign in if it is yours.`);if(!mk&&!v)return say(`There is no username \u201c${n}\u201d yet. Check the spelling, or make it.`);clBusy=false;await meIs(n)}
-  catch(e){say("The username could not be checked. Look at your connection and try again, or carry on without one for now.")}},
+  clBusy=true;clMsg="";keep();draw();const no=await NAMES.enter(n,mk);
+  if(no)return say({short:"A username needs at least three letters or numbers.",taken:`\u201c${n}\u201d is already taken. Choose another, or sign in if it is yours.`,unknown:`There is no username \u201c${n}\u201d yet. Check the spelling, or make it.`,offline:"The username could not be checked. Look at your connection and try again, or carry on without one for now."}[no]);
+  clBusy=false;delete S.d["me-in"];keep();draw(1)},
 wd:()=>{const {q}=wdSync(),t=(S.d["wd-in"]||"").trim(),c=q.deck[0];if(!t||q.bad||!c)return;wdStep(quizOk(core(c[0])[c[1]],S.wt||c[2],t),t)},
 wq:e=>{const q=S.wq[e.k],t=(S.d["wq-in"]||"").trim();if(!t||q.bad)return;const [i,to]=q.deck[0];wqStep(e.k,quizOk(core(e.k)[i],to,t),t)},
 chat:()=>{const t=(S.d["chat-in"]||"").trim();if(B.chat)return;const last=S.chat.m.at(-1);if(!t&&!last?.me&&last)return;if(t){S.chat.m.push({me:1,t});S.d["chat-in"]=""}chat()},

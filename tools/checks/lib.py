@@ -13,7 +13,8 @@ with P() as p:
     g=b.new_page(viewport={'width':1200,'height':900});g.on('pageerror',lambda e:er.append(str(e)));g.goto(U+'#grammar');g.wait_for_timeout(300)
     vis=lambda:g.evaluate("[...document.querySelectorAll('.libi')].filter(x=>x.offsetParent).map(x=>x.innerText)");note=lambda:g.inner_text('#lib-n')
     n=len(vis());want=g.evaluate("UNITS.reduce((s,u)=>s+1+[u.first,...u.lessons].reduce((t,l)=>t+l.points.length+l.notes.length,0),0)+BL.reduce((s,L)=>s+L.tips.length+L.notes.length,0)");print('tips and notes',n,'of',want)
-    if n!=want:bad.append('grammar count')
+    want-=2 # François saying hello and goodbye is not grammar
+    if n!=want or any('Meet your guide' in x for x in vis()):bad.append('grammar count')
     I=g.evaluate("[...document.querySelectorAll('.libi')].map(x=>[x.querySelector('a').hash,x.querySelector('.tp').textContent,x.querySelector('a').innerText])")
     g.goto(U+'#dictionary');g.wait_for_timeout(300);n=len(vis());want=g.evaluate("new Set([...UNITS.flatMap(u=>u.v),...PRO_WORDS.flat()].map(v=>v[0].toLowerCase()+'|'+v[1])).size");print('words',n,'of',want,'letters',g.evaluate("[...document.querySelectorAll('.libg h2')].map(x=>x.textContent).join('')"))
     if n!=want:bad.append('word count')

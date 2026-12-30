@@ -39,7 +39,7 @@ Then open http://localhost:8000. There is no build step.
 - Accents are never needed for an answer to count, but the page always shows them.
 - The AI Tutor, sentence feedback and exam marking work only when the page is opened in Claude. Everything else works anywhere.
 
-- The Word Drill (`#words` in `index.html`) uses the words being reviewed: those of finished lessons, plus or minus any switched on or off in the Dictionary (`S.rw`). It marks them like the word quiz. It needs no upkeep when lessons are added.
+- The Word Drill (`#words` in `index.html`) uses the words being reviewed: those of finished lessons, plus or minus any switched on or off in the Dictionary (`S.rw`). It marks them like the word quiz. Rounds have up to 20 words. Reviews are spaced: a right answer brings a word back after 1, 3, 7, 14 and then 30 days (`SR_DAYS`), a miss starts it again, and when nothing is due the round is random. Each word's step is saved in `S.sr` and follows the username. It needs no upkeep when lessons are added.
 
 ## Checks
 

@@ -24,7 +24,7 @@ with P() as p:
     for g,x in((a,'0'),(c,'1')):
         want('Bienvenue' in M(g) and not g.locator('.shelf').count(),'welcome first');want(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'wide');g.screenshot(path=f'/tmp/t/me{x}.png')
     enter(a,'in','zoe paris');want('There is no username' in M(a),'unknown');enter(a,'new','a!');want('at least three' in M(a),'short')
-    enter(a,'new','Zoé Paris');want('Signed in as Zoé Paris' in M(a) and 'zoe-paris' in DB,'made');a.screenshot(path='/tmp/t/me2.png')
+    enter(a,'new','Zoé Paris');want(a.locator('#nav-out').is_visible() and a.inner_text('#nav-out')=='Sign out' and 'Signed in as' not in M(a) and not a.locator('.me').count() and 'zoe-paris' in DB,'made');a.screenshot(path='/tmp/t/me2.png')
     want(DB['zoe-paris']['name']['stringValue']=='Zoé','first name kept');a.evaluate("location.hash='home'");W(a);want('Bonjour Zoé' in M(a) and 'Hello Zoé!' in M(a),'greeted',M(a)[:200]);a.evaluate("location.hash='course'");W(a)
     finish(a,"s.done={0:true};s.les={'1-1':true}");want(cloud('zoe-paris')['les']=={'1-1':True},'sent on load')
     c.click('[data-a=meskip]');want(c.locator('.shelf').count() and c.locator('#me-in').count(),'carry on without');finish(c,"s.les={p1:true}");want(c.locator('.shelf').count(),'not asked again')
@@ -33,9 +33,9 @@ with P() as p:
     c.evaluate("location.hash='dictionary'");c.wait_for_timeout(200);k=c.evaluate("[...document.querySelectorAll('.sw[aria-checked=true]')][0].dataset.k");n=int(c.inner_text('#rv-n').split()[0]);c.click(f'.sw[data-k="{k}"]');c.wait_for_timeout(3300);want(len(cloud('zoe-paris')['rw'])==1,'switch sent')
     a.reload();a.wait_for_timeout(500);a.evaluate("location.hash='dictionary'");a.wait_for_timeout(200);want(int(a.inner_text('#rv-n').split()[0])==n-1 and a.get_attribute(f'.sw[data-k="{k}"]','aria-checked')=='false','words follow to the other device')
     a.evaluate("location.hash='course'");a.wait_for_timeout(100)
-    down[0]=True;finish(a,"s.les['1-3']=true");want('safe on this device' in a.inner_text('.me') and S(a)['les'].get('1-3'),'offline');a.click('[data-a=meout]');a.wait_for_timeout(300);want('still signed in' in a.inner_text('.me') and N(a),'no sign-out while offline')
+    down[0]=True;finish(a,"s.les['1-3']=true");want('safe on this device' in a.inner_text('.me') and S(a)['les'].get('1-3'),'offline');a.click('#nav-out');a.wait_for_timeout(300);want('still signed in' in a.inner_text('.peek') and N(a),'no sign-out while offline')
     down[0]=False;finish(c,"s.les['1-2']=true");a.reload();a.wait_for_timeout(500);want(set(cloud('zoe-paris')['les'])=={'p1','1-1','1-2','1-3'},'both kept',cloud('zoe-paris')['les'])
-    a.click('[data-a=meout]');a.wait_for_timeout(400);want(a.locator('#me-in').count() and not S(a)['les'] and not N(a),'switch name');want('Bienvenue' in M(a) and 'signed out' in M(a),'welcome again');enter(a,'new','john-4821');want('fr' not in DB['john-4821'] and len(cloud('zoe-paris')['les'])==4,'second learner starts clean')
+    a.click('#nav-out');a.wait_for_timeout(400);want(a.locator('#me-in').count() and not S(a)['les'] and not N(a),'switch name');want('Bienvenue' in M(a) and 'signed out' in M(a),'welcome again');enter(a,'new','john-4821');want('fr' not in DB['john-4821'] and len(cloud('zoe-paris')['les'])==4,'second learner starts clean')
     d=device(390);down[0]=True;enter(d,'in','zoe paris');want('could not be checked' in M(d),'offline at the door');d.click('[data-a=meskip]');want(d.locator('.shelf').count(),'never locked out');down[0]=False
     for g in(a,c):g.evaluate("location.hash='course'");g.wait_for_timeout(100);want(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'wide')
     print('bad',bad,'ERR',er)

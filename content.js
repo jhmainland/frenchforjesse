@@ -12,7 +12,7 @@ const VOLUMES = [
   { r: "III", cefr: "A2", title: "Gaining confidence", stage: "A2", img: "covers/volume-3.webp", cap: "A château beside the water" },
   { r: "IV", cefr: "A2 to B1", title: "Heading out", stage: "A2–B1", img: "covers/volume-4.webp", cap: "A stone jetty and a church tower on the Breton coast" },
   { r: "V", cefr: "B1", title: "Speaking for yourself", stage: "B1", img: "covers/volume-5.webp", cap: "Fishing boats on the open sea" },
-  // Volume VI has lessons instead of chapters. They are in pro.js.
+  // Volume VI's chapters are in pro.js.
   { r: "VI", cefr: "C1 to C2", title: "French at work", stage: "C1–C2", img: "covers/volume-6.webp", cap: "Cows by the water in front of an old Breton farm", can: "Deal with awkward emails, voicemails and meetings, and learn the words that the DALF expects. The exercises are all in French, with English when you want it." }
 ];
 // AI Tutor scenes: [level, title, who the AI plays]. Add new scenes at the end: a saved chat remembers its scene by position.

@@ -31,5 +31,5 @@ with P() as p:
     seen={}
     for h,t,l in I+D:
         if h not in seen:g.evaluate('h=>location.hash=h',h);g.wait_for_timeout(12);seen[h]=(g.evaluate("document.querySelector('main').textContent"),g.inner_text('main'))
-        if t not in seen[h][0] or (f"Lesson {int(h.split('-')[2])+1} of" if h[1]=='u' else f"Leçon {h[5:]} sur" if h[1]=='p' else 'Bonus lesson') .lower() not in seen[h][1].lower():bad.append((h,t,'not on that lesson'))
+        if t not in seen[h][0] or (f"Lesson {int(h.split('-')[2])+1} of" if h[1]=='u' else f"Leçon {(int(h[5:])-1)%8+1} sur" if h[1]=='p' else 'Bonus lesson') .lower() not in seen[h][1].lower():bad.append((h,t,'not on that lesson'))
     print('bad',bad[:12],'ERR',er)

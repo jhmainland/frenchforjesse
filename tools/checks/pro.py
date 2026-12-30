@@ -43,7 +43,7 @@ with P() as p:
                 D=g.evaluate('n=>PD[n-1].dictee.map(x=>x[0])',n);X=max(re.findall(r'[^\W\d_]+',D[1]),key=len)
                 for j,s in enumerate(D):g.fill(f'#p{n}-d-{j}',plain(s).lower().rstrip('.') if j!=1 else plain(s).replace(plain(X),plain(X)[:-1]+'zz'))
                 g.click('[data-k=dc]')
-                if '4 phrases sans faute sur 5' not in g.inner_text('main') or [x.strip('.,') for x in g.locator('.pq u').all_inner_texts()]!=[X]:bad.append((n,'dictation',g.locator('.pq u').all_inner_texts()))
+                if '4 phrases sans faute sur 5' not in g.inner_text('main') or len(g.locator('.pq u').all_inner_texts())!=1 or X not in g.locator('.pq u').first.inner_text():bad.append((n,'dictation',g.locator('.pq u').all_inner_texts()))
             if ai:
                 g.fill(f'#p{n}-c','Bonjour, merci.');g.click('[data-k=c][data-a=pavis]');g.wait_for_timeout(150)
                 if 'Le ton convient.' not in g.inner_text('#part-3'):bad.append((n,'email advice'))
@@ -80,6 +80,11 @@ with P() as p:
         g.evaluate("location.hash='volume-6'");g.wait_for_timeout(150);wide('volume')
         if f'{N} of {N} lessons finished' not in g.locator('.cover').first.text_content():bad.append('count')
         g.screenshot(path=f'/tmp/t/vol6-{w}.png',full_page=True)
+        g.click('#vall-6')
+        if g.locator('.everyl .lessons a').count()!=N:bad.append('all lessons')
+        for c in range(1,(N+7)//8+1):
+            g.evaluate('h=>location.hash=h',f'work-{c}');g.wait_for_timeout(120);wide(f'work-{c}');g.screenshot(path=f'/tmp/t/work-{c}-{w}.png',full_page=True)
+            if g.locator('.lessons a').count()!=8:bad.append(('chapter',c))
         for h in('course','flashcards'):g.evaluate('h=>location.hash=h',h);g.wait_for_timeout(150);wide(h);g.screenshot(path=f'/tmp/t/{h}-{w}.png',full_page=True)
         g.evaluate("location.hash='pro'");g.wait_for_timeout(150)
         if not g.url.endswith('#volume-6'):bad.append('old address')

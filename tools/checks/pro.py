@@ -14,15 +14,15 @@ with P() as p:
         if not ai:
             with g.expect_download() as d:g.click('[data-a=pcards]')
             T=open(d.value.path(),encoding='utf8').read().split('\n')
-            if len(T)!=N*5 or any(len(x.split('\t'))!=2 or '_____' not in x for x in T):bad.append(('cards',len(T)))
+            if len(T)!=N*12 or any(len(x.split('\t'))!=2 or '_____' not in x for x in T):bad.append(('cards',len(T)))
             print(d.value.suggested_filename,'|',T[0])
         for n in range(1,N+1):
             g.evaluate('h=>location.hash=h',f'pro-{n}');g.wait_for_timeout(150);wide(n);g.screenshot(path=f'/tmp/t/pro-{n}-{w}.png',full_page=True)
             t=g.inner_text('main')
             slips=[m.group(0) for m in re.finditer(r".{0,12}(?:[A-Za-zé]'|(?<![\s~])[?!;](?=\s|$)|\"|undefined| [?!;:»]).{0,5}",t.replace('\u00a0','~'))]
             if slips:bad.append((n,'typography',slips[:4]))
-            A=g.evaluate("n=>{const Q=proQ(n);return[...Q.now,...Q.old].map(([m,id])=>[id,m.a])}",n) if False else g.evaluate("n=>[...document.querySelectorAll('.gap input')].map(e=>{const [,,k,j]=e.id.match(/p(\\d+)-([mr])-(\\d+)/)?['','',e.id.split('-')[1],+e.id.split('-')[2]]:[];const q=e.closest('label').innerText.trim();const m=PD.flatMap(d=>d.mots).find(m=>m.def===e.closest('fieldset').querySelector('.note').textContent);return[e.id,(e.id.includes('-r-')?proAgain(m):m).a]})",n)
-            if len(A)!=(5 if n==1 else 8) or len({a[1][0] for a in A})!=len(A):bad.append((n,'gaps',[a[1][0] for a in A]))
+            A=g.evaluate("n=>{const Q=proQ(n);return[...Q.now,...Q.old].map(([m,id])=>[id,m.a])}",n) if False else g.evaluate("n=>[...document.querySelectorAll('.gap input')].map(e=>{const [,,k,j]=e.id.match(/p(\\d+)-([vr])-(\\d+)/)?['','',e.id.split('-')[1],+e.id.split('-')[2]]:[];const q=e.closest('label').innerText.trim();const m=PD.flatMap(d=>d.mots).find(m=>m.en===e.closest('fieldset').querySelector('.note').textContent);return[e.id,(e.id.includes('-u-')?proAgain(m):m).a]})",n)
+            if len(A)!=(12 if n==1 else 15) or len({a[1][0] for a in A})!=len(A):bad.append((n,'gaps',[a[1][0] for a in A]))
             for i,(id,a) in enumerate(A):g.fill('#'+id,plain(a[-1]) if i else 'zz')
             g.click('[data-a=pcheck]')
             if f'{len(A)-1} sur {len(A)}' not in g.inner_text('main'):bad.append((n,'marking'))
@@ -48,7 +48,7 @@ with P() as p:
             elif g.locator('[data-a=pavis]').count():bad.append((n,'advice offered without the AI'))
             g.click('[data-k=co]');wide((n,'after'))
             if g.locator('.ptxt').count():g.click('.ptxt>button')
-            k=g.locator('.pen button').count();want=5+len(A)+(4+1 if g.locator('.ptxt').count() else 5)+3
+            k=g.locator('.pen button').count();want=12+len(A)+(4+1 if g.locator('.ptxt').count() else 5)+3
             for i in range(k):
                 g.locator('.pen button').nth(i).click()
             E=g.locator('.pen div').all_inner_texts();wide((n,'english'))

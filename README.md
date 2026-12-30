@@ -23,7 +23,7 @@ Then open http://localhost:8000. There is no build step.
 - Every lesson drills ten questions: grammar gaps, then verbs chosen by `verbDrill` in `verbs.js`. `TENSE_AT` and `VERB_AT` say when the course teaches each tense and verb.
 - Bonus lessons, one for each new tense, are listed in `BONUS` in `content.js`. They are placeholders for now.
 - `bonus.js`: the 13 verbs-only lessons, one tense each; `BONUS` in `content.js` says where each one goes. Their forms come from `verbs.js`.
-- `pro.js`: Le quart d'heure, daily professional French at C1 to C2, all in French. Add new days at the end.
+- `pro.js`: Le quart d'heure, daily professional French at C1 to C2, exercises in French. Ten words and two expressions a day, explained in English. Add new days at the end. `tools/later-expressions.json` holds eight expressions for later days.
 - The Grammar and Dictionary pages are built from the volume files, so they need no upkeep (`libPage` in `index.html`).
 - `languages.js`: the flags and the language page, which links to Lainim Tok Pisin.
 - `guide.js`: François's pictures. His name is set here and in the greeting in `index.html`.

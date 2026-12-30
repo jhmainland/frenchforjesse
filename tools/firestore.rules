@@ -7,8 +7,9 @@ service cloud.firestore {
     match /learners/{name} {
       allow get: if name.matches('^[a-z0-9-]{3,30}$');
       allow create, update: if name.matches('^[a-z0-9-]{3,30}$')
-        && request.resource.data.keys().hasOnly(['at', 'fr', 'tpi', 'tpi_fr'])
+        && request.resource.data.keys().hasOnly(['at', 'name', 'fr', 'tpi', 'tpi_fr'])
         && request.resource.data.at is int
+        && request.resource.data.get('name', '') is string && request.resource.data.get('name', '').size() <= 40
         && small('fr') && small('tpi') && small('tpi_fr');
     }
   }

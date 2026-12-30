@@ -23,10 +23,11 @@ h2[tabindex]:focus{outline:none}:focus-visible{outline:3px solid var(--pink);out
 textarea,input,select{font:20px/1.4 "EB Garamond",Garamond,Georgia,serif;width:100%;padding:11px 13px;border:2px solid #1c243655;border-radius:10px;background:var(--card);color:var(--ink)}textarea{min-height:120px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note{font-size:17px;color:var(--dim)}.tp{font-weight:700}.err{color:var(--bad);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.langpage .in>:first-child{align-items:end;margin-bottom:0}.langpage .in>:first-child img,.langpage .in>:first-child svg{height:clamp(80px,10vw,120px);width:auto}
 </style></head><body>
 <style>
 nav{display:flex;gap:4px;overflow-x:auto;align-items:center;padding:8px max(5vw,16px);background:var(--deep)}
-nav a{flex:none;color:#f8f0dc;text-decoration:none;font-weight:600;padding:11px 12px;border-radius:10px}nav a.nav-bi{color:#f6c945}@media(min-width:921px){nav{display:grid;grid-template-columns:repeat(6,auto) 1fr auto;grid-template-rows:auto auto;row-gap:2px}nav>a:not(.nav-bi):not(#nav-l){grid-row:1/3}#nav-l{grid-column:8;grid-row:1;align-self:end;justify-self:end}nav a.nav-bi{grid-column:8;grid-row:2;align-self:start;justify-self:end;padding:0 0 4px;font-size:16px}#nav-l{padding-right:0}}nav a.nav-bi[aria-current]{color:#f6c945;box-shadow:inset 0 -3px #f6c945}nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -3px var(--gold);border-radius:0}
+nav a{flex:none;color:#f8f0dc;text-decoration:none;font-weight:600;padding:11px 12px;border-radius:10px}nav a.nav-bi{color:#f6c945}@media(min-width:921px){nav{display:grid;grid-template-columns:repeat(6,auto) 1fr auto;grid-template-rows:auto auto;row-gap:2px}nav>a:not(.nav-bi):not(#nav-l){grid-row:1/3}#nav-l{grid-column:8;grid-row:1/3;align-self:center;justify-self:end}nav a.nav-bi{grid-column:8;grid-row:2;align-self:start;justify-self:end;padding:0 0 4px;font-size:16px}#nav-l{padding-right:0}}nav a.nav-bi[aria-current]{color:#f6c945;box-shadow:inset 0 -3px #f6c945}nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -3px var(--gold);border-radius:0}
 nav a:first-child{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:600;padding-left:0;box-shadow:none;color:#f8f0dc}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,5vw,70px);align-items:center;padding-top:18px}
 img{height:auto;max-width:100%}.hero img{width:auto;max-height:480px;display:block;margin:auto}.hi>div{position:relative;background:var(--card);color:#111;border-radius:18px;padding:14px 20px;margin:0 auto 20px;max-width:480px}.hi>div::after{content:"";position:absolute;left:34%;bottom:-14px;border:9px solid transparent;border-top:15px solid var(--card);border-bottom:0}.hi p{margin:0}.hi>div{transform-origin:36% calc(100% + 14px);transform:scale(0);opacity:0}.hi.on>div{transform:none;opacity:1;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .15s}@media (prefers-reduced-motion:reduce),print{.hi>div{transform:none;opacity:1}}.hi .tp{font-size:22px;line-height:1.35;margin-bottom:6px}.hero .hi{max-width:480px;margin:auto}.hero .hi img{max-height:170px;margin:0 0 0 18%}
@@ -141,7 +142,7 @@ footer .credit{font-size:13px;line-height:1.45;color:var(--dim);margin:0}footer 
 /* Room for a two-line title on every book, so the pictures line up. */
 @media(min-width:761px){.shelf .cover b{min-height:2.16em}.shelf .cover small{white-space:nowrap}}@media(min-width:761px) and (max-width:920px){.shelf .cover small{font-size:15px}}
 </style>
-<nav aria-label="Main"><a href="#home"><span id="nav-k"></span>French for Jesse</a><a href="#course">Lessons</a><a href="#verbs">Verbs</a><a href="#talk">AI Tutor</a><a href="#exams">Exams</a><a href="#delf">The DELF</a></nav>
+<nav aria-label="Main"><a href="#home"><span id="nav-k"></span>French for Jesse</a><a href="#course">Lessons</a><a href="#verbs">Verbs</a><a href="#talk">AI Tutor</a><a href="#exams">Exams</a><a href="#delf">The DELF</a><a href="#languages" id="nav-l" aria-label="Change language"></a></nav>
 <main id="main"><section class="band sun"><div class="in"><h1>French for Jesse</h1><p>Loading the course…</p></div></section></main>
 <dialog id="quiz" class="quiz" aria-labelledby="lq-h"></dialog>
 <footer class="band soft"><div class="in"><p class="credit">Many of the illustrations are adapted from the lithographs of Félix Benoist in <i>La Bretagne contemporaine</i> (1865) and the plates of Émile Muller in <i>Habitations ouvrières et agricoles</i> (1855–56). The cheesemaking tools are from Diderot and d’Alembert’s <i>Encyclopédie</i>.</p></div></footer>
@@ -157,6 +158,7 @@ footer .credit{font-size:13px;line-height:1.45;color:var(--dim);margin:0}footer 
 <script src="guide.js"></script>
 <script src="pages.js"></script>
 <script src="verbs.js"></script>
+<script src="languages.js"></script>
 <script>
 /* The footer takes the colour of the last band on the page. */
 function matchFoot(){const f=document.querySelector("footer"),m=document.querySelector("main");if(!f||!m)return;let l=m.lastElementChild;while(l&&(l.hidden||!l.offsetHeight))l=l.previousElementSibling;let c="";for(let e=l;e&&e!==document.body;e=e.parentElement){const g=getComputedStyle(e).backgroundColor;if(g&&g!=="transparent"&&!/,\s*0\)$/.test(g)){c=g;break}}f.style.background=c||getComputedStyle(document.body).backgroundColor;f.classList.toggle("dark",!!(l&&l.closest(".dark")))}
@@ -223,7 +225,7 @@ const gap=(q,id,shown)=>{shown=shown||S.kept?.[id];const m=q[0].match(/^(?:Compl
   return `<fieldset class="gap"><label for="${id}"><span class="tp">${esc(m[1])}<input id="${id}" data-d data-gap class="${shown?(ok?"ok":"no"):""}" aria-label="Missing word. ${esc(q[0].replace("___","blank"))}" value="${esc(a)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${shown?"disabled":""}>${esc(m[2])}</span></label><p class="note">${esc(m[3]||"")}</p>${shown?`<p class="note">${ok?(noAccent(a,(q.alt||[q[1]]).find(x=>spell(x)===spell(a)))?`Correct. With its accents: <b>${esc((q.alt||[q[1]]).find(x=>spell(x)===spell(a)))}</b>.`:"Correct."):`${!a.trim()?"No answer.":near(norm(a),norm(q[1]))?"Nearly. Check the spelling.":"Not this time."} The word is <b>${esc(q[1])}</b>.`}</p>`:""}</fieldset>`};
 const HELLO=[typoFr("Bonjour ! Je m'appelle François de la Rochefoucauld. Je suis là pour vous aider à apprendre le français."),typo("Hello! My name is François de la Rochefoucauld. I'm here to help you learn French.")];
 const kh=(pose,h)=>`<div class="kh">${guidePic(pose)}<div>${h}</div></div>`,wk=(pose,h)=>`<div class="wk">${guidePic(pose)}<div>${h}</div></div>`;
-$("nav-k").innerHTML=guidePic("face");
+$("nav-k").innerHTML=guidePic("face");$("nav-l").innerHTML=FLAGS.en+FLAGS.fr;
 /* The lessons show exactly what is in the content files. */
 const tx=(id,t)=>t;
 /* A phrase that is a question is shown with its question mark: yu orait? The data leaves it off, so the phrase can be found inside sentences. */
@@ -337,6 +339,11 @@ verbs(){const t=verbT(),{g,w}=verbW(),K=verbKey(),shown=S.chk["vb"+K],set=verbSe
   <section class="band soft"><div class="in" id="vtable" aria-live="polite">${body}</div></section>
   <section class="band"><div class="in">${kh(shown&&shown.n===set.length?"tick":"laptop",`<h2>Try it</h2><p>${allT?`Put <span lang="fr">${esc(w.v)}</span> in the tense shown.`:`Put each verb in the <span lang="fr">${esc(T[0].toLowerCase())}</span>.`}</p>`)}<div class="two" style="gap:0 clamp(24px,5vw,64px)">${set.map(([q,d])=>gap(q,d,shown)).join("")}</div>
   <div class="row" style="margin-top:14px">${shown?`<p style="margin:0"><b>${shown.n} of ${set.length}.</b></p>${shown.n<set.length?`<button data-a="vagain">Try again</button>`:""}<button class="go" data-a="vnew">${allT?"More questions":"New verbs"}</button>`:`<button class="go" data-a="vcheck">Check answers</button>`}</div></div></section><div class="scene low">${art("coupes","long")}</div>`},
+/* Which language: French stays here, and the others open Lainim Tok Pisin. Inside Claude they open in a new tab. */
+languages(){const [a,b0]=(S.pick||"en-fr").split("-"),b=LEARN[a][b0]?b0:"tpi",k=a+"-"+b,fr=a==="fr",plan=PLANNED[k],to=GOES[plan?a+"-tpi":k],out=!to.startsWith("#"),label=plan?(fr?"Commencer par le tok pisin":"Start with Tok Pisin"):fr?"Commencer":"Start";
+  const card=(name,x,t,on)=>`<label class="lang"><input type="radio" name="${name}" value="${x}" ${on?"checked":""}><span class="fl">${FLAGS[x]}</span><b>${esc(t)}</b></label>`,box=(t,name,L,sel)=>`<fieldset><legend>${t}</legend><div class="langs">${Object.entries(L).map(([x,n])=>card(name,x,n,x===sel)).join("")}</div></fieldset>`;
+  return `<section class="band sun langpage"><div class="in" lang="${a}">${wk("wave","<h1 lang=\"fr\">Bienvenue !</h1>")}<div class="pair">${box(fr?"Je parle":"I speak","speak",SPEAK,a)}${box(fr?"J\u2019apprends":"I am learning","learn",LEARN[a],b)}</div>
+  <div class="row" style="margin-top:22px;justify-content:flex-end;align-items:center;gap:22px;max-width:none">${plan?`<p role="status" style="margin:0;flex:1 1 320px">${esc(plan)}</p>`:""}<a class="btn go" href="${to}"${out&&window.claude?` target="_blank" rel="noopener"`:""}>${label}</a></div></div></section>`},
 sounds(){const abc=L=>`<ul class="words abc">${L.map(([v,h,w,e])=>`<li><span class="ltr">${esc(v)}</span><span>${esc(h)}<br><b lang="fr">${esc(w)}</b>${sp(w)} <span class="note">${esc(e)}</span></span></li>`).join("")}</ul>`;
   return `<section class="band sun"><div class="in">${tk("brassoir3",`<h1>Sounds and spelling</h1><p>${esc(SOUNDS.intro)}</p>`)}</div></section>
   <section class="band"><div class="in"><h2>Vowels</h2>${abc(SOUNDS.vowels)}<p style="margin-top:22px">${esc(SOUNDS.vnote)}</p></div></section>
@@ -651,9 +658,9 @@ function draw(top){const v=view(),a=document.activeElement,id=a?.id,sel=a?.selec
   matchFoot();watchBubble();sail(v);if(top===1)scrollTo(0,0);else{scrollTo(0,y);if(id&&$(id)){$(id).focus({preventScroll:true});try{$(id).setSelectionRange(sel,sel)}catch(e){}}}tick()}
 function tick(){const c=$("clock");if(!c||!S.ex)return;const s=Math.round((S.ex.end-Date.now())/1000);c.textContent=s<=0?"Time is up. Hand in now":Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" left"}
 setInterval(tick,1000);
-addEventListener("hashchange",()=>draw(1));
+addEventListener("hashchange",()=>{delete S.pick;draw(1)});
 M.style.overflowAnchor="none"; /* the page keeps its own place; the browser must not shift it when an exercise changes height */
-M.addEventListener("input",e=>{const t=e.target;if(t.dataset.r)S.d[t.dataset.r]=t.value;else if(t.dataset.d!==undefined)S.d[t.id]=t.value;else return;if(t.dataset.one){const [i,n]=t.dataset.one.split("-").map(Number);$(`u${i+1}-l${n}-chips`).innerHTML=chips(oneWords(i,n),t.value)}keep();{const m=t.id?.match(/^ex-w(\d)$/);if(m)$("wc"+m[1]).textContent=wordsIn(t.value)}});
+M.addEventListener("input",e=>{const t=e.target;if(t.name==="speak"||t.name==="learn"){const v=n=>M.querySelector(`[name=${n}]:checked`).value,n=t.name;S.pick=v("speak")+"-"+v("learn");draw();M.querySelector(`[name=${n}]:checked`).focus({preventScroll:true});return}if(t.dataset.r)S.d[t.dataset.r]=t.value;else if(t.dataset.d!==undefined)S.d[t.id]=t.value;else return;if(t.dataset.one){const [i,n]=t.dataset.one.split("-").map(Number);$(`u${i+1}-l${n}-chips`).innerHTML=chips(oneWords(i,n),t.value)}keep();{const m=t.id?.match(/^ex-w(\d)$/);if(m)$("wc"+m[1]).textContent=wordsIn(t.value)}});
 M.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.dataset.gap===undefined)return;e.preventDefault();const a=[...M.querySelectorAll("[data-gap]")],n=a[a.indexOf(e.target)+1];(n||e.target.closest(".in").querySelector("button.go"))?.focus()});
 M.addEventListener("pointerdown",e=>{const b=e.target.closest(".tile");if(!b||e.button)return;const x0=e.clientX,y0=e.clientY,id=b.dataset.t;let g=null,x=x0,y=y0,over=null,raf;
   const find=()=>{const el=document.elementFromPoint(x,y)?.closest("[data-drop]"),ok=el&&!el.disabled&&(id[0]==="w")===el.dataset.drop.startsWith("w:");return ok?el:null};

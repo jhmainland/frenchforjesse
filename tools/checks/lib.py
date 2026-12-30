@@ -15,7 +15,7 @@ with P() as p:
     n=len(vis());want=g.evaluate("UNITS.reduce((s,u)=>s+1+[u.first,...u.lessons].reduce((t,l)=>t+l.points.length+l.notes.length,0),0)+BL.reduce((s,L)=>s+L.tips.length+L.notes.length,0)");print('tips and notes',n,'of',want)
     if n!=want:bad.append('grammar count')
     I=g.evaluate("[...document.querySelectorAll('.libi')].map(x=>[x.querySelector('a').hash,x.querySelector('.tp').textContent,x.querySelector('a').innerText])")
-    g.goto(U+'#dictionary');g.wait_for_timeout(300);n=len(vis());want=g.evaluate("new Set(UNITS.flatMap(u=>u.v.map(v=>v[0].toLowerCase()+'|'+v[1]))).size");print('words',n,'of',want,'letters',g.evaluate("[...document.querySelectorAll('.libg h2')].map(x=>x.textContent).join('')"))
+    g.goto(U+'#dictionary');g.wait_for_timeout(300);n=len(vis());want=g.evaluate("new Set([...UNITS.flatMap(u=>u.v),...PRO_WORDS.flat()].map(v=>v[0].toLowerCase()+'|'+v[1])).size");print('words',n,'of',want,'letters',g.evaluate("[...document.querySelectorAll('.libg h2')].map(x=>x.textContent).join('')"))
     if n!=want:bad.append('word count')
     D=g.evaluate("[...document.querySelectorAll('.libi')].map(x=>[x.querySelector('a').hash,x.querySelector('.tp').textContent,x.querySelector('a').innerText])")
     for q,has in(('pomme','la pomme'),('PÂTÉ',None),('ecole','l’école'),('vais','aller'),('apple','la pomme'),("l'eau",'l’eau'),('zzzz',None),('on',None)):
@@ -31,5 +31,5 @@ with P() as p:
     seen={}
     for h,t,l in I+D:
         if h not in seen:g.evaluate('h=>location.hash=h',h);g.wait_for_timeout(12);seen[h]=(g.evaluate("document.querySelector('main').textContent"),g.inner_text('main'))
-        if t not in seen[h][0] or (f"Lesson {int(h.split('-')[2])+1} of" if h[1]=='u' else 'Bonus lesson') .lower() not in seen[h][1].lower():bad.append((h,t,'not on that lesson'))
+        if t not in seen[h][0] or (f"Lesson {int(h.split('-')[2])+1} of" if h[1]=='u' else f"Leçon {h[5:]} sur" if h[1]=='p' else 'Bonus lesson') .lower() not in seen[h][1].lower():bad.append((h,t,'not on that lesson'))
     print('bad',bad[:12],'ERR',er)

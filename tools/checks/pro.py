@@ -1,4 +1,4 @@
-"""Le quart d'heure: every day done with and without the AI, downloads, dictation marking, French typography, nothing sideways."""
+"""Volume VI: every lesson done with and without the AI, downloads, dictation marking, French typography, nothing sideways."""
 from playwright.sync_api import sync_playwright as P
 import pathlib,re,unicodedata
 U='file://'+str(pathlib.Path(__file__).resolve().parents[2]/'index.html')
@@ -9,7 +9,7 @@ with P() as p:
     for w,ai in((1200,1),(390,0)):
         g=b.new_context(viewport={'width':w,'height':900},reduced_motion='reduce',accept_downloads=True).new_page();g.on('pageerror',lambda e:er.append(str(e)))
         if ai:g.add_init_script(MOCK)
-        g.goto(U+'#course');g.wait_for_timeout(400);g.click('a[href="#pro"]');g.wait_for_timeout(200)
+        g.goto(U+'#course');g.wait_for_timeout(400);g.click('a.cover[href="#volume-6"]');g.wait_for_timeout(200)
         wide=lambda t:g.evaluate('document.documentElement.scrollWidth')>w and bad.append((w,t,'sideways'));wide('list');N=g.evaluate('PD.length')
         if not ai:
             with g.expect_download() as d:g.click('[data-a=pcards]')
@@ -50,7 +50,7 @@ with P() as p:
             elif g.locator('[data-a=pavis]').count():bad.append((n,'advice offered without the AI'))
             g.click('[data-k=co]');wide((n,'after'))
             if g.locator('.ptxt').count():g.click('.ptxt>button')
-            k=g.locator('.pen button').count();want=12+len(A)+(4+1 if g.locator('.ptxt').count() else 5)+3
+            k=g.locator('.pen button').count();want=12+len(A)+(4+2 if g.locator('.ptxt').count() else 5)+3
             for i in range(k):
                 g.locator('.pen button').nth(i).click()
             E=g.locator('.pen div').all_inner_texts();wide((n,'english'))
@@ -59,6 +59,26 @@ with P() as p:
             q=g.evaluate("n=>[PD[n-1].courriel.corps,PE[n-1].corps,PD[n-1].courriel.modele,PE[n-1].modele,(PD[n-1].ecoute||{texte:''}).texte,PE[n-1].texte||''].map(x=>x.split('\\n').length)",n)
             if q[0]!=q[1] or q[2]!=q[3] or q[4]!=q[5]:bad.append((n,'paragraphs',q))
             if 'Une réponse possible' not in g.inner_text('main') and 'une réponse possible' not in g.inner_text('main').lower():bad.append((n,'model'))
+            done=lambda:g.evaluate("n=>!!JSON.parse(localStorage.getItem('fr-jesse-1')).les['p'+n]",n)
+            if done():bad.append((n,'finished before the quiz'))
+            st=lambda:g.evaluate("k=>JSON.parse(localStorage.getItem('fr-jesse-1')).wq[k]",f'p{n}');W=g.evaluate('n=>PRO_WORDS[n-1]',n)
+            for turn in(0,1):
+                g.click('[data-a=wqstart]')
+                g.click('[data-a=wqdunno]');g.click('[data-a=wqnext]')
+                for _ in range(40):
+                    q=st()
+                    if not q['deck']:break
+                    j,to=q['deck'][0];v=W[j];g.fill('#wq-in',v[1].split(',')[0] if to=='en' else plain(v['sp'][_%len(v['sp'])] if isinstance(v,dict) else v[0]));g.keyboard.press('Enter')
+                    if len(st()['deck'])!=len(q['deck'])-1:bad.append((n,'quiz',v[0],to));g.click('[data-a=wqnext]')
+                if st()['deck'] or len(st()['miss'])!=1:bad.append((n,'quiz not finished'))
+                g.evaluate("document.querySelector('.bravo')?.remove()")
+            wide((n,'quiz'))
             if not g.evaluate("n=>JSON.parse(localStorage.getItem('fr-jesse-1')).les['p'+n]",n):bad.append((n,'not finished'))
             g.screenshot(path=f'/tmp/t/pro-{n}-{w}-b.png',full_page=True)
+        g.evaluate("location.hash='volume-6'");g.wait_for_timeout(150);wide('volume')
+        if f'{N} of {N} lessons finished' not in g.locator('.cover').first.text_content():bad.append('count')
+        g.screenshot(path=f'/tmp/t/vol6-{w}.png',full_page=True)
+        for h in('course','flashcards'):g.evaluate('h=>location.hash=h',h);g.wait_for_timeout(150);wide(h);g.screenshot(path=f'/tmp/t/{h}-{w}.png',full_page=True)
+        g.evaluate("location.hash='pro'");g.wait_for_timeout(150)
+        if not g.url.endswith('#volume-6'):bad.append('old address')
     print('bad',bad,'ERR',er)

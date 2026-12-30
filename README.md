@@ -28,6 +28,8 @@ Then open http://localhost:8000. There is no build step.
 - `languages.js`: the flags and the language page, which links to Lainim Tok Pisin.
 - `guide.js`: François's pictures. His name is set here and in the greeting in `index.html`.
 - `index.html`: styles, page and app code.
+- `cloud.js`: the address of the Firebase database that keeps each username's progress. Both values are public by design; never put a private key here. While they are empty, usernames are hidden and progress stays in the browser. The database's rules are in `tools/firestore.rules`, and `tools/checks/names.py` tests usernames against a stand-in.
+- `art/fig-*.webp`: the lettering of each tool ("Fig. 6."), kept apart from the tool so that it is the same size everywhere. Its size is in `FIG` in `index.html`.
 - `guide/`, `art/`, `covers/`: pictures. Crop them if you need to, but don't redraw them. Each print is used once on the whole site. `CHAPTER_ART` in `index.html` says which chapter page shows which print.
 
 ## Good to know

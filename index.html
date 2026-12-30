@@ -24,6 +24,7 @@ textarea,input,select{font:20px/1.4 "EB Garamond",Garamond,Georgia,serif;width:1
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note{font-size:17px;color:var(--dim)}.tp{font-weight:700}.err{color:var(--bad);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .langpage .in>:first-child{align-items:end;margin-bottom:0}.langpage .in>:first-child img,.langpage .in>:first-child svg{height:clamp(80px,10vw,120px);width:auto}
+.everyl h2{margin:44px 0 0;font-size:clamp(24px,3vw,32px)}.everyl h2 a{color:inherit;text-decoration:none}.everyl h2 a:hover{text-decoration:underline}.everyl .lessons{margin-top:10px}
 </style></head><body>
 <style>
 nav{display:flex;gap:4px;overflow-x:auto;align-items:center;padding:8px max(5vw,16px);background:var(--deep)}
@@ -324,7 +325,7 @@ course(){return course()+`<div class="scene low">${art("fromagerie")}</div>`},
 volume(n){const l=LEVELS[n-1],o=VOLUMES[n-1];return `<section class="band sun"><div class="in vh"><div><a href="#course" class="note" style="color:inherit">All volumes</a><p style="margin:14px 0 0">Volume ${o.r}. ${l.name}, ${l.cefr} (CEFR)</p><h1>${o.title}</h1><p>${esc(l.can)}</p></div>${cover(n).replace(/<a /,"<div ").replace(/ href="[^"]*"/,"").replace(/<\/a>$/,"</div>")}</div></section>
 <section class="band"><div class="in">${(()=>{const it=[...UNITS.map((u,i)=>volOf(u)===n?`<a href="#unit-${i+1}">${paddle(frac(i)===1)}<div><b>${esc(chapter(i))}</b><span>${esc(u.en)}. ${lesDone(i)} of ${1+u.lessons.length} lessons</span></div></a>`:"").filter(Boolean)],h=Math.ceil((it.length+1)/2)-1;
   /* The chapters are written on the volume's own open book: the heading and the first half on the left page, the rest on the right. On a phone, the left page alone, with every chapter on it. */
-  return `<div class="book k${n}"><div class="units pg"><h2>Chapters</h2>${it.slice(0,h).join("")}</div><div class="units pg">${it.slice(h).join("")}</div></div>`})()}<div class="row" style="margin-top:26px"><a class="btn" href="#exams">Practice paper ${n}</a>${n<VOLUMES.length?`<a class="btn" href="#volume-${n+1}">Volume ${VOLUMES[n].r}: ${VOLUMES[n].title}</a>`:""}</div></div></section>`},
+  return `<div class="book k${n}"><div class="units pg"><h2>Chapters</h2>${it.slice(0,h).join("")}</div><div class="units pg">${it.slice(h).join("")}</div></div>`})()}<div class="row" style="margin-top:26px"><button class="go" id="vall-${n}" data-a="vall" data-n="${n}" aria-expanded="${!!S.all?.[n]}">${S.all?.[n]?"Hide all lessons":"See all lessons"}</button><a class="btn" href="#exams">Practice paper ${n}</a>${n<VOLUMES.length?`<a class="btn" href="#volume-${n+1}">Volume ${VOLUMES[n].r}: ${VOLUMES[n].title}</a>`:""}</div>${S.all?.[n]?`<div class="everyl">${UNITS.map((u,i)=>volOf(u)===n?`<h2><a href="#unit-${i+1}">${esc(chapter(i))}</a></h2>${lessonList(i)}`:"").join("")}</div>`:""}</div></section>`},
 delf(){return `<section class="band sun"><div class="in">${tk("ratelier",`<h1>About the DELF</h1><p>${esc(DELF.intro)}</p>`)}</div></section>
   <section class="band"><div class="in two">${DELF.exams.map(x=>`<div><h2>${esc(x.name)}</h2><p>${esc(x.can)}</p>${x.parts.map(([f,e,t])=>`<div class="eg"><p class="tp" lang="fr">${esc(f)}</p><p>${esc(e)}</p><p class="note">${esc(t)}</p></div>`).join("")}</div>`).join("")}</div></section>
   <section class="band soft"><div class="in two">${DELF.facts.map(([t,x])=>`<div class="rule"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div></section>
@@ -607,6 +608,7 @@ dcheck:e=>{const i=+e.i,n=+e.n,id=`u${i+1}-l${n-1}-dr`,D=drillAll(i,n),qs=[...D.
 vpick:e=>{const at=document.querySelector(".vpick.long").scrollTop;if(e.v==="all")S.va="v";else{S.vw=e.v;if(S.va==="v")S.va=""}keep();draw();document.querySelector(".vpick.long").scrollTop=at},
 totense:e=>{S.vt=+e.i;S.va="";keep();location.hash="verbs"},
 vtense:e=>{if(e.i==="all")S.va="t";else{S.vt=+e.i;if(S.va==="t")S.va=""}keep();draw()},
+vall:e=>{(S.all??={})[e.n]=!S.all[e.n];keep();draw()},
 dtense:e=>{const T=drillT();S.dt=e.k==="all"?(T.length===TENSES.length?[]:TENSES.map((_,i)=>i)):T.includes(+e.k)?T.filter(x=>x!==+e.k):[...T,+e.k];S.dn=[0,0];if(S.dk){S.dk=0;delete S.dq}keep();draw()},
 dverb:e=>{const D=drillV(),box=()=>document.querySelector(".dbar .long"),at=box().scrollTop;S.dv=e.k==="all"?(D.length===DRILL_PICKS.length?[]:DRILL_PICKS.map(x=>x[0])):D.includes(e.k)?D.filter(x=>x!==e.k):[...D,e.k];S.dn=[0,0];if(S.dk){S.dk=0;delete S.dq}keep();draw();box().scrollTop=at},
 dvcheck:()=>{const q=drillNow(),N=S.dn||[0,0];S.dk=1;S.dn=[N[0]+(got(q,"vd")?1:0),N[1]+1];keep();draw();$("vd-go").focus({preventScroll:true})},

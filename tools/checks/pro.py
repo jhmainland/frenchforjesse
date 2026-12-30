@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright as P
 import pathlib,re,unicodedata
 U='file://'+str(pathlib.Path(__file__).resolve().parents[2]/'index.html')
-plain=lambda s:unicodedata.normalize('NFD',s.replace('\u2019',"'")).encode('ascii','ignore').decode()
+plain=lambda s:unicodedata.normalize('NFD',s.replace('\u2019',"'").replace('œ','oe')).encode('ascii','ignore').decode()
 MOCK='''window.__p=[];const R=p=>/"r":\\[/.test(p)?{r:[1,2,3,4].map(()=>({juste:"oui",mot:"Bien vu."})),langue:[]}:{bilan:"Votre texte est clair.",ton:"Le ton convient.",langue:[{you:"etudie",better:"étudié",why:"accent"},{you:"rencontrer un délai",better:"tenir un délai",why:"calque"}]};window.claude={use:async n=>n!=="sample"?null:{json:async p=>{__p.push(p);return R(p)}}}'''
 with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');bad=[];er=[]

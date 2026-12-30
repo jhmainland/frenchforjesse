@@ -1,6 +1,6 @@
 // Pictures of the guide, François: [file, width, height, description]. All cut from John's own sheets; never redraw them, only crop.
 // read, write, laptop, listen = practice and pages; tick, cheer = done; point = feedback; fly = end of a lesson; the rest are for tips and notes.
-const GUIDE_NAME = "François", GUIDE_FULL = "François de la Rochefoucauld";
+const GUIDE_NAME = "François";
 const GUIDE_PIC = {
  laptop: ["guide/laptop.webp", 488, 431, "François the duck wearing a headset and using a laptop"],
  tick: ["guide/tick.webp", 503, 457, "François the duck beside a board with a green tick"],

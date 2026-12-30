@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French for Jesse</title>
-<meta name="claude:search" content="An online French course for English speakers with 20 chapters and 161 short lessons from mid A1 to B1, about 1,900 themed words, dialogues, grammar drills, word quizzes, an AI conversation partner and five practice papers modelled on the DELF A2 and B1. A sixth volume teaches professional French at C1 to C2. François the duck guides the learner. Also: language course, learn French, DELF preparation.">
+<meta name="claude:search" content="An online French course for English speakers with 20 chapters and 161 short lessons from mid A1 to B1, about 1,900 themed words, dialogues, grammar drills, word quizzes, an AI conversation partner and five practice papers modelled on the DELF A2 and B1. A sixth volume teaches professional French at C1 to C2. François, a duck, guides the learner. Also: language course, learn French, DELF preparation.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -267,7 +267,7 @@ const isGap=q=>q[0].includes("___"),got=(q,id)=>isGap(q)?(q.alt||[q[1]]).some(x=
 const near=(a,b)=>{if(b.length<4||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)};
 const gap=(q,id,shown)=>{shown=shown||S.kept?.[id];const m=q[0].match(/^(?:Complete: )?(.*?)___(.*?)(?:\s+\((.*)\))?$/s),a=S.d[id]||"",ok=got(q,id);
   return `<fieldset class="gap"><label for="${id}"><span class="tp">${esc(m[1])}<input id="${id}" data-d data-gap class="${shown?(ok?"ok":"no"):""}" aria-label="Missing word. ${esc(q[0].replace("___","blank"))}" value="${esc(a)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${shown?"disabled":""}>${esc(m[2])}</span></label><p class="note">${esc(m[3]||"")}</p>${shown?`<p class="note">${ok?(noAccent(a,(q.alt||[q[1]]).find(x=>spell(x)===spell(a)))?`Correct. With its accents: <b>${esc((q.alt||[q[1]]).find(x=>spell(x)===spell(a)))}</b>.`:"Correct."):`${!a.trim()?"No answer.":near(norm(a),norm(q[1]))?"Nearly. Check the spelling.":"Not this time."} The word is <b>${esc(q[1])}</b>.`}</p>`:""}</fieldset>`};
-const HELLO=[typoFr("Bonjour ! Je m'appelle François de la Rochefoucauld. Je suis là pour vous aider à apprendre le français."),typo("Hello! My name is François de la Rochefoucauld. I'm here to help you learn French.")];
+const HELLO=[typoFr("Bonjour ! Je m'appelle François. Je suis là pour vous aider à apprendre le français."),typo("Hello! My name is François. I'm here to help you learn French.")];
 const kh=(pose,h)=>`<div class="kh">${guidePic(pose)}<div>${h}</div></div>`,wk=(pose,h)=>`<div class="wk">${guidePic(pose)}<div>${h}</div></div>`;
 $("nav-k").innerHTML=guidePic("face");$("nav-l").innerHTML=FLAGS.en+FLAGS.fr;
 /* The lessons show exactly what is in the content files. */
@@ -492,8 +492,8 @@ lesson(i,n){const u=UNITS[i],l=les(i,n),k="u"+(i+1),id=`${k}-l${n}`,jk=lessonKey
   const prevL=n?[`unit-${i+1}-${n-1}`,`Lesson ${n}`]:null,nextL=n<u.lessons.length?[`unit-${i+1}-${n+1}`,`Lesson ${n+2}`]:null,back=[`unit-${i+1}`,`Back to ${chapter(i)}`],around=[prevL,nextL,"lesson"],ways=topline(null,prevL||back,nextL||back,"lesson");
   const sec=x=>`<section class="band"><div class="in">${x}</div></section>`,rule=introAt(i,n+1);
   const parts=[
-  /* François's grammar tips and notes come before the word list. */
-  (rule||l.notes.length)&&sec(`${rule?rules(i,n+1,rule):""}${notes(i,n+1)}`),
+  /* François's grammar tips and notes come before the word list. In the very first lesson he introduces himself before anything else. */
+  (rule||l.notes.length)&&sec(i+n?`${rule?rules(i,n+1,rule):""}${notes(i,n+1)}`:`${notes(i,n+1)}${rule?rules(i,n+1,rule):""}`),
   sec(`<h2>Words</h2>${wordsBlock(jk)}`),
   sec(`<h2>In use</h2><div class="two" style="gap:0 clamp(24px,5vw,64px)">${l.lines.map((s,j)=>`<div class="rule"><p class="tp" style="margin:0">${esc(tx(lineKey(k,l,j),s[0]))}${sp(tx(lineKey(k,l,j),s[0]))}</p><p class="note" style="margin:0">${esc(s[1])}</p></div>`).join("")}</div>${tts?`<p style="margin-top:18px">${say(l.lines.map(s=>s[0]).join("\n"),"Play sentences")}</p>`:""}${glossBlock(i,n+1,l.lines.map(x=>x[0]))}`),
   buildBlock(jk),

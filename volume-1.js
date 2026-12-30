@@ -32,7 +32,7 @@ Je vais très bien, merci.|I'm very well, thank you.
 Quel est votre prénom ?|What is your first name?
 Mon nom est Dubois.|My surname is Dubois.
 À bientôt, Camille !|See you soon, Camille!`,
-n:[["wave","Meet your guide",["I am a mallard, un canard colvert, and I will turn up in every lesson with a tip or two. My full name is François de la Rochefoucauld, but friends just say François."],"Moi, c'est François.","I'm François."]]},
+n:[["wave","Meet your guide",["Bonjour, my name is François. I am a mallard, un canard colvert, and I will turn up in every lesson with a tip or two to help you on your French journey."],"Moi, c'est François.","I'm François."]]},
 {t:"What I do every day",g:[1],
 w:`parler|to speak; habiter|to live; travailler|to work; étudier|to study; écouter|to listen to; regarder|to watch, to look at; chercher|to look for; un peu|a little; beaucoup|a lot; ici|here; avec|with; maintenant|now`,
 s:`Je parle un peu français.|I speak a little French.

@@ -1519,7 +1519,7 @@ modele:"Hello Yannick,\nI understand your dismay. No, refusing doesn't mean that
 ["She is a tireless traveller.","From \"lasser\" (to weary). The adverb \"inlassablement\" is lovely in a tribute.","Thanks to the volunteers' tireless work, the school has reopened."],
 ["Social rights are the result of long struggles.","From \"acquérir\". \"Tenir pour acquis\" is to take for granted. \"L'acquit\" with a t is a receipt.","Before going further, let's consolidate what we have learned."],
 ["Your efforts have paid off.","\"Ses\" becomes \"leurs\" with a plural subject.","Patience always pays off in the end."],
-["Their daughter has been standing on her own two feet for a year.","Literally, to fly with your own wings. François the duck approves.","You are ready to stand on your own two feet."]],
+["Their daughter has been standing on her own two feet for a year.","Literally, to fly with your own wings. François approves.","You are ready to stand on your own two feet."]],
 dictee:[
 ["The difficulties you have overcome have made you stronger.","\"Surmontées\" agrees with \"que\", which stands for \"les difficultés\". \"Rendu\" would agree with a feminine or plural \"vous\"."],
 ["Wherever you go, people will understand you.","\"Où que\" means \"wherever\", and takes the subjunctive: \"alliez\"."],

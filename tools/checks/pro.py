@@ -45,6 +45,8 @@ with P() as p:
             if ai:
                 g.fill(f'#p{n}-c','Bonjour, merci.');g.click('[data-k=c][data-a=pavis]');g.wait_for_timeout(150)
                 if 'Le ton convient.' not in g.inner_text('#part-3'):bad.append((n,'email advice'))
+                q=g.evaluate('__p[__p.length-1]');q=q if isinstance(q,str) else str(q)
+                if 'Commentez uniquement la langue' not in q or g.evaluate('n=>PD[n-1].courriel.points[0]',n) in q:bad.append((n,'email prompt'))
             elif g.locator('[data-a=pavis]').count():bad.append((n,'advice offered without the AI'))
             g.click('[data-k=co]');wide((n,'after'))
             if g.locator('.ptxt').count():g.click('.ptxt>button')

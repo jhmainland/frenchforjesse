@@ -37,7 +37,7 @@ Then open http://localhost:8000. There is no build step.
 - Accents are never needed for an answer to count, but the page always shows them.
 - The AI Tutor, sentence feedback and exam marking work only when the page is opened in Claude. Everything else works anywhere.
 
-- The Word Drill (`#words` in `index.html`) uses the words of finished lessons only, with the word quiz's marking. It needs no upkeep when lessons are added.
+- The Word Drill (`#words` in `index.html`) uses the words being reviewed: those of finished lessons, plus or minus any switched on or off in the Dictionary (`S.rw`). It marks them like the word quiz. It needs no upkeep when lessons are added.
 
 ## Checks
 

@@ -1,4 +1,4 @@
-"""Word Drill: only finished lessons, every word once, misses come back, new lessons join the round, volumes and direction can be chosen, and nothing is wider than the screen."""
+"""Word Drill and the review switches in the Dictionary: only finished lessons unless switched, every word once, misses come back, new lessons join the round, volumes and direction can be chosen, and nothing is wider than the screen."""
 from playwright.sync_api import sync_playwright as P
 import pathlib,re,json
 U='file://'+str(pathlib.Path(__file__).resolve().parents[2]/'index.html')
@@ -34,7 +34,21 @@ with P() as p:
         want('Every word right' in g.inner_text('main'),w,'finish');wide('end');g.screenshot(path=f'/tmp/t/words4-{w}.png',full_page=True)
         g.click('[data-a=wdagain]');want('0 of 24' in g.inner_text('main'),w,'again');g.click('#wdvol-all');want(f'0 of {n2} words' in g.inner_text('main'),w,'all again')
         g.click('[data-a=wddunno]');want('No answer' in g.inner_text('.wq'),w,'dunno')
-        g.evaluate("location.hash='course'");g.wait_for_timeout(100);want('your 5 finished lessons' in g.inner_text('main'),w,'link');wide('course');g.screenshot(path=f'/tmp/t/course-{w}.png',full_page=True)
+        g.evaluate("location.hash='course'");g.wait_for_timeout(100);want(f'Drill the {n2} words' in g.inner_text('main'),w,'link');wide('course');g.screenshot(path=f'/tmp/t/course-{w}.png',full_page=True)
+        # switches
+        g.evaluate("location.hash='dictionary'");g.wait_for_timeout(150);N=lambda:int(g.inner_text('#rv-n').split()[0]);T=lambda x:g.locator('.libi',has_text=x).first.locator('.sw')
+        want(N()==n2 and g.locator('.sw[aria-checked=true]').count()==n2,w,'switches on',N(),n2);wide('dictionary');g.screenshot(path=f'/tmp/t/dict-{w}.png')
+        k=g.evaluate("()=>{const x=[...document.querySelectorAll('.libi')],f=v=>x.find(e=>e.querySelector('.sw').getAttribute('aria-checked')===v).querySelector('.sw').dataset.k;return[f('true'),f('false')]}")
+        g.click(f'.sw[data-k="{k[0]}"]');want(N()==n2-1,w,'off');g.click(f'.sw[data-k="{k[1]}"]');want(N()==n2,w,'on');want(g.locator('#rv-reset').is_visible(),w,'reset shown')
+        g.click('[data-a=rvshow][data-k="1"]');v=g.evaluate("[...document.querySelectorAll('.libi')].filter(x=>x.offsetParent).length");want(v==n2 and f'{n2} shown' in g.inner_text('#lib-n'),w,'filter on',v)
+        g.click('[data-a=rvshow][data-k="0"]');v2=g.evaluate("[...document.querySelectorAll('.libi')].filter(x=>x.offsetParent).length");want(v+v2==g.locator('.libi').count(),w,'filter off');g.click('[data-a=rvshow][data-k=all]')
+        g.evaluate("window.__f=null;URL.createObjectURL=b=>{b.text().then(t=>window.__f=t);return'data:,x'};0");g.click('[data-a=rvsave]');g.wait_for_timeout(200);F=g.evaluate('window.__f') or '';L=F.split('\n');want(len(L)==n2 and all(len(x.split('\t'))==2 and 'undefined' not in x for x in L),w,'cards',len(L),L[:2]);want(f'{n2} words saved' in g.inner_text('#rv-dict'),w,'saved note')
+        if w>1000:print('\n'.join(L[:2]+L[-1:]))
+        g.click('.rvbar a[href="#words"]');g.wait_for_timeout(150);D=lambda:[f'{c[0]}:{c[1]}' for c in S()['wd']['deck']];want(k[0] not in D() and k[1] in D() and f'of {n2} words' in g.inner_text('main'),w,'drill follows the switches')
+        g.reload();g.wait_for_timeout(300);want(f'of {n2} words' in g.inner_text('main'),w,'kept after reload')
+        g.click('[data-a=wdoff]');want(f'of {n2-1} words' in g.inner_text('main') and 'is switched off' in g.inner_text('.wq'),w,'stop reviewing');wide('drill');g.screenshot(path=f'/tmp/t/words5-{w}.png',full_page=True)
+        g.evaluate("location.hash='dictionary'");g.wait_for_timeout(150);g.click('#rv-reset');want(N()==n2 and not g.locator('#rv-reset').is_visible(),w,'reset')
+        put("delete s.rw;s.les={};s.done={}");want(N()==0 and not g.locator('#rv-go').is_visible(),w,'none');g.click(f'.sw[data-k="{k[1]}"]');g.click('.rvbar a[href="#words"]');g.wait_for_timeout(100);want('0 of 1 words' in g.inner_text('main'),w,'one word, no lesson');g.click('[data-a=wdoff]');want('No words yet' in g.inner_text('main'),w,'back to none')
         # everything finished: still quick
         put("s.done={};s.les={};for(let i=0;i<20;i++){s.done[i]=true;for(let n=1;n<12;n++)s.les[(i+1)+'-'+n]=true}for(let n=1;n<33;n++)s.les['p'+n]=true;delete s.wd;delete s.wt;delete s.wv");g.evaluate("location.hash='words'");g.wait_for_timeout(300)
         t=g.evaluate("()=>{const t=performance.now();document.querySelector('[data-a=wddunno]').click();return performance.now()-t}");print(w,'all lessons:',g.inner_text('.dbar h2'),round(t),'ms, saved',len(json.dumps(S()))//1024,'KB')

@@ -14,7 +14,7 @@ with P() as p:
         if not ai:
             with g.expect_download() as d:g.click('[data-a=pcards]')
             T=open(d.value.path(),encoding='utf8').read().split('\n')
-            if len(T)!=N*5 or any(len(x.split('\t'))!=4 or '_____' not in x for x in T):bad.append(('cards',len(T)))
+            if len(T)!=N*5 or any(len(x.split('\t'))!=2 or '_____' not in x for x in T):bad.append(('cards',len(T)))
             print(d.value.suggested_filename,'|',T[0])
         for n in range(1,N+1):
             g.evaluate('h=>location.hash=h',f'pro-{n}');g.wait_for_timeout(150);wide(n);g.screenshot(path=f'/tmp/t/pro-{n}-{w}.png',full_page=True)
@@ -47,6 +47,15 @@ with P() as p:
                 if 'Le ton convient.' not in g.inner_text('#part-3'):bad.append((n,'email advice'))
             elif g.locator('[data-a=pavis]').count():bad.append((n,'advice offered without the AI'))
             g.click('[data-k=co]');wide((n,'after'))
+            if g.locator('.ptxt').count():g.click('.ptxt>button')
+            k=g.locator('.pen button').count();want=5+len(A)+(4+1 if g.locator('.ptxt').count() else 5)+3
+            for i in range(k):
+                g.locator('.pen button').nth(i).click()
+            E=g.locator('.pen div').all_inner_texts();wide((n,'english'))
+            if k!=want or len(E)!=k or any(not x.strip() or '"' in x or "'" in x or 'undefined' in x for x in E):bad.append((n,'english',k,want,len(E)))
+            g.screenshot(path=f'/tmp/t/pro-{n}-{w}-en.png',full_page=True)
+            q=g.evaluate("n=>[PD[n-1].courriel.corps,PE[n-1].corps,PD[n-1].courriel.modele,PE[n-1].modele,(PD[n-1].ecoute||{texte:''}).texte,PE[n-1].texte||''].map(x=>x.split('\\n').length)",n)
+            if q[0]!=q[1] or q[2]!=q[3] or q[4]!=q[5]:bad.append((n,'paragraphs',q))
             if 'Une réponse possible' not in g.inner_text('main') and 'une réponse possible' not in g.inner_text('main').lower():bad.append((n,'model'))
             if not g.evaluate("n=>JSON.parse(localStorage.getItem('fr-jesse-1')).les['p'+n]",n):bad.append((n,'not finished'))
             g.screenshot(path=f'/tmp/t/pro-{n}-{w}-b.png',full_page=True)

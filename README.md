@@ -19,7 +19,7 @@ Then open http://localhost:8000. There is no build step.
 - `content.js`: levels, volume covers and the AI Tutor's scenes.
 - `exams.js`, `quiz.js`: the practice papers and the "Find my level" quiz.
 - `pages.js`: the DELF and Sounds pages.
-- `verbs.js`: the Verb Tables page: regular and irregular verbs in nine tenses and moods; add a verb to a list and its table and practice appear.
+- `verbs.js`: the Verb Tables page: regular and irregular verbs in nine tenses and moods; add a verb to a list and its table and drill appear. The page offers one model verb for each regular ending; its drill asks one question at a time from the chosen tenses and verbs.
 - Every lesson drills ten questions: grammar gaps, then verbs chosen by `verbDrill` in `verbs.js`. `TENSE_AT` and `VERB_AT` say when the course teaches each tense and verb.
 - Bonus lessons, one for each new tense, are listed in `BONUS` in `content.js`. They are placeholders for now.
 - `languages.js`: the flags and the language page, which links to Lainim Tok Pisin.

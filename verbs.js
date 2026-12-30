@@ -1,4 +1,4 @@
-// The Verb Tables page: three regular verbs for each ending, the -er verbs that change their spelling, and 35 irregular verbs, in nine tenses and moods.
+// The Verb Tables page: three regular verbs for each ending (the page shows the first), the -er verbs that change their spelling, and 35 irregular verbs, in nine tenses and moods.
 // To add a regular verb, add "infinitive|English|English with he or she|past|past participle (only if different)" to its group.
 // changes: "infinitive|...the same...|present note|imparfait note|futur simple note". verbForms knows how these are spelled.
 const noBreak = s => s.replace(/(^| )-(?=[a-zé])/g,"$1\u2011").replace(/iss-/g,"iss\u2011"); // keeps -er and -iss- on one line
@@ -21,7 +21,7 @@ const VERBS = [
 {end:"er",name:"-er verbs",endings:["e","es","e","ons","ez","ent"],
 text:["This is the biggest group by far. Take off -er and add the endings.","For the participle, take off -er and add -é.","Take off -er and add the endings.","The infinitive never changes. Before a vowel, de becomes d'.","The infinitive never changes.","Keep the whole infinitive and add the endings.","Keep the whole infinitive and add the endings.","Take off -er and add the endings. Only nous and vous look different from the present.","Use the present without the subject. With tu, the final s disappears: tu parles, but parle !"],
 sound:["Je, tu, il and ils all sound the same: the endings -e, -es and -ent are silent. The -ez of vous sounds like é.",SOUND_AVOIR+" The -é sounds just like the -er of the infinitive.",SOUND_IMP,"Je viens, tu viens and il vient sound the same.","Tu vas and il va sound the same.",SOUND_FUT+" The e before the r is often dropped in speech: je donnerai sounds like donn'rai.",SOUND_IMP,SOUND_SUB,""],
-warn:"Aller, to go, looks like one of these but is irregular. It is with the irregular verbs below.",
+warn:"Aller, to go, looks like one of these but is irregular. It is with the irregular verbs.",
 verbs:"parler|speak|speaks|spoke|spoken;habiter|live|lives|lived;arriver|arrive|arrives|arrived",
 changes:`manger|eat|eats|ate|eaten|Before -ons, keep an e so that the g stays soft: nous mangeons.|Keep an e before a, so that the g stays soft: je mangeais, but nous mangions.|
 commencer|start|starts|started||Before -ons, the c needs a cedilla so that it still sounds like s: nous commençons.|Before a, the c needs a cedilla: je commençais, but nous commencions.|
@@ -165,3 +165,15 @@ const verbDrill=(i,n,count=5)=>{const now=(i+1)*100+n,l=les(i,n-1),own=UNITS[i].
     for(let j=0;j<24;j++){const b=base+j,p=P[b%P.length],r=Math.floor(b/P.length)+i,third=now<400?["il","elle"]:["il","elle","on"],who=t===1&&now===803&&p===2?"il":["je","tu",third[r%third.length],"nous","vous",["ils","elles"][r%2]][p],key=`${v}-${t}-${who}`;
       if(asked.has(key))continue;asked.add(key);verbs.add(v);set.push([verbQ(x.g,x.w,t,p,who,T.length>1?TENSES[t][0].toLowerCase():""),key]);break}}
   return set};
+
+/* ---------- The Verb Tables page ----------
+   One model verb for each regular ending, then the irregular verbs, with the -er verbs that change their spelling last. */
+const ENDINGS=VERBS.slice(0,3).map(g=>({g,w:g.verbs[0]})),IRREGULAR=[...VERBS[3].verbs.map(w=>({g:VERBS[3],w})),...VERBS[0].verbs.slice(3).map(w=>({g:VERBS[0],w}))],SHOWN=[...ENDINGS,...IRREGULAR];
+/* What can be ticked in the drill there: "-er", "-ir" and "-re" each stand for the regular verbs with that ending, but not those whose spelling changes (CHANGES), and an irregular verb for itself. */
+const CHANGES=/([cg]|[aou]y|e[^aeiouy]|é[^aeiouy]+)er$/;
+const DRILL_PICKS=[...ENDINGS.map(({g})=>["-"+g.end,[...g.verbs.slice(0,3).map(w=>({g,w})),...DRILL_ONLY.filter(x=>x.g===g&&!CHANGES.test(x.w.v))]]),...IRREGULAR.map(x=>[x.w.v,[x]])];
+// One question, [verb, tense, person, subject], from the chosen tenses and picks, or null if there is none. Every pick is as likely as any other, and the last verb is avoided.
+const verbPick=(tenses,picks,last)=>{const any=L=>L[Math.floor(Math.random()*L.length)],all=(sense)=>DRILL_PICKS.filter(([k])=>picks.includes(k)).map(([,L])=>L.flatMap(x=>tenses.filter(t=>verbForms(x.g,x.w,t).some(Boolean)&&!(sense&&(ODD[t]||[]).includes(x.w.v))).map(t=>[x,t]))).filter(L=>L.length);
+  let P=all(true);if(!P.length)P=all(false);if(!P.length)return null;
+  const Q=P.map(L=>L.filter(([x])=>x.w.v!==last?.[0])).filter(L=>L.length),[x,t]=any(any(Q.length?Q:P)),f=verbForms(x.g,x.w,t),people=[0,1,2,3,4,5].filter(p=>f[p]&&!(x.w.v===last?.[0]&&t===last[1]&&p===last[2])),p=any(people);
+  return[x.w.v,t,p,any([["je"],["tu"],["il","elle","on"],["nous"],["vous"],["ils","elles"]][p])]};

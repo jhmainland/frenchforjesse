@@ -127,14 +127,14 @@ footer .credit{font-size:13px;line-height:1.45;color:var(--dim);margin:0}footer 
 @media(max-width:760px){.shelf{grid-template-columns:minmax(0,1fr);gap:32px;padding-right:0}.cover{margin-right:9px}.vh{grid-template-columns:minmax(0,1fr)}div.cover{display:none}}
 @media(prefers-reduced-motion:reduce){.cover,.backvol div.cover{transition:none}.cover:hover,.backvol:hover div.cover{transform:none}}
 /* The Verbs page: blue for tenses, red for verbs. */
-.vbar .in{padding-bottom:0}.vbar h3{margin:0 0 6px}.vbar .vpick{margin:0 0 20px;align-items:center;gap:7px}.vpick.blue button{border-color:var(--navy);color:var(--navy)}.vpick.red button{border-color:#8c2929;color:#8c2929}.vpick.red span{color:var(--dim);font-size:16px;margin:0 0 0 8px}
+:is(.vbar,.dbar) .in{padding-bottom:0}.dbar .in{padding-top:0}#vdrill .in{padding-bottom:34px}.one{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(18px,3vw,30px)}.one fieldset{border:0;padding:0;margin:0 0 14px}.one .row{align-items:center;gap:18px;margin:0}.one .gap .tp{font-size:clamp(22px,2.6vw,28px);line-height:2}:is(.vbar,.dbar) h3{margin:0 0 6px}:is(.vbar,.dbar) .vpick{margin:0 0 20px;align-items:center;gap:7px}.vpick.blue button{border-color:var(--navy);color:var(--navy)}.vpick.red button{border-color:#8c2929;color:#8c2929}:is(.vbar,.dbar) h4{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--dim)}.vall{display:flex;align-items:center;gap:14px;margin-bottom:12px}.vall h3,.vall .vpick{margin:0!important}
 .vpick.blue button[aria-pressed=true]{background:var(--navy);color:#fdf8ea}.vpick.red button[aria-pressed=true]{background:#8c2929;color:#fdf8ea}
 .vwide{overflow-x:auto;margin-top:10px}.vwide table{border-collapse:collapse;width:100%;font-size:18px}.vwide th,.vwide td{text-align:left;font-weight:400;padding:4px 14px 4px 0;border-bottom:1px solid var(--line);white-space:nowrap}.vwide thead th{color:var(--dim);font-size:16px}
 .vwide tbody th:first-child{position:sticky;left:0;background:var(--soft);z-index:1}.vwide b{color:var(--bad);font-weight:700}.vwide button{all:unset;cursor:pointer;padding:5px 0}.vwide button:hover{text-decoration:underline}.vwide button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}.vwide th button{font-weight:700}.vwide th small{display:block;color:var(--dim);font-size:14px;line-height:1.1;padding-bottom:4px}.vwide .vgroup th{padding-top:20px;font-size:19px;color:var(--ink);font-variant-caps:small-caps;letter-spacing:.04em}.vwide .none{color:var(--dim)}
 .vpick.blue button{padding:5px 11px}.vpick.blue{gap:6px!important}
 /* On phones the verbs scroll in a short box, and the table comes before the explanations, so a choice shows at once. */
-@media(max-width:760px){.vpick.red{max-height:178px;overflow-y:auto;border-block:1px solid var(--line);padding:8px 0}#vtable>.two>div:last-child{order:-1}}
-@media(max-width:560px){.vwide table{font-size:16px}.vpick button{min-height:38px;padding:4px 11px;font-size:16px}.vbar .vpick{gap:6px}}
+@media(max-width:760px){.vpick.red.long{max-height:178px;overflow-y:auto;border-block:1px solid var(--line);padding:8px 0}#vtable>.two>div:last-child{order:-1}}
+@media(max-width:560px){.vwide table{font-size:16px}.vpick button{min-height:38px;padding:4px 11px;font-size:16px}:is(.vbar,.dbar) .vpick{gap:6px}}
 .bhead .topline b{color:inherit}
 /* Bonus lessons look different in the list and on their own page. */
 .lessons .bonus a{background:var(--leaf);border-bottom:0;border-radius:10px;margin:6px 0 6px -10px;padding:4px 14px 4px 10px;min-height:56px}.bonus span{flex:1;line-height:1.25}.bonus small{display:block;font-size:15px;color:var(--dim)}.bonus em{font-size:16px;color:var(--dim)}
@@ -297,13 +297,20 @@ const lessonDone=(i,n)=>+n?S.les[`${i+1}-${n}`]:S.done[i];
 const bonusRow=(b,k)=>`<li class="bonus"><a href="#tense-${k+1}"><img class="pd" src="art/roue2.webp" width="${ART.roue2[0]}" height="${ART.roue2[1]}" alt=""><span><small>Bonus: verbs only</small><b lang="fr">${esc(b[2])}</b></span><em>Coming soon</em></a></li>`;
 const lessonList=i=>`<ol class="lessons">${[UNITS[i].first,...UNITS[i].lessons].map(l=>`<li><a href="#unit-${i+1}-${l.n}">${paddle(lessonDone(i,l.n))}${esc(l.title)}</a></li>${BONUS.map((b,k)=>b[0]===i+1&&b[1]===l.n+1?bonusRow(b,k):"").join("")}`).join("")}</ol>`;
 
-/* The Verbs page shows one table: a tense (S.vt) and a verb (S.vw). S.va is "t" for all tenses or "v" for all verbs, never both. */
-const TABLE_VERBS=VERBS.flatMap(g=>g.verbs.map(w=>({g,w})));
-const verbT=()=>TENSES[S.vt]?+S.vt:0,verbW=()=>TABLE_VERBS.find(x=>x.w.v===S.vw)||TABLE_VERBS[0],verbKey=()=>S.va==="t"?"a"+TABLE_VERBS.indexOf(verbW()):verbT();
-/* Six forms to type. In one tense: one verb from each regular ending and three irregular, every person once. With all tenses: the chosen verb in six of them. S.vr counts the rounds. */
-const verbSet=()=>{const K=verbKey(),N=S.vr?.[K]||0,whoAt=p=>["je","tu",["il","elle","on"][N%3],"nous","vous",["ils","elles"][N%2]][p];
-  if(S.va==="t"){const {g,w}=verbW(),T=TENSES.map((_,t)=>t).filter(t=>t<8||verbForms(g,w,8)[1]);return [0,1,2,3,4,5].map(j=>{const t=T[(N*6+j)%T.length],p=t===8?[1,3,4][(N+j)%3]:(N+j)%6;return[verbQ(g,w,t,p,whoAt(p),TENSES[t][0].toLowerCase()),`vb-${K}-${N}-${j}`]})}
-  const t=K;return [0,1,2,3,4,5].map(j=>{const g=VERBS[j%2?3:j/2],L=g.verbs.filter(w=>t<8||verbForms(g,w,8)[1]),w=L[(j%2?N*3+(j-1)/2+t:N*5+t)%L.length],p=t===8?[1,3,4][(N+j)%3]:(N+j)%6;return[verbQ(g,w,t,p,whoAt(p)),`vb-${t}-${N}-${j}`]})};
+/* The Verbs page shows one table (SHOWN in verbs.js): a tense (S.vt) and a verb (S.vw). S.va is "t" for all tenses or "v" for all verbs, never both. */
+const verbT=()=>TENSES[S.vt]?+S.vt:0,verbW=()=>SHOWN.find(x=>x.w.v===S.vw)||SHOWN[0];
+/* The drill on the Verbs page: one question at a time from the chosen tenses (S.dt) and verbs (S.dv). S.dq is the question, S.dk says it has been checked, S.dn is [right, asked]. */
+const drillT=()=>S.dt||[0],drillV=()=>S.dv||["-er","-ir","-re"];
+const drillNow=()=>{const L=DRILL_PICKS.filter(([k])=>drillV().includes(k)).flatMap(x=>x[1]),fits=q=>q&&(S.dk||drillT().includes(q[1])&&L.some(x=>x.w.v===q[0]));
+  if(!fits(S.dq)){S.dq=verbPick(drillT(),drillV(),S.dq);delete S.d.vd;S.dk=0;keep()}
+  if(!S.dq)return null;const [v,t,p,who]=S.dq,x=DRILL_PICKS.flatMap(x=>x[1]).find(x=>x.w.v===v);return verbQ(x.g,x.w,t,p,who,TENSES[t][0].toLowerCase())};
+const drillOne=()=>{const q=drillNow(),T=drillT(),D=drillV(),N=S.dn||[0,0],pill=(a,k,l,on)=>`<button id="${a}-${k}" data-a="${a}" data-k="${k}" lang="fr" aria-pressed="${on}">${l}</button>`,verb=k=>pill("dverb",k,k,D.includes(k));
+  return `<section class="band" id="vdrill"><div class="in">${kh("laptop","<h2>Verb Drill</h2><p>Choose the tenses and verbs you want below.</p>")}
+  <div class="one" aria-live="polite">${q?`${gap(q,"vd",S.dk?1:0)}<div class="row"><button class="go" id="vd-go" data-a="${S.dk?"dnext":"dvcheck"}">${S.dk?"Next":"Check"}</button>${N[1]?`<p class="note" style="margin:0">${N[0]} of ${N[1]} right</p>`:""}</div>`:`<p>${T.length&&D.length?"That verb has no form in that tense. Choose another.":T.length?"Choose at least one verb.":D.length?"Choose at least one tense.":"Choose at least one tense and one verb."}</p>`}</div></div></section>
+  <section class="band dbar"><div class="in"><div class="vall"><h3 id="dt">Tenses</h3><div class="vpick blue">${pill("dtense","all","All",T.length===TENSES.length)}</div></div><div class="vpick blue" role="group" aria-labelledby="dt">${TENSES.map((x,i)=>pill("dtense",i,esc(x[0]),T.includes(i))).join("")}</div>
+  <div class="vall"><h3>Verbs</h3><div class="vpick red">${pill("dverb","all","All",D.length===DRILL_PICKS.length)}</div></div>
+  <h4 id="dr">Regular</h4><div class="vpick red" role="group" aria-labelledby="dr">${DRILL_PICKS.slice(0,3).map(x=>verb(x[0])).join("")}</div>
+  <h4 id="di">Irregular</h4><div class="vpick red long" role="group" aria-labelledby="di">${DRILL_PICKS.slice(3).map(x=>verb(x[0])).join("")}</div></div></section>`};
 /* The headings of the main pages carry a cheesemaking tool. */
 const tk=(t,h)=>`<div class="wk">${art(t)}<div>${h}</div></div>`;
 /* ---------- views ---------- */
@@ -323,22 +330,23 @@ delf(){return `<section class="band sun"><div class="in">${tk("ratelier",`<h1>Ab
   <section class="band soft"><div class="in two">${DELF.facts.map(([t,x])=>`<div class="rule"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div></section>
   <section class="band"><div class="in">${kh("read","<h2>Getting ready with this course</h2>")}<div class="nook"><ol class="steps">${DELF.steps.map(([t,x])=>`<li><div><h3>${esc(t)}</h3><p>${esc(x)}</p></div></li>`).join("")}</ol>${art("baratte","tool")}</div><div class="row"><a class="btn go" href="#exams">See the practice papers</a><a class="btn" href="#unit-1-0">Go to the first lesson</a><a class="btn" href="${esc(DELF.link)}" target="_blank" rel="noopener">Official DELF website</a></div></div></section><div class="scene low">${art("ferme")}</div>`},
 /* Verbs: choose a tense (blue) and a verb (red), and one table appears. Either can be "All", but not both. */
-verbs(){const t=verbT(),{g,w}=verbW(),K=verbKey(),shown=S.chk["vb"+K],set=verbSet(),allT=S.va==="t",allV=S.va==="v",T=TENSES[t],WHO=["je","tu","il","nous","vous","ils"];
-  const parts=f=>f.map(([a,b])=>b?`<b>${esc(a)}</b>`:esc(a)).join(""),tb=(i,l)=>`<button data-a="vtense" data-i="${i}" lang="fr" aria-pressed="${i==="all"?allT:!allT&&i===t}">${l}</button>`,vb=v=>`<button data-a="vpick" data-v="${v}" lang="fr" aria-pressed="${v==="all"?allV:!allV&&v===w.v}">${v==="all"?"All":v}</button>`;
+verbs(){const t=verbT(),{g,w}=verbW(),allT=S.va==="t",allV=S.va==="v",T=TENSES[t],WHO=["je","tu","il","nous","vous","ils"];
+  const parts=f=>f.map(([a,b])=>b?`<b>${esc(a)}</b>`:esc(a)).join(""),tb=(i,l)=>`<button data-a="vtense" data-i="${i}" lang="fr" aria-pressed="${allT||i===t}">${l}</button>`,vb=(v,l)=>`<button data-a="vpick" data-v="${v}" lang="fr" aria-pressed="${allV||v===w.v}">${l||v}</button>`;
   const cell=(x,t,p)=>{const f=verbForms(x.g,x.w,t)[p];if(!f)return`<td class="none">\u2013</td>`;const s=verbLead(t,WHO[p],formText(f))+verbAnswers(x.g,x.w,t,p,WHO[p])[0];return `<td lang="fr">${canSay()?`<button data-say="${esc(s)}" data-icon="1" aria-label="Listen: ${esc(s)}">${parts(f)}</button>`:parts(f)}</td>`};
   const head=q=>`<thead><tr><th></th>${WHO.map((x,p)=>`<th scope="col" lang="fr">${q?(p===2||p===5?"qu\u2019":"que "):""}${p===0?"je, j\u2019":p===2?"il, elle, on":p===5?"ils, elles":x}</th>`).join("")}</tr></thead>`;
   const P=(...L)=>L.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join(""),hint=canSay()?`<p class="note">Click a form to hear it.</p>`:"";
   const big=(rows,q)=>`${hint}<div class="vwide" tabindex="0" role="region" aria-label="Verb table"><table>${head(q)}<tbody>${rows}</tbody></table></div>`;
   const body=allT?`<h2><span lang="fr">${esc(w.v)}</span>, to ${esc(w.en)}</h2>${P(w.all)}${big(TENSES.map((x,k)=>`<tr><th scope="row"><button data-a="vtense" data-i="${k}" lang="fr">${esc(x[0])}</button></th>${WHO.map((_,p)=>cell({g,w},k,p)).join("")}</tr>`).join(""))}<p class="note">The subjonctif comes after que: <span lang="fr">${esc(verbLead(7,"je",formText(verbForms(g,w,7)[0]))+formText(verbForms(g,w,7)[0]))}</span>.</p>`
-    :allV?`<h2 lang="fr">${esc(T[0])}</h2><p class="note" style="margin-top:0">${esc(T[1])}</p>${P(T[2])}${big(VERBS.map(G=>`<tr class="vgroup"><th colspan="7" scope="rowgroup">${esc(G.name)}</th></tr>`+G.verbs.map(x=>`<tr><th scope="row"><button data-a="vpick" data-v="${x.v}" lang="fr">${x.v}</button><small>${esc(x.en)}</small></th>${WHO.map((_,p)=>cell({g:G,w:x},t,p)).join("")}</tr>`).join("")).join(""),t===7)}`
+    :allV?`<h2 lang="fr">${esc(T[0])}</h2><p class="note" style="margin-top:0">${esc(T[1])}</p>${P(T[2])}${big([["Regular",ENDINGS],["Irregular",IRREGULAR]].map(([h,L])=>`<tr class="vgroup"><th colspan="7" scope="rowgroup">${h}</th></tr>`+L.map(x=>`<tr><th scope="row"><button data-a="vpick" data-v="${x.w.v}" lang="fr">${x.w.v}</button><small>${esc(x.w.en)}</small></th>${WHO.map((_,p)=>cell(x,t,p)).join("")}</tr>`).join("")).join(""),t===7)}`
     :`<div class="two"><div><h2 lang="fr">${esc(T[0])}</h2><p class="note" style="margin-top:0">${esc(T[1])}</p>${P(T[2])}<h3>${esc(g.name)}</h3>${P(g.text[t],g.sound[t])}${g.warn[t]?`<p class="note">${esc(g.warn[t])}</p>`:""}</div>
     <div><h2 id="vt"><span lang="fr">${esc(w.v)}</span>, to ${esc(w.en)}</h2>${P(w.note[t])}<table class="vtab" aria-labelledby="vt">${verbForms(g,w,t).map((f,p)=>{if(!f)return"";const x=formText(f),one=WHO[p],lead=verbLead(t,one,x),sub=t===8?`(${one})`:lead.trim()+(p===2?", elle, on":p===5?", elles":"");return `<tr><th scope="row" lang="fr">${sub}</th><td><span lang="fr">${parts(f)}</span>${sp(lead+verbAnswers(g,w,t,p,one)[0])}</td><td class="note">${esc(verbEnglish(w,t,p))}</td></tr>`}).join("")}</table></div></div>`;
   return `<section class="band sun"><div class="in"><div class="wk"><div class="duo">${art("mousseoir")}${art("brassoir")}</div><div><h1>Verb Tables</h1></div></div></div></section>
   <section class="band vbar"><div class="in"><h3 id="pt">Tense</h3><div class="vpick blue" role="group" aria-labelledby="pt">${tb("all","All")}${TENSES.map((x,i)=>tb(i,esc(x[0]))).join("")}</div>
-  <h3 id="pv">Verb</h3><div class="vpick red" role="group" aria-labelledby="pv">${vb("all")}${VERBS.map(G=>`<span>${esc(G.end==="irr"?"Irregular":G.name.replace(" verbs",""))}</span>${G.verbs.map(x=>vb(x.v)).join("")}`).join("")}</div></div></section>
+  <div class="vall"><h3>Verb</h3><div class="vpick red">${vb("all","All")}</div></div>
+  <h4 id="pr">Regular</h4><div class="vpick red" role="group" aria-labelledby="pr">${ENDINGS.map(x=>vb(x.w.v,"-"+x.g.end)).join("")}</div>
+  <h4 id="pv">Irregular</h4><div class="vpick red long" role="group" aria-labelledby="pv">${IRREGULAR.map(x=>vb(x.w.v)).join("")}</div></div></section>
   <section class="band soft"><div class="in" id="vtable" aria-live="polite">${body}</div></section>
-  <section class="band"><div class="in">${kh(shown&&shown.n===set.length?"tick":"laptop",`<h2>Try it</h2><p>${allT?`Put <span lang="fr">${esc(w.v)}</span> in the tense shown.`:`Put each verb in the <span lang="fr">${esc(T[0].toLowerCase())}</span>.`}</p>`)}<div class="two" style="gap:0 clamp(24px,5vw,64px)">${set.map(([q,d])=>gap(q,d,shown)).join("")}</div>
-  <div class="row" style="margin-top:14px">${shown?`<p style="margin:0"><b>${shown.n} of ${set.length}.</b></p>${shown.n<set.length?`<button data-a="vagain">Try again</button>`:""}<button class="go" data-a="vnew">${allT?"More questions":"New verbs"}</button>`:`<button class="go" data-a="vcheck">Check answers</button>`}</div></div></section><div class="scene low">${art("coupes","long")}</div>`},
+  ${drillOne()}<div class="scene low">${art("coupes","long")}</div>`},
 /* Which language: French stays here, and the others open Lainim Tok Pisin. Inside Claude they open in a new tab. */
 languages(){const [a,b0]=(S.pick||"en-fr").split("-"),b=LEARN[a][b0]?b0:"tpi",k=a+"-"+b,fr=a==="fr",plan=PLANNED[k],to=GOES[plan?a+"-tpi":k],out=!to.startsWith("#"),label=plan?(fr?"Commencer par le tok pisin":"Start with Tok Pisin"):fr?"Commencer":"Start";
   const card=(name,x,t,on)=>`<label class="lang"><input type="radio" name="${name}" value="${x}" ${on?"checked":""}><span class="fl">${FLAGS[x]}</span><b>${esc(t)}</b></label>`,box=(t,name,L,sel)=>`<fieldset><legend>${t}</legend><div class="langs">${Object.entries(L).map(([x,n])=>card(name,x,n,x===sel)).join("")}</div></fieldset>`;
@@ -596,12 +604,13 @@ again:e=>{const c=S.chk[e.k],all=c?.of&&c.n===c.of,mine=k=>e.k.endsWith("-dr")?k
   delete S.chk[e.k];Object.keys(S.d).filter(k=>mine(k)&&!S.kept?.[k]).forEach(k=>delete S.d[k]);keep();draw()},
 dcheck:e=>{const i=+e.i,n=+e.n,id=`u${i+1}-l${n-1}-dr`,D=drillAll(i,n),qs=[...D.G,...D.W],sig=qs.map(x=>x[1]).join();lock(id,qs.map(([q,d])=>[d,got(q,d)]));S.chk[id].sig=sig;
   keep();draw()},
-vpick:e=>{const at=document.querySelector(".vpick.red").scrollTop;if(e.v==="all")S.va="v";else{S.vw=e.v;if(S.va==="v")S.va=""}keep();draw();document.querySelector(".vpick.red").scrollTop=at},
+vpick:e=>{const at=document.querySelector(".vpick.long").scrollTop;if(e.v==="all")S.va="v";else{S.vw=e.v;if(S.va==="v")S.va=""}keep();draw();document.querySelector(".vpick.long").scrollTop=at},
 totense:e=>{S.vt=+e.i;S.va="";keep();location.hash="verbs"},
 vtense:e=>{if(e.i==="all")S.va="t";else{S.vt=+e.i;if(S.va==="t")S.va=""}keep();draw()},
-vcheck:()=>{const s=verbSet();S.chk["vb"+verbKey()]={n:s.filter(([q,d])=>got(q,d)).length,of:s.length};keep();draw()},
-vagain:()=>{verbSet().forEach(([q,d])=>{if(!got(q,d))delete S.d[d]});delete S.chk["vb"+verbKey()];keep();draw()},
-vnew:()=>{const K=verbKey();Object.keys(S.d).filter(k=>k.startsWith("vb-"+K+"-")).forEach(k=>delete S.d[k]);delete S.chk["vb"+K];(S.vr??={})[K]=(S.vr[K]||0)+1;keep();draw()},
+dtense:e=>{const T=drillT();S.dt=e.k==="all"?(T.length===TENSES.length?[]:TENSES.map((_,i)=>i)):T.includes(+e.k)?T.filter(x=>x!==+e.k):[...T,+e.k];S.dn=[0,0];if(S.dk){S.dk=0;delete S.dq}keep();draw()},
+dverb:e=>{const D=drillV(),box=()=>document.querySelector(".dbar .long"),at=box().scrollTop;S.dv=e.k==="all"?(D.length===DRILL_PICKS.length?[]:DRILL_PICKS.map(x=>x[0])):D.includes(e.k)?D.filter(x=>x!==e.k):[...D,e.k];S.dn=[0,0];if(S.dk){S.dk=0;delete S.dq}keep();draw();box().scrollTop=at},
+dvcheck:()=>{const q=drillNow(),N=S.dn||[0,0];S.dk=1;S.dn=[N[0]+(got(q,"vd")?1:0),N[1]+1];keep();draw();$("vd-go").focus({preventScroll:true})},
+dnext:()=>{S.dk=0;S.dq=verbPick(drillT(),drillV(),S.dq);delete S.d.vd;keep();draw();$("vd")?.focus({preventScroll:true})},
 rcheck:e=>{const k="u"+(+e.i+1)+"-lr";lock(k,LISTEN[e.i].map((_,j)=>[`${k}-${j}`,S.d[`${k}-${j}`]==1]));keep();draw()},
 wqstart:e=>{deal(e.k,e.flip);delete S.d["wq-in"];keep();draw();$("wq-in")?.focus({preventScroll:true})},
 wqdunno:e=>wqStep(e.k,false,""),
@@ -661,7 +670,7 @@ setInterval(tick,1000);
 addEventListener("hashchange",()=>{delete S.pick;draw(1)});
 M.style.overflowAnchor="none"; /* the page keeps its own place; the browser must not shift it when an exercise changes height */
 M.addEventListener("input",e=>{const t=e.target;if(t.name==="speak"||t.name==="learn"){const v=n=>M.querySelector(`[name=${n}]:checked`).value,n=t.name;S.pick=v("speak")+"-"+v("learn");draw();M.querySelector(`[name=${n}]:checked`).focus({preventScroll:true});return}if(t.dataset.r)S.d[t.dataset.r]=t.value;else if(t.dataset.d!==undefined)S.d[t.id]=t.value;else return;if(t.dataset.one){const [i,n]=t.dataset.one.split("-").map(Number);$(`u${i+1}-l${n}-chips`).innerHTML=chips(oneWords(i,n),t.value)}keep();{const m=t.id?.match(/^ex-w(\d)$/);if(m)$("wc"+m[1]).textContent=wordsIn(t.value)}});
-M.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.dataset.gap===undefined)return;e.preventDefault();const a=[...M.querySelectorAll("[data-gap]")],n=a[a.indexOf(e.target)+1];(n||e.target.closest(".in").querySelector("button.go"))?.focus()});
+M.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.dataset.gap===undefined)return;e.preventDefault();if(e.target.id==="vd"){if(e.target.value.trim())$("vd-go").click();return}const a=[...M.querySelectorAll("[data-gap]")],n=a[a.indexOf(e.target)+1];(n||e.target.closest(".in").querySelector("button.go"))?.focus()});
 M.addEventListener("pointerdown",e=>{const b=e.target.closest(".tile");if(!b||e.button)return;const x0=e.clientX,y0=e.clientY,id=b.dataset.t;let g=null,x=x0,y=y0,over=null,raf;
   const find=()=>{const el=document.elementFromPoint(x,y)?.closest("[data-drop]"),ok=el&&!el.disabled&&(id[0]==="w")===el.dataset.drop.startsWith("w:");return ok?el:null};
   const roll=()=>{if(y<70)scrollBy(0,-9);else if(y>innerHeight-24)scrollBy(0,9);raf=requestAnimationFrame(roll)};

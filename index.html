@@ -286,7 +286,7 @@ const view=()=>location.hash.slice(1)||"home";
 const V={
 /* François's speech bubble pops up when it scrolls into view, once per visit. */
 home(){const [href,label]=nextUp(),c=doneCount();
-  return `<section class="band sun" style="padding-top:20px"><div class="in hero"><div><h1>French for Jesse</h1><p>Short lessons from the middle of A1 to the DELF B1, with a duck.</p>
+  return `<section class="band sun" style="padding-top:20px"><div class="in hero"><div><h1>French for Jesse</h1>
   <div class="row">${c?`<a class="btn go" href="#${href}">Continue: ${esc(label)}</a>`:`<a class="btn go" href="#course">Start here</a>`}<a class="btn" href="#talk">Talk to the AI Tutor</a></div></div><div class="hi ${popped?"on":""}"><div><p class="tp" lang="fr">${esc(tx("home-0",HELLO[0]))}</p><p>${esc(HELLO[1])}</p></div>${guidePic("flag")}</div></div></section>${placement()}${scene}`},
 course(){return course()+`<div class="scene low">${art("fromagerie")}</div>`},
 volume(n){const l=LEVELS[n-1],o=VOLUMES[n-1];return `<section class="band sun"><div class="in vh"><div><a href="#course" class="note" style="color:inherit">All volumes</a><p style="margin:14px 0 0">Volume ${o.r}. ${l.name}, ${l.cefr} (CEFR)</p><h1>${o.title}</h1><p>${esc(l.can)}</p></div>${cover(n).replace(/<a /,"<div ").replace(/ href="[^"]*"/,"").replace(/<\/a>$/,"</div>")}</div></section>

@@ -1,5 +1,116 @@
 // Volume III: Gaining confidence (A2). How a chapter is written is explained at the top of build.js.
 
+CH({ lv:3, tp:"C'est mieux comme ça", en:"Comparing and choosing",
+tip:["Use plus … que for more, moins … que for less, and aussi … que for as … as. The adjective still agrees with the first thing.","La robe est plus chère que la jupe.","The dress is more expensive than the skirt."],
+idiom:"c'est bonnet blanc et blanc bonnet|it's white hat and hat white|there is no real difference between the two|Le bus ou le tram ? C'est bonnet blanc et blanc bonnet.|The bus or the tram? It's six of one and half a dozen of the other.",
+talk:`Vendeuse|Bonjour, je peux vous aider ?|Hello, can I help you?
+Camille|Oui, je cherche une robe pour un mariage.|Yes, I'm looking for a dress for a wedding.
+Vendeuse|Cette robe verte est très jolie. Vous voulez l'essayer ?|This green dress is very pretty. Would you like to try it on?
+Camille|Elle est belle, mais elle est trop grande. Vous l'avez en trente-huit ?|It's lovely, but it's too big. Do you have it in a size thirty-eight?
+Vendeuse|Non, mais la bleue est plus petite, et elle est moins chère.|No, but the blue one is smaller, and it's cheaper.
+Camille|Elle me va bien ?|Does it suit me?
+Vendeuse|Oui, elle vous va mieux que la verte !|Yes, it suits you better than the green one!
+Camille|Parfait, je la prends.|Perfect, I'll take it.`,
+ask:[["What is wrong with the green dress?","It is too big","It is too short","It is dirty",3],["Which dress does Camille buy?","The blue one","The green one","Neither of them",7]],
+grammar:[
+["Compare with plus, moins or aussi, then the adjective, then que. Que becomes qu' before a vowel.","Le train est plus rapide que le bus.","The train is faster than the bus.","Paul est [plus] grand que moi.|Paul is taller than me.;Le bus est [moins] cher que le train.|The bus is cheaper than the train. (less expensive);Léa est aussi grande [que] Paul.|Léa is as tall as Paul."],
+["Bon and bien have their own comparatives. Bon, good, becomes meilleur, better. Bien, well, becomes mieux, better.","Ce café est meilleur. Elle chante mieux que moi.","This coffee is better. She sings better than me.","Ce gâteau est [meilleur] que l'autre.|This cake is better than the other one.;Elle parle [mieux] français que moi.|She speaks French better than I do.;Cette tarte est [meilleure] que l'autre.|This tart is better than the other one."],
+["For the most and the least, put le, la or les in front: le plus, la plus, les moins. The best is le meilleur, la meilleure.","C'est la plus belle ville de France.","It's the most beautiful city in France.","C'est le [plus] grand magasin de la ville.|It's the biggest shop in town.;C'est la [meilleure] boulangerie du quartier.|It's the best bakery in the neighbourhood.;C'est le pull le [moins] cher.|It's the cheapest jumper. (least expensive)"],
+["Le, la and les also mean him, her, it and them. They go just before the verb, and become l' before a vowel or a silent h.","Cette robe ? Je la prends. Ces chaussures ? Je les adore.","This dress? I'll take it. These shoes? I love them.","Le pull ? Je [le] prends.|The jumper? I'll take it.;La jupe ? Je [la] cherche.|The skirt? I'm looking for it.;Les chaussures ? Je [les] adore.|The shoes? I love them."],
+["Lui means to him or to her, and leur means to them. Use them with verbs that take à, such as parler à, téléphoner à, donner à and écrire à. Me, te, nous and vous do both jobs.","Je lui téléphone. Je leur écris.","I phone her. I write to them.","À Paul ? Je [lui] téléphone ce soir.|Paul? I'm phoning him this evening.;Mes parents ? Je [leur] écris souvent.|My parents? I often write to them.;Tu [me] donnes ton numéro ?|Will you give me your number?"],
+["Quel, quelle, quels, quelles ask which with a noun. Lequel, laquelle, lesquels, lesquelles ask which one. To answer, say celui-ci, celle-ci, ceux-ci or celles-ci.","Quelle robe ? Laquelle ? Celle-ci.","Which dress? Which one? This one.","[Quelle] couleur préfères-tu ?|Which colour do you prefer?;Deux pulls ! [Lequel] préfères-tu ?|Two jumpers! Which one do you prefer?;Quelle jupe ? [Celle-ci].|Which skirt? This one."],
+["To compare amounts, use plus de, moins de or autant de with a noun, then que.","Il y a plus de lumière ici que dans l'autre studio.","There's more light here than in the other studio.","J'ai [plus de] place que toi.|I have more room than you.;Il y a [moins de] bruit ici.|There is less noise here.;Elle gagne [autant] d'argent que lui.|She earns as much money as he does."],
+["To say what something is made of, use en with no article.","Un sac en cuir, une robe en soie.","A leather bag, a silk dress.","Un pull [en] laine.|A woollen jumper.;Une table [en bois].|A wooden table.;Un sac en [cuir].|A leather bag."]],
+lessons:[
+{t:"Clothes",g:[0],
+w:`les vêtements|clothes|mp; la robe|dress|f; la jupe|skirt|f; le pantalon|trousers|m; la chemise|shirt|f; le pull|jumper|m; le manteau|coat|m|manteaux; la chaussure|shoe|f; le chapeau|hat|m|chapeaux; court|short|=courte; long|long|=longue; élégant|elegant|=élégante`,
+s:`La robe est plus élégante que la jupe.|The dress is more elegant than the skirt.
+Ce pantalon est trop long.|These trousers are too long.
+Ta chemise est aussi blanche que la neige.|Your shirt is as white as snow.
+Le pull est moins cher que le manteau.|The jumper is cheaper than the coat.
+Cette jupe est plus courte.|This skirt is shorter.
+Je cherche des chaussures noires.|I'm looking for black shoes.
+Elle porte un grand chapeau.|She is wearing a big hat.
+J'achète mes vêtements au marché.|I buy my clothes at the market.`},
+{t:"Better and worse",g:[1],
+w:`meilleur|better, best (adjective)|=meilleure; la qualité|quality|f; la différence|difference|f; autre|other; même|same, even; différent|different|=différente; difficile|difficult; utile|useful; propre|clean, own; sale|dirty; gratuit|free (no charge)|=gratuite; plusieurs|several`,
+s:`La qualité est meilleure ici.|The quality is better here.
+Quelle est la différence ?|What is the difference?
+Vous avez une autre couleur ?|Do you have another colour?
+Nous avons le même sac.|We have the same bag.
+Ces deux hôtels sont très différents.|These two hotels are very different.
+L'examen est plus difficile que l'exercice.|The exam is harder than the exercise.
+Un plan, c'est utile.|A map is useful.
+La chambre est propre, mais la cuisine est sale.|The bedroom is clean, but the kitchen is dirty.
+Le musée est gratuit le premier dimanche du mois.|The museum is free on the first Sunday of the month.
+J'ai essayé plusieurs robes.|I tried on several dresses.`,
+n:[["reach","Meilleur or mieux?",["Try good and well in English. If you would say good, use bon and meilleur: a good coffee, un meilleur café. If you would say well, use bien and mieux: she sings well, elle chante mieux."],"C'est meilleur, et ça va mieux.","It tastes better, and I feel better."]]},
+{t:"The best in town",g:[2],
+w:`le monument|monument|m; le tableau|painting, picture, board|m|tableaux; l'artiste|artist|m or f; l'exposition|exhibition|f; connu|well known|=connue; la vue|view|f; haut|high, tall|=haute; la tour|tower|f; l'entrée|entrance, admission, starter|f; le tarif|price, rate|m; la région|region|f; préféré|favourite|=préférée`,
+s:`C'est le monument le plus connu de la région.|It's the best-known monument in the region.
+Voici la plus haute tour de la ville.|This is the tallest tower in the city.
+Mon tableau préféré est au Louvre.|My favourite painting is in the Louvre.
+C'est la meilleure exposition de l'année.|It's the best exhibition of the year.
+Cette artiste est très connue.|This artist is very well known.
+La vue est magnifique.|The view is magnificent.
+Quel est le tarif pour les étudiants ?|What is the price for students?
+L'entrée est gratuite.|Admission is free.`},
+{t:"I'll take it",g:[3],
+w:`la couleur|colour|f; rouge|red; bleu|blue|=bleue; vert|green|=verte; blanc|white|=blanche; jaune|yellow; la taille|size|f; la cabine|fitting room|f; les soldes|sales|mp; la réduction|discount, reduction|f; échanger|to exchange; rembourser|to refund`,
+s:`Le pull rouge ? Je le prends.|The red jumper? I'll take it.
+La chemise bleue ? Je ne l'aime pas.|The blue shirt? I don't like it.
+Quelle est votre taille ?|What size are you?
+Les cabines sont à droite.|The fitting rooms are on the right.
+Je l'ai achetée pendant les soldes.|I bought it in the sales.
+Il y a une réduction de vingt pour cent.|There is a twenty per cent discount.
+Je voudrais échanger ce manteau vert.|I'd like to exchange this green coat.
+Vous pouvez me rembourser ?|Can you give me a refund?
+J'aime le jaune et le blanc.|I like yellow and white.
+De quelle couleur est ta robe ?|What colour is your dress?`,
+n:[["head","Size or shoe size?",["La taille is for clothes and la pointure is for shoes. French sizes differ from Australian and British ones, so it's best to try things on: je peux l'essayer ?"],"Vous faites quelle taille ?","What size do you take?"]]},
+{t:"Presents for everyone",g:[4],
+w:`offrir|to give (as a present), to offer||offre,offres,offert,offrent; donner|to give; montrer|to show; expliquer|to explain; envoyer|to send||envoie,envoies,envoient; prêter|to lend; le bijou|piece of jewellery|m|bijoux; le parfum|perfume|m; le bouquet|bunch of flowers|m; plaire à|to please||plaît,plu; merci|thank you; la surprise|surprise|f`,
+s:`Je lui offre un bijou.|I'm giving her a piece of jewellery.
+Il leur envoie une carte.|He is sending them a card.
+Tu peux me montrer ce parfum ?|Can you show me that perfume?
+Je lui ai donné un bouquet.|I gave her a bunch of flowers.
+Elle nous explique la recette.|She is explaining the recipe to us.
+Tu me prêtes ta voiture ?|Will you lend me your car?
+Ce cadeau lui plaît beaucoup.|She likes this present very much.
+Merci pour la surprise !|Thank you for the surprise!`,
+n:[["reach","Plaire turns things round",["Ça me plaît means I like it. Word for word, it pleases me. The thing you like is the subject, and the person is me, te, lui, nous, vous or leur."],"Cette ville me plaît.","I like this town."]]},
+{t:"Which one?",g:[5],
+w:`lequel|which one|=laquelle; celui-ci|this one|=celle-ci; décider|to decide; hésiter|to hesitate; à mon avis|in my opinion; penser|to think; avoir raison|to be right||raison; avoir tort|to be wrong||tort; l'avantage|advantage|m; l'inconvénient|disadvantage, drawback|m; loger|to stay, to live; le loyer|rent|m`,
+s:`Deux appartements ! Lequel préfères-tu ?|Two flats! Which one do you prefer?
+Celui-ci est plus grand.|This one is bigger.
+J'hésite, je n'arrive pas à décider.|I'm hesitating, I can't decide.
+À mon avis, le loyer est trop cher.|In my opinion the rent is too high.
+Je pense que tu as raison.|I think you're right.
+Elle a tort, ce n'est pas loin.|She is wrong, it isn't far.
+L'avantage, c'est le jardin.|The advantage is the garden.
+L'inconvénient, c'est le bruit.|The drawback is the noise.
+Où est-ce que vous logez ?|Where are you staying?`},
+{t:"Finding a flat",g:[6],
+w:`le propriétaire|owner, landlord|also la propriétaire; le locataire|tenant|also la locataire; le studio|studio flat|m; la surface|area, surface|f; le mètre carré|square metre|m|mètres carrés; meublé|furnished|=meublée; les charges|service charges|fp; la caution|deposit|f; le balcon|balcony|m; lumineux|bright, full of light|=lumineuse; sombre|dark; autant|as much, as many`,
+s:`Le studio est plus lumineux que l'appartement.|The studio is brighter than the flat.
+La surface est de vingt mètres carrés.|The area is twenty square metres.
+Il est meublé et il a un balcon.|It is furnished and has a balcony.
+Les charges sont comprises dans le loyer.|Service charges are included in the rent.
+Le propriétaire demande une caution.|The landlord is asking for a deposit.
+Les locataires du dessus font autant de bruit que nous.|The tenants upstairs make as much noise as we do.
+Cette pièce est trop sombre.|This room is too dark.`},
+{t:"What is it made of?",g:[7],
+w:`le cuir|leather|m; le coton|cotton|m; la soie|silk|f; le métal|metal|m; l'or|gold|m; le plastique|plastic|m; le carton|cardboard, box|m; la bague|ring|f; le collier|necklace|m; lourd|heavy|=lourde; doux|soft, gentle|=douce; fragile|fragile`,
+s:`J'ai acheté un sac en cuir.|I bought a leather bag.
+Cette chemise en coton est très douce.|This cotton shirt is very soft.
+Elle porte un collier en or et une bague ancienne.|She is wearing a gold necklace and an antique ring.
+Un foulard en soie coûte plus cher.|A silk scarf costs more.
+La lampe en métal est lourde.|The metal lamp is heavy.
+Il y a trop de plastique dans les magasins.|There's too much plastic in the shops.
+Attention, le carton est fragile !|Careful, the box is fragile!`,
+n:[["reach","De belles robes",["Before an adjective that comes first, careful French changes des to de: de belles robes, de bons amis. In conversation you will often hear des."],"Elle a de beaux bijoux.","She has beautiful jewellery."]]}
+]});
+
 CH({ lv:3, tp:"Quand j'étais enfant", en:"Memories",
 tip:["The imparfait paints the background: how things were, what used to happen, how people felt. The passé composé says what happened next.","Il faisait beau. Nous avons mangé dehors.","The weather was fine. We ate outside."],
 idiom:"faire les quatre cents coups|to do the four hundred blows|to get up to all kinds of mischief|Enfant, il faisait les quatre cents coups.|As a child, he got up to all kinds of mischief.",
@@ -111,117 +222,6 @@ Mon oncle pêchait et ma tante bronzait.|My uncle was fishing and my aunt was su
 Il a plongé dans l'eau froide.|He dived into the cold water.
 On faisait une balade tous les soirs.|We used to go for a walk every evening.
 Il y avait du vent pour le cerf-volant.|There was wind for the kite.`}
-]});
-
-CH({ lv:3, tp:"C'est mieux comme ça", en:"Comparing and choosing",
-tip:["Use plus … que for more, moins … que for less, and aussi … que for as … as. The adjective still agrees with the first thing.","La robe est plus chère que la jupe.","The dress is more expensive than the skirt."],
-idiom:"c'est bonnet blanc et blanc bonnet|it's white hat and hat white|there is no real difference between the two|Le bus ou le tram ? C'est bonnet blanc et blanc bonnet.|The bus or the tram? It's six of one and half a dozen of the other.",
-talk:`Vendeuse|Bonjour, je peux vous aider ?|Hello, can I help you?
-Camille|Oui, je cherche une robe pour un mariage.|Yes, I'm looking for a dress for a wedding.
-Vendeuse|Cette robe verte est très jolie. Vous voulez l'essayer ?|This green dress is very pretty. Would you like to try it on?
-Camille|Elle est belle, mais elle est trop grande. Vous l'avez en trente-huit ?|It's lovely, but it's too big. Do you have it in a size thirty-eight?
-Vendeuse|Non, mais la bleue est plus petite, et elle est moins chère.|No, but the blue one is smaller, and it's cheaper.
-Camille|Elle me va bien ?|Does it suit me?
-Vendeuse|Oui, elle vous va mieux que la verte !|Yes, it suits you better than the green one!
-Camille|Parfait, je la prends.|Perfect, I'll take it.`,
-ask:[["What is wrong with the green dress?","It is too big","It is too short","It is dirty",3],["Which dress does Camille buy?","The blue one","The green one","Neither of them",7]],
-grammar:[
-["Compare with plus, moins or aussi, then the adjective, then que. Que becomes qu' before a vowel.","Le train est plus rapide que le bus.","The train is faster than the bus.","Paul est [plus] grand que moi.|Paul is taller than me.;Le bus est [moins] cher que le train.|The bus is cheaper than the train. (less expensive);Léa est aussi grande [que] Paul.|Léa is as tall as Paul."],
-["Bon and bien have their own comparatives. Bon, good, becomes meilleur, better. Bien, well, becomes mieux, better.","Ce café est meilleur. Elle chante mieux que moi.","This coffee is better. She sings better than me.","Ce gâteau est [meilleur] que l'autre.|This cake is better than the other one.;Elle parle [mieux] français que moi.|She speaks French better than I do.;Cette tarte est [meilleure] que l'autre.|This tart is better than the other one."],
-["For the most and the least, put le, la or les in front: le plus, la plus, les moins. The best is le meilleur, la meilleure.","C'est la plus belle ville de France.","It's the most beautiful city in France.","C'est le [plus] grand magasin de la ville.|It's the biggest shop in town.;C'est la [meilleure] boulangerie du quartier.|It's the best bakery in the neighbourhood.;C'est le pull le [moins] cher.|It's the cheapest jumper. (least expensive)"],
-["Le, la and les also mean him, her, it and them. They go just before the verb, and become l' before a vowel or a silent h.","Cette robe ? Je la prends. Ces chaussures ? Je les adore.","This dress? I'll take it. These shoes? I love them.","Le pull ? Je [le] prends.|The jumper? I'll take it.;La jupe ? Je [la] cherche.|The skirt? I'm looking for it.;Les chaussures ? Je [les] adore.|The shoes? I love them."],
-["Lui means to him or to her, and leur means to them. Use them with verbs that take à, such as parler à, téléphoner à, donner à and écrire à. Me, te, nous and vous do both jobs.","Je lui téléphone. Je leur écris.","I phone her. I write to them.","À Paul ? Je [lui] téléphone ce soir.|Paul? I'm phoning him this evening.;Mes parents ? Je [leur] écris souvent.|My parents? I often write to them.;Tu [me] donnes ton numéro ?|Will you give me your number?"],
-["Quel, quelle, quels, quelles ask which with a noun. Lequel, laquelle, lesquels, lesquelles ask which one. To answer, say celui-ci, celle-ci, ceux-ci or celles-ci.","Quelle robe ? Laquelle ? Celle-ci.","Which dress? Which one? This one.","[Quelle] couleur préfères-tu ?|Which colour do you prefer?;Deux pulls ! [Lequel] préfères-tu ?|Two jumpers! Which one do you prefer?;Quelle jupe ? [Celle-ci].|Which skirt? This one."],
-["To compare amounts, use plus de, moins de or autant de with a noun, then que.","Il y a plus de lumière ici que dans l'autre studio.","There's more light here than in the other studio.","J'ai [plus de] place que toi.|I have more room than you.;Il y a [moins de] bruit ici.|There is less noise here.;Elle gagne [autant] d'argent que lui.|She earns as much money as he does."],
-["To say what something is made of, use en with no article.","Un sac en cuir, une robe en soie.","A leather bag, a silk dress.","Un pull [en] laine.|A woollen jumper.;Une table [en bois].|A wooden table.;Un sac en [cuir].|A leather bag."]],
-lessons:[
-{t:"Clothes",g:[0],
-w:`les vêtements|clothes|mp; la robe|dress|f; la jupe|skirt|f; le pantalon|trousers|m; la chemise|shirt|f; le pull|jumper|m; le manteau|coat|m|manteaux; la chaussure|shoe|f; le chapeau|hat|m|chapeaux; court|short|=courte; long|long|=longue; élégant|elegant|=élégante`,
-s:`La robe est plus élégante que la jupe.|The dress is more elegant than the skirt.
-Ce pantalon est trop long.|These trousers are too long.
-Ta chemise est aussi blanche que la neige.|Your shirt is as white as snow.
-Le pull est moins cher que le manteau.|The jumper is cheaper than the coat.
-Cette jupe est plus courte.|This skirt is shorter.
-Je cherche des chaussures noires.|I'm looking for black shoes.
-Elle porte un grand chapeau.|She is wearing a big hat.
-J'achète mes vêtements au marché.|I buy my clothes at the market.`},
-{t:"Better and worse",g:[1],
-w:`meilleur|better, best (adjective)|=meilleure; la qualité|quality|f; la différence|difference|f; autre|other; même|same, even; différent|different|=différente; difficile|difficult; utile|useful; propre|clean, own; sale|dirty; gratuit|free (no charge)|=gratuite; plusieurs|several`,
-s:`La qualité est meilleure ici.|The quality is better here.
-Quelle est la différence ?|What is the difference?
-Vous avez une autre couleur ?|Do you have another colour?
-Nous avons le même sac.|We have the same bag.
-Ces deux hôtels sont très différents.|These two hotels are very different.
-L'examen était plus difficile que l'exercice.|The exam was harder than the exercise.
-Un plan, c'est utile.|A map is useful.
-La chambre est propre, mais la cuisine est sale.|The bedroom is clean, but the kitchen is dirty.
-Le musée est gratuit le premier dimanche du mois.|The museum is free on the first Sunday of the month.
-J'ai essayé plusieurs robes.|I tried on several dresses.`,
-n:[["reach","Meilleur or mieux?",["Try good and well in English. If you would say good, use bon and meilleur: a good coffee, un meilleur café. If you would say well, use bien and mieux: she sings well, elle chante mieux."],"C'est meilleur, et ça va mieux.","It tastes better, and I feel better."]]},
-{t:"The best in town",g:[2],
-w:`le monument|monument|m; le tableau|painting, picture, board|m|tableaux; l'artiste|artist|m or f; l'exposition|exhibition|f; connu|well known|=connue; la vue|view|f; haut|high, tall|=haute; la tour|tower|f; l'entrée|entrance, admission, starter|f; le tarif|price, rate|m; la région|region|f; préféré|favourite|=préférée`,
-s:`C'est le monument le plus connu de la région.|It's the best-known monument in the region.
-Voici la plus haute tour de la ville.|This is the tallest tower in the city.
-Mon tableau préféré est au Louvre.|My favourite painting is in the Louvre.
-C'est la meilleure exposition de l'année.|It's the best exhibition of the year.
-Cette artiste est très connue.|This artist is very well known.
-La vue est magnifique.|The view is magnificent.
-Quel est le tarif pour les étudiants ?|What is the price for students?
-L'entrée est gratuite.|Admission is free.`},
-{t:"I'll take it",g:[3],
-w:`la couleur|colour|f; rouge|red; bleu|blue|=bleue; vert|green|=verte; blanc|white|=blanche; jaune|yellow; la taille|size|f; la cabine|fitting room|f; les soldes|sales|mp; la réduction|discount, reduction|f; échanger|to exchange; rembourser|to refund`,
-s:`Le pull rouge ? Je le prends.|The red jumper? I'll take it.
-La chemise bleue ? Je ne l'aime pas.|The blue shirt? I don't like it.
-Quelle est votre taille ?|What size are you?
-Les cabines sont à droite.|The fitting rooms are on the right.
-Je l'ai achetée pendant les soldes.|I bought it in the sales.
-Il y a une réduction de vingt pour cent.|There is a twenty per cent discount.
-Je voudrais échanger ce manteau vert.|I'd like to exchange this green coat.
-Vous pouvez me rembourser ?|Can you give me a refund?
-J'aime le jaune et le blanc.|I like yellow and white.
-De quelle couleur est ta robe ?|What colour is your dress?`,
-n:[["head","Size or shoe size?",["La taille is for clothes and la pointure is for shoes. French sizes differ from Australian and British ones, so it's best to try things on: je peux l'essayer ?"],"Vous faites quelle taille ?","What size do you take?"]]},
-{t:"Presents for everyone",g:[4],
-w:`offrir|to give (as a present), to offer||offre,offres,offert,offrent; donner|to give; montrer|to show; expliquer|to explain; envoyer|to send||envoie,envoies,envoient; prêter|to lend; le bijou|piece of jewellery|m|bijoux; le parfum|perfume|m; le bouquet|bunch of flowers|m; plaire à|to please||plaît,plu; merci|thank you; la surprise|surprise|f`,
-s:`Je lui offre un bijou.|I'm giving her a piece of jewellery.
-Il leur envoie une carte.|He is sending them a card.
-Tu peux me montrer ce parfum ?|Can you show me that perfume?
-Je lui ai donné un bouquet.|I gave her a bunch of flowers.
-Elle nous explique la recette.|She is explaining the recipe to us.
-Tu me prêtes ta voiture ?|Will you lend me your car?
-Ce cadeau lui plaît beaucoup.|She likes this present very much.
-Merci pour la surprise !|Thank you for the surprise!`,
-n:[["reach","Plaire turns things round",["Ça me plaît means I like it. Word for word, it pleases me. The thing you like is the subject, and the person is me, te, lui, nous, vous or leur."],"Cette ville me plaît.","I like this town."]]},
-{t:"Which one?",g:[5],
-w:`lequel|which one|=laquelle; celui-ci|this one|=celle-ci; décider|to decide; hésiter|to hesitate; à mon avis|in my opinion; penser|to think; avoir raison|to be right||raison; avoir tort|to be wrong||tort; l'avantage|advantage|m; l'inconvénient|disadvantage, drawback|m; loger|to stay, to live; le loyer|rent|m`,
-s:`Deux appartements ! Lequel préfères-tu ?|Two flats! Which one do you prefer?
-Celui-ci est plus grand.|This one is bigger.
-J'hésite, je n'arrive pas à décider.|I'm hesitating, I can't decide.
-À mon avis, le loyer est trop cher.|In my opinion the rent is too high.
-Je pense que tu as raison.|I think you're right.
-Elle a tort, ce n'est pas loin.|She is wrong, it isn't far.
-L'avantage, c'est le jardin.|The advantage is the garden.
-L'inconvénient, c'est le bruit.|The drawback is the noise.
-Où est-ce que vous logez ?|Where are you staying?`},
-{t:"Finding a flat",g:[6],
-w:`le propriétaire|owner, landlord|also la propriétaire; le locataire|tenant|also la locataire; le studio|studio flat|m; la surface|area, surface|f; le mètre carré|square metre|m|mètres carrés; meublé|furnished|=meublée; les charges|service charges|fp; la caution|deposit|f; le balcon|balcony|m; lumineux|bright, full of light|=lumineuse; sombre|dark; autant|as much, as many`,
-s:`Le studio est plus lumineux que l'appartement.|The studio is brighter than the flat.
-La surface est de vingt mètres carrés.|The area is twenty square metres.
-Il est meublé et il a un balcon.|It is furnished and has a balcony.
-Les charges sont comprises dans le loyer.|Service charges are included in the rent.
-Le propriétaire demande une caution.|The landlord is asking for a deposit.
-Les locataires du dessus font autant de bruit que nous.|The tenants upstairs make as much noise as we do.
-Cette pièce est trop sombre.|This room is too dark.`},
-{t:"What is it made of?",g:[7],
-w:`le cuir|leather|m; le coton|cotton|m; la soie|silk|f; le métal|metal|m; l'or|gold|m; le plastique|plastic|m; le carton|cardboard, box|m; la bague|ring|f; le collier|necklace|m; lourd|heavy|=lourde; doux|soft, gentle|=douce; fragile|fragile`,
-s:`J'ai acheté un sac en cuir.|I bought a leather bag.
-Cette chemise en coton est très douce.|This cotton shirt is very soft.
-Elle porte un collier en or et une bague ancienne.|She is wearing a gold necklace and an antique ring.
-Un foulard en soie coûte plus cher.|A silk scarf costs more.
-La lampe en métal est lourde.|The metal lamp is heavy.
-Il y a trop de plastique dans les magasins.|There's too much plastic in the shops.
-Attention, le carton est fragile !|Careful, the box is fragile!`,
-n:[["reach","De belles robes",["Before an adjective that comes first, careful French changes des to de: de belles robes, de bons amis. In conversation you will often hear des."],"Elle a de beaux bijoux.","She has beautiful jewellery."]]}
 ]});
 
 CH({ lv:3, tp:"Plus tard", en:"Work and future plans",

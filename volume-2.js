@@ -1,5 +1,112 @@
 // Volume II: Everyday life (A1 to A2). How a chapter is written is explained at the top of build.js.
 
+CH({ lv:2, tp:"Qu'est-ce que tu as fait ?", en:"What happened",
+tip:["The passé composé covers both I ate and I have eaten. It always has two parts: avoir or être, then a past participle.","J'ai mangé une pomme.","I ate an apple. I have eaten an apple."],
+idiom:"passer une nuit blanche|to spend a white night|to have a sleepless night|J'ai passé une nuit blanche.|I didn't sleep a wink.",
+talk:`Camille|Alors, ton week-end à Bordeaux ?|So, how was your weekend in Bordeaux?
+Thomas|Super ! Je suis parti vendredi soir en train.|Great! I left on Friday evening by train.
+Camille|Qu'est-ce que tu as fait samedi ?|What did you do on Saturday?
+Thomas|J'ai visité la ville et j'ai mangé dans un petit restaurant.|I visited the town and ate in a little restaurant.
+Camille|Tu as vu la mer ?|Did you see the sea?
+Thomas|Non, il a plu dimanche. Je suis allé au musée du vin.|No, it rained on Sunday. I went to the wine museum.
+Camille|Et tu es rentré quand ?|And when did you get back?
+Thomas|Hier soir, très tard. J'ai dormi dans le train !|Last night, very late. I slept on the train!`,
+ask:[["How did Thomas travel?","By train","By car","By plane",1],["Why didn't he see the sea?","It rained","He was ill","It was too far",5]],
+grammar:[
+["For most verbs, use avoir and the past participle. Verbs in -er give -é, most in -ir give -i, and most in -re give -u.","J'ai mangé, tu as fini, elle a attendu.","I ate, you finished, she waited.","J'ai [mangé] une pizza.|I ate a pizza. (manger);Nous avons [fini] le travail.|We finished the work. (finir);Elle a [attendu] le bus.|She waited for the bus. (attendre)"],
+["Many common verbs have an irregular past participle: faire, fait; prendre, pris; voir, vu; boire, bu; lire, lu; avoir, eu; être, été; mettre, mis; écrire, écrit.","J'ai vu un film et j'ai bu un café.","I saw a film and drank a coffee.","J'ai [vu] un bon film.|I saw a good film. (voir);Qu'est-ce que tu as [fait] ?|What did you do? (faire);Il a [pris] le train.|He took the train. (prendre)"],
+["Some verbs take être instead of avoir. Most are about coming and going: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, naître, mourir.","Je suis allé à Nice. Il est resté ici.","I went to Nice. He stayed here.","Je [suis] parti à midi.|I left at noon.;Nous [sommes] arrivés hier.|We arrived yesterday.;Il [est] resté à la maison.|He stayed at home."],
+["With être, the past participle agrees with the subject. Add -e for a woman, -s for a group, and -es for a group of women.","Léa est sortie. Ils sont sortis.","Léa went out. They went out.","Léa est [allée] au marché.|Léa went to the market. (aller);Mes frères sont [partis].|My brothers have left. (partir);Mes sœurs sont [arrivées].|My sisters have arrived. (arriver)"],
+["In the negative, ne and pas go round avoir or être, not round the past participle.","Je n'ai pas compris. Elle n'est pas venue.","I didn't understand. She didn't come.","Je n'ai [pas] mangé.|I haven't eaten.;Il [n'est] pas venu.|He didn't come.;Nous [n'avons] pas dormi.|We didn't sleep."],
+["Il y a with a length of time means ago. Pendant means for or during, about something that has finished.","Je suis arrivé il y a deux ans. J'ai travaillé pendant trois heures.","I arrived two years ago. I worked for three hours.","Il est parti [il y a] une heure.|He left an hour ago.;J'ai dormi [pendant] dix heures.|I slept for ten hours.;Elle est arrivée la semaine [dernière].|She arrived last week."],
+["Short words such as bien, trop, beaucoup and déjà usually go between avoir or être and the past participle.","J'ai bien dormi. Elle est déjà partie.","I slept well. She has already left.","J'ai [bien] mangé.|I ate well.;Nous avons [beaucoup] marché.|We walked a lot.;Elle a [trop] travaillé.|She worked too much."],
+["Use en with a year, dans les années with a decade, and au with a century.","Il est né en 1840, au dix-neuvième siècle.","He was born in 1840, in the nineteenth century.","Elle est née [en] 1995.|She was born in 1995.;Il a vécu [au] vingtième siècle.|He lived in the twentieth century.;Dans les [années] soixante, tout a changé.|In the sixties, everything changed."]],
+lessons:[
+{t:"Last weekend",g:[0],
+w:`passer|to spend (time), to pass; trouver|to find; perdre|to lose||perdu,perds,perd; vendre|to sell||vendu,vends,vend; téléphoner à|to phone||téléphoné à; réussir|to succeed, to pass (an exam)||réussi; l'examen|exam|m; rire|to laugh||ri,ris,rit; hier|yesterday; hier soir|yesterday evening, last night; samedi|Saturday; dimanche|Sunday; quelque chose|something`,
+s:`Nous avons passé le week-end à Lille.|We spent the weekend in Lille.
+Hier soir, j'ai téléphoné à ma mère.|I phoned my mother last night.
+J'ai perdu mes clés samedi.|I lost my keys on Saturday.
+Hier, nous avons trouvé un petit café.|Yesterday we found a little café.
+Elle a trouvé quelque chose dans la rue.|She found something in the street.
+Il a vendu sa voiture dimanche.|He sold his car on Sunday.
+Léa a réussi son examen !|Léa passed her exam!
+On a beaucoup ri.|We laughed a lot.`,
+n:[["head","Passer un examen",["A classic trap: passer un examen is to take an exam. To pass it is réussir un examen, or avoir son examen."],"J'ai passé l'examen et j'ai réussi !","I took the exam and I passed!"]]},
+{t:"Things I did",g:[1],
+w:`voir|to see||vu,vois,voit,voyez; écrire|to write||écrit,écris,écrivez; mettre|to put, to put on||mis,mets,met; recevoir|to receive||reçu,reçois,reçoit; dire|to say, to tell||dit,dis,dites; la lettre|letter|f; le message|message|m; le cadeau|present, gift|m|cadeaux; le film|film|m; déjà|already; ne … pas encore|not yet||pas encore; la vérité|truth|f`,
+s:`J'ai déjà vu ce film.|I have already seen this film.
+Elle a écrit une lettre à son oncle.|She wrote a letter to her uncle.
+Tu as reçu mon message ?|Did you get my message?
+J'ai mis le cadeau sur la table.|I put the present on the table.
+Il n'a pas encore dit la vérité.|He hasn't told the truth yet.`},
+{t:"Coming and going",g:[2],
+w:`entrer|to go in, to come in; tomber|to fall; naître|to be born||né,née; mourir|to die||mort,morte; devenir|to become||devenu,devenue,devient; retourner|to go back, to return; passer chez|to drop in at (someone's place)||passé chez,passée chez,passés chez; la mer|sea|f; la montagne|mountain, mountains|f; la campagne|countryside|f; l'escalier|stairs|m; célèbre|famous`,
+s:`Je suis né à Sydney.|I was born in Sydney.
+Il est tombé dans l'escalier.|He fell on the stairs.
+Nous sommes retournés à la mer.|We went back to the seaside.
+Ils sont allés à la montagne.|They went to the mountains.
+Je suis resté à la campagne.|I stayed in the countryside.
+Il est entré sans parler.|He came in without speaking.
+Mon grand-père est mort en 2010.|My grandfather died in 2010.
+Il est devenu célèbre.|He became famous.
+Paul est passé chez moi hier.|Paul dropped in at my place yesterday.`},
+{t:"She went, they went",g:[3],
+w:`l'amie|friend (a woman)|f|amies; le groupe|group|m; le monde|world, people|m; tout le monde|everyone; seul|alone, only|=seule; accompagner|to go with, to accompany; la soirée|evening, party|f; le mariage|wedding, marriage|m; la mariée|bride|f; heureux|happy|=heureuse; pleurer|to cry; après|after, afterwards`,
+s:`Mes amies sont arrivées à midi.|My friends arrived at noon.
+Le groupe est parti après le déjeuner.|The group left after lunch.
+Tout le monde est venu au mariage.|Everyone came to the wedding.
+La mariée est arrivée avec son père.|The bride arrived with her father.
+Elle est restée seule toute la soirée.|She stayed on her own all evening.
+Julie a accompagné sa sœur.|Julie went with her sister.
+Ils sont très heureux.|They are very happy.
+Ma mère a pleuré.|My mother cried.
+Il a fait le tour du monde.|He has travelled round the world.`,
+n:[["pond","Do you hear the difference?",["In most of these verbs the extra -e and -s are silent: allé, allée, allés and allées all sound the same. So agreement matters when you write, and it is one of the first things an examiner notices."],"Elles sont allées au cinéma.","They went to the cinema. (a group of women)"]]},
+{t:"It didn't happen",g:[4],
+w:`le problème|problem|m; l'erreur|mistake|f; se tromper|to make a mistake, to be wrong||suis trompé,suis trompée,me trompe; casser|to break; marcher|to walk, to work (function); réparer|to repair; l'ordinateur|computer|m; le voleur|thief|=voleuse; voler|to steal, to fly; le portefeuille|wallet|m; croire|to believe||cru,crois,croit; malheureusement|unfortunately`,
+s:`Je n'ai pas compris le problème.|I didn't understand the problem.
+Il n'a pas cru mon histoire.|He didn't believe my story.
+Je me suis trompé de rue.|I took the wrong street.
+C'est une petite erreur.|It's a small mistake.
+Malheureusement, mon ordinateur ne marche pas.|Unfortunately, my computer isn't working.
+Qui a cassé la lampe ?|Who broke the lamp?
+Il n'a pas réparé la porte.|He hasn't repaired the door.
+Un voleur a volé mon portefeuille.|A thief stole my wallet.`},
+{t:"Two years ago",g:[5],
+w:`il y a deux ans|two years ago; pendant|for, during; longtemps|a long time; l'histoire|story, history|f; le siècle|century|m; la guerre|war|f; le roi|king|m; la reine|queen|f; construire|to build||construit,construits; le château|castle|m|châteaux; ancien|old, former|=ancienne; raconter|to tell (a story)`,
+s:`J'ai visité Rome il y a deux ans.|I visited Rome two years ago.
+Il a habité longtemps à Paris.|He lived in Paris for a long time.
+Le roi a construit ce château au seizième siècle.|The king built this castle in the sixteenth century.
+La reine a habité ici pendant la guerre.|The queen lived here during the war.
+Raconte-moi ton histoire.|Tell me your story.
+C'est une ancienne église.|It's a former church.`,
+n:[["lookup","Three words for for",["Depuis is for something still going on: j'habite ici depuis un an. Pendant is for something finished: j'ai habité là pendant un an. Pour is for a plan: je pars pour un an."],"Je pars pour neuf mois.","I'm going away for nine months."]]},
+{t:"A great weekend",g:[6],
+w:`manger|to eat; cuisiner|to cook; explorer|to explore; bon|good|=bonne; la journée|day (from morning to evening)|f; l'après-midi|afternoon|m; le café|coffee, café|m; le zoo|zoo|m; le lion|lion|m; la statue|statue|f; fatigant|tiring|=fatigante; parfait|perfect|=parfaite`,
+s:`J'ai bien mangé au restaurant.|I ate well at the restaurant.
+Nous avons beaucoup marché, c'est fatigant !|We walked a lot, it's tiring!
+L'après-midi, nous avons exploré la ville.|In the afternoon we explored the town.
+Il a trop mangé.|He ate too much.
+On a vu un lion au zoo.|We saw a lion at the zoo.
+J'ai pris une photo de la statue.|I took a photo of the statue.
+Karim a cuisiné un bon poulet.|Karim cooked a good chicken.
+Tu as déjà fini ton café ?|Have you already finished your coffee?
+Pour moi, c'est une journée parfaite.|For me, it's a perfect day.`},
+{t:"Famous lives",g:[7],
+w:`la naissance|birth|f; la mort|death|f; le peintre|painter|m or f; le scientifique|scientist|also la scientifique; inventer|to invent; l'invention|invention|f; la découverte|discovery|f; le prix Nobel|Nobel Prize|m; l'œuvre|work (of art)|f|œuvres; peindre|to paint||peint,peins,peignent; vécu|lived (past participle of vivre)|a vécu = lived; le héros|hero|=héroïne`,
+s:`Claude Monet est un peintre célèbre. Il a peint des nymphéas.|Claude Monet is a famous painter. He painted water lilies.
+Il a vécu à Giverny jusqu'à sa mort en 1926.|He lived in Giverny until his death in 1926.
+Marie Curie est une grande scientifique.|Marie Curie is a great scientist.
+Elle a reçu le prix Nobel en 1903 et en 1911.|She received the Nobel Prize in 1903 and 1911.
+Sa découverte a changé la médecine.|Her discovery changed medicine.
+Louis Braille a inventé un alphabet au dix-neuvième siècle.|Louis Braille invented an alphabet in the nineteenth century.
+C'est une invention très utile.|It's a very useful invention.
+La naissance de mon fils a changé ma vie.|The birth of my son changed my life.
+Quelle est ton œuvre préférée ?|What's your favourite work?
+Pour moi, c'est un héros.|To me, he's a hero.`}
+]});
+
 CH({ lv:2, tp:"Ma journée", en:"Your day",
 tip:["Many verbs about daily life are reflexive in French. You wash yourself, wake yourself and dress yourself, so there is a small extra word: me, te, se, nous or vous.","Je me lève à sept heures.","I get up at seven o'clock."],
 idiom:"avoir du pain sur la planche|to have bread on the board|to have a lot of work to do|Au travail ! On a du pain sur la planche.|To work! We have a lot to do.",
@@ -20,7 +127,8 @@ grammar:[
 ["Swap pas for another word to change the meaning: ne … jamais is never, ne … plus is no longer, and ne … rien is nothing.","Je ne regarde jamais la télé. Il ne mange rien.","I never watch TV. He isn't eating anything.","Je ne bois [jamais] de café.|I never drink coffee.;Il ne travaille [plus] ici.|He doesn't work here any more.;Elle ne mange [rien] le matin.|She doesn't eat anything in the morning."],
 ["In the negative, ne goes before the little pronoun and pas after the verb. After another verb, the pronoun still matches the subject.","Je ne me lève pas tôt. Je vais me reposer.","I don't get up early. I'm going to rest.","Je vais [me] coucher.|I'm going to go to bed.;Nous allons [nous] reposer.|We're going to rest.;Je [ne] me lève pas tôt.|I don't get up early."],
 ["A few -er verbs change their spelling to keep their sound. Manger gives nous mangeons, commencer gives nous commençons, acheter gives j'achète, and essayer gives j'essaie.","Nous mangeons à midi. J'achète du pain.","We eat at noon. I buy bread.","Nous [mangeons] à huit heures.|We eat at eight o'clock. (manger);Nous [commençons] demain.|We start tomorrow. (commencer);J'[achète] des légumes.|I buy vegetables. (acheter)"],
-["Lire: je lis, il lit, nous lisons, ils lisent. Écrire: j'écris, il écrit, nous écrivons, ils écrivent. Dire: je dis, il dit, nous disons, vous dites, ils disent.","Elle lit une histoire et il dit bonne nuit.","She reads a story and he says good night.","Je [lis] un livre.|I'm reading a book. (lire);Ils [écrivent] à leur grand-mère.|They are writing to their grandmother. (écrire);Qu'est-ce que vous [dites] ?|What are you saying? (dire)"]],
+["Lire: je lis, il lit, nous lisons, ils lisent. Écrire: j'écris, il écrit, nous écrivons, ils écrivent. Dire: je dis, il dit, nous disons, vous dites, ils disent.","Elle lit une histoire et il dit bonne nuit.","She reads a story and he says good night.","Je [lis] un livre.|I'm reading a book. (lire);Ils [écrivent] à leur grand-mère.|They are writing to their grandmother. (écrire);Qu'est-ce que vous [dites] ?|What are you saying? (dire)"],
+["Reflexive verbs always take être in the passé composé. The little pronoun goes before être.","Je me suis levé tôt. Elle s'est promenée.","I got up early. She went for a walk.","Je me [suis] réveillé à cinq heures.|I woke up at five.;Elle s'[est] couchée tard.|She went to bed late.;Nous [nous sommes] promenés.|We went for a walk."]],
 lessons:[
 {t:"In the morning",g:[0],
 w:`se réveiller|to wake up; se lever|to get up||lève,lèves,lèvent; se laver|to wash; se doucher|to have a shower; s'habiller|to get dressed||m'habille,t'habilles,s'habille,nous habillons; se brosser les dents|to brush your teeth||brosse les dents; se maquiller|to put on make-up; se raser|to shave; le matin|morning, in the morning|m; d'abord|first, first of all; ensuite|then, next; puis|then`,
@@ -113,7 +221,17 @@ Mon père lit une histoire et je m'endors.|My father reads a story and I fall as
 Elle dit bonne nuit à tout le monde.|She says good night to everyone.
 Les garçons crient fort, mais Léa est sage comme une image.|The boys shout loudly, but Léa is as good as gold.
 Être pilote, c'est un rêve d'enfant.|Being a pilot is a childhood dream.`,
-n:[["pond","A meal of its own",["Le goûter is the snack French children have when they come out of school, at about half past four. Bread and chocolate is a classic."],"C'est l'heure du goûter !","It's snack time!"]]}
+n:[["pond","A meal of its own",["Le goûter is the snack French children have when they come out of school, at about half past four. Bread and chocolate is a classic."],"C'est l'heure du goûter !","It's snack time!"]]},
+{t:"A camping trip",g:[8],
+w:`la tente|tent|f; camper|to camp; le lac|lake|m; se baigner|to go swimming, to bathe||s'est baigné,s'est baignée,sommes baignés,me baigner; le moustique|mosquito|m; la lampe de poche|torch|f; le sac à dos|rucksack|m; la colline|hill|f; allumer|to light, to switch on; s'ennuyer|to be bored||suis ennuyé,suis ennuyée,m'ennuie,s'ennuie; s'asseoir|to sit down||s'est assis,sommes assis,s'assied; le sentier|path|m`,
+s:`Nous avons campé au bord d'un lac.|We camped beside a lake.
+Paul s'est baigné dans l'eau froide.|Paul went swimming in the cold water.
+Nous nous sommes assis devant la tente.|We sat down in front of the tent.
+Les moustiques ont mangé toute la famille !|The mosquitoes ate the whole family!
+J'ai oublié ma lampe de poche dans mon sac à dos.|I left my torch in my rucksack.
+Le sentier monte sur la colline.|The path goes up the hill.
+On a allumé un feu.|We lit a fire.
+Je ne me suis pas ennuyée.|I wasn't bored.`}
 ]});
 
 CH({ lv:2, tp:"Pour aller à la gare ?", en:"Getting around",
@@ -286,10 +404,10 @@ C'est une urgence, appelez le 15 !|It's an emergency, call 15!
 Je peux vous aider ?|Can I help you?`,
 n:[["lookup","Three words that mislead",["Un médecin is a doctor. The medicine you take is un médicament. The subject you study to become a doctor is la médecine."],"Le médecin prescrit un médicament.","The doctor prescribes a medicine."]]},
 {t:"How long has it hurt?",g:[3],
-w:`depuis|since, for (up to now); le jour|day|m; le mois|month|m; l'année|year|f; hier|yesterday; se sentir|to feel||me sens,te sens,se sent,vous sentez; mieux|better; pire|worse; guérir|to get better, to recover; la douleur|pain|f; fort|strong, severe|=forte; dernier|last|=dernière`,
+w:`depuis|since, for (up to now); le jour|day|m; le mois|month|m; l'année|year|f; avant-hier|the day before yesterday; se sentir|to feel||me sens,te sens,se sent,vous sentez; mieux|better; pire|worse; guérir|to get better, to recover; la douleur|pain|f; fort|strong, severe|=forte; dernier|last|=dernière`,
 s:`Je suis malade depuis trois jours.|I have been ill for three days.
 Elle habite ici depuis un mois.|She has lived here for a month.
-J'ai mal depuis hier.|It has hurt since yesterday.
+J'ai mal depuis avant-hier.|It has hurt since the day before yesterday.
 Comment vous sentez-vous ?|How do you feel?
 Je me sens mieux aujourd'hui.|I feel better today.
 La douleur est très forte.|The pain is very severe.
@@ -342,109 +460,4 @@ L'infirmière fait une piqûre.|The nurse is giving an injection.
 On va opérer Paul demain. L'opération est à neuf heures.|They're going to operate on Paul tomorrow. The operation is at nine.
 Elle est en chaise roulante pour un mois.|She is in a wheelchair for a month.
 Vous avez besoin de plus de repos.|You need more rest.`}
-]});
-
-CH({ lv:2, tp:"Qu'est-ce que tu as fait ?", en:"What happened",
-tip:["The passé composé covers both I ate and I have eaten. It always has two parts: avoir or être, then a past participle.","J'ai mangé une pomme.","I ate an apple. I have eaten an apple."],
-idiom:"passer une nuit blanche|to spend a white night|to have a sleepless night|J'ai passé une nuit blanche.|I didn't sleep a wink.",
-talk:`Camille|Alors, ton week-end à Bordeaux ?|So, how was your weekend in Bordeaux?
-Thomas|Super ! Je suis parti vendredi soir en train.|Great! I left on Friday evening by train.
-Camille|Qu'est-ce que tu as fait samedi ?|What did you do on Saturday?
-Thomas|J'ai visité la ville et j'ai mangé dans un petit restaurant.|I visited the town and ate in a little restaurant.
-Camille|Tu as vu la mer ?|Did you see the sea?
-Thomas|Non, il a plu dimanche. Je suis allé au musée du vin.|No, it rained on Sunday. I went to the wine museum.
-Camille|Et tu es rentré quand ?|And when did you get back?
-Thomas|Hier soir, très tard. J'ai dormi dans le train !|Last night, very late. I slept on the train!`,
-ask:[["How did Thomas travel?","By train","By car","By plane",1],["Why didn't he see the sea?","It rained","He was ill","It was too far",5]],
-grammar:[
-["For most verbs, use avoir and the past participle. Verbs in -er give -é, most in -ir give -i, and most in -re give -u.","J'ai mangé, tu as fini, elle a attendu.","I ate, you finished, she waited.","J'ai [mangé] une pizza.|I ate a pizza. (manger);Nous avons [fini] le travail.|We finished the work. (finir);Elle a [attendu] le bus.|She waited for the bus. (attendre)"],
-["Many common verbs have an irregular past participle: faire, fait; prendre, pris; voir, vu; boire, bu; lire, lu; avoir, eu; être, été; mettre, mis; écrire, écrit.","J'ai vu un film et j'ai bu un café.","I saw a film and drank a coffee.","J'ai [vu] un bon film.|I saw a good film. (voir);Qu'est-ce que tu as [fait] ?|What did you do? (faire);Il a [pris] le train.|He took the train. (prendre)"],
-["Some verbs take être instead of avoir. Most are about coming and going: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, rentrer, naître, mourir.","Je suis allé à Nice. Il est resté ici.","I went to Nice. He stayed here.","Je [suis] parti à midi.|I left at noon.;Nous [sommes] arrivés hier.|We arrived yesterday.;Il [est] resté à la maison.|He stayed at home."],
-["With être, the past participle agrees with the subject. Add -e for a woman, -s for a group, and -es for a group of women.","Léa est sortie. Ils sont sortis.","Léa went out. They went out.","Léa est [allée] au marché.|Léa went to the market. (aller);Mes frères sont [partis].|My brothers have left. (partir);Mes sœurs sont [arrivées].|My sisters have arrived. (arriver)"],
-["In the negative, ne and pas go round avoir or être, not round the past participle.","Je n'ai pas compris. Elle n'est pas venue.","I didn't understand. She didn't come.","Je n'ai [pas] mangé.|I haven't eaten.;Il [n'est] pas venu.|He didn't come.;Nous [n'avons] pas dormi.|We didn't sleep."],
-["Il y a with a length of time means ago. Pendant means for or during, about something that has finished.","Je suis arrivé il y a deux ans. J'ai travaillé pendant trois heures.","I arrived two years ago. I worked for three hours.","Il est parti [il y a] une heure.|He left an hour ago.;J'ai dormi [pendant] dix heures.|I slept for ten hours.;Elle est arrivée la semaine [dernière].|She arrived last week."],
-["Reflexive verbs always take être in the passé composé. The little pronoun goes before être.","Je me suis levé tôt. Elle s'est promenée.","I got up early. She went for a walk.","Je me [suis] réveillé à cinq heures.|I woke up at five.;Elle s'[est] couchée tard.|She went to bed late.;Nous [nous sommes] promenés.|We went for a walk."],
-["Use en with a year, dans les années with a decade, and au with a century.","Il est né en 1840, au dix-neuvième siècle.","He was born in 1840, in the nineteenth century.","Elle est née [en] 1995.|She was born in 1995.;Il a vécu [au] vingtième siècle.|He lived in the twentieth century.;Dans les [années] soixante, tout a changé.|In the sixties, everything changed."]],
-lessons:[
-{t:"Last weekend",g:[0],
-w:`passer|to spend (time), to pass; trouver|to find; perdre|to lose||perdu,perds,perd; vendre|to sell||vendu,vends,vend; téléphoner à|to phone||téléphoné à; réussir|to succeed, to pass (an exam)||réussi; l'examen|exam|m; rire|to laugh||ri,ris,rit; hier soir|yesterday evening, last night; samedi|Saturday; dimanche|Sunday; quelque chose|something`,
-s:`Nous avons passé le week-end à Lille.|We spent the weekend in Lille.
-Hier soir, j'ai téléphoné à ma mère.|I phoned my mother last night.
-J'ai perdu mes clés samedi.|I lost my keys on Saturday.
-Elle a trouvé quelque chose dans la rue.|She found something in the street.
-Il a vendu sa voiture dimanche.|He sold his car on Sunday.
-Léa a réussi son examen !|Léa passed her exam!
-On a beaucoup ri.|We laughed a lot.`,
-n:[["head","Passer un examen",["A classic trap: passer un examen is to take an exam. To pass it is réussir un examen, or avoir son examen."],"J'ai passé l'examen et j'ai réussi !","I took the exam and I passed!"]]},
-{t:"Things I did",g:[1],
-w:`voir|to see||vu,vois,voit,voyez; écrire|to write||écrit,écris,écrivez; mettre|to put, to put on||mis,mets,met; recevoir|to receive||reçu,reçois,reçoit; dire|to say, to tell||dit,dis,dites; la lettre|letter|f; le message|message|m; le cadeau|present, gift|m|cadeaux; le film|film|m; déjà|already; ne … pas encore|not yet||pas encore; la vérité|truth|f`,
-s:`J'ai déjà vu ce film.|I have already seen this film.
-Elle a écrit une lettre à son oncle.|She wrote a letter to her uncle.
-Tu as reçu mon message ?|Did you get my message?
-J'ai mis le cadeau sur la table.|I put the present on the table.
-Il n'a pas encore dit la vérité.|He hasn't told the truth yet.`},
-{t:"Coming and going",g:[2],
-w:`entrer|to go in, to come in; tomber|to fall; naître|to be born||né,née; mourir|to die||mort,morte; devenir|to become||devenu,devenue,devient; retourner|to go back, to return; passer chez|to drop in at (someone's place)||passé chez,passée chez,passés chez; la mer|sea|f; la montagne|mountain, mountains|f; la campagne|countryside|f; l'escalier|stairs|m; célèbre|famous`,
-s:`Je suis né à Sydney.|I was born in Sydney.
-Il est tombé dans l'escalier.|He fell on the stairs.
-Nous sommes retournés à la mer.|We went back to the seaside.
-Ils sont allés à la montagne.|They went to the mountains.
-Je suis resté à la campagne.|I stayed in the countryside.
-Il est entré sans parler.|He came in without speaking.
-Mon grand-père est mort en 2010.|My grandfather died in 2010.
-Il est devenu célèbre.|He became famous.
-Paul est passé chez moi hier.|Paul dropped in at my place yesterday.`},
-{t:"She went, they went",g:[3],
-w:`l'amie|friend (a woman)|f|amies; le groupe|group|m; le monde|world, people|m; tout le monde|everyone; seul|alone, only|=seule; accompagner|to go with, to accompany; la soirée|evening, party|f; le mariage|wedding, marriage|m; la mariée|bride|f; heureux|happy|=heureuse; pleurer|to cry; après|after, afterwards`,
-s:`Mes amies sont arrivées à midi.|My friends arrived at noon.
-Le groupe est parti après le déjeuner.|The group left after lunch.
-Tout le monde est venu au mariage.|Everyone came to the wedding.
-La mariée est arrivée avec son père.|The bride arrived with her father.
-Elle est restée seule toute la soirée.|She stayed on her own all evening.
-Julie a accompagné sa sœur.|Julie went with her sister.
-Ils sont très heureux.|They are very happy.
-Ma mère a pleuré.|My mother cried.
-Il a fait le tour du monde.|He has travelled round the world.`,
-n:[["pond","Do you hear the difference?",["In most of these verbs the extra -e and -s are silent: allé, allée, allés and allées all sound the same. So agreement matters when you write, and it is one of the first things an examiner notices."],"Elles sont allées au cinéma.","They went to the cinema. (a group of women)"]]},
-{t:"It didn't happen",g:[4],
-w:`le problème|problem|m; l'erreur|mistake|f; se tromper|to make a mistake, to be wrong||suis trompé,suis trompée,me trompe; casser|to break; marcher|to walk, to work (function); réparer|to repair; l'ordinateur|computer|m; le voleur|thief|=voleuse; voler|to steal, to fly; le portefeuille|wallet|m; croire|to believe||cru,crois,croit; malheureusement|unfortunately`,
-s:`Je n'ai pas compris le problème.|I didn't understand the problem.
-Il n'a pas cru mon histoire.|He didn't believe my story.
-Je me suis trompé de rue.|I took the wrong street.
-C'est une petite erreur.|It's a small mistake.
-Malheureusement, mon ordinateur ne marche pas.|Unfortunately, my computer isn't working.
-Qui a cassé la lampe ?|Who broke the lamp?
-Il n'a pas réparé la porte.|He hasn't repaired the door.
-Un voleur a volé mon portefeuille.|A thief stole my wallet.`},
-{t:"Two years ago",g:[5],
-w:`il y a deux ans|two years ago; pendant|for, during; longtemps|a long time; l'histoire|story, history|f; le siècle|century|m; la guerre|war|f; le roi|king|m; la reine|queen|f; construire|to build||construit,construits; le château|castle|m|châteaux; ancien|old, former|=ancienne; raconter|to tell (a story)`,
-s:`J'ai visité Rome il y a deux ans.|I visited Rome two years ago.
-Il a habité longtemps à Paris.|He lived in Paris for a long time.
-Le roi a construit ce château au seizième siècle.|The king built this castle in the sixteenth century.
-La reine a habité ici pendant la guerre.|The queen lived here during the war.
-Raconte-moi ton histoire.|Tell me your story.
-C'est une ancienne église.|It's a former church.`,
-n:[["lookup","Three words for for",["Depuis is for something still going on: j'habite ici depuis un an. Pendant is for something finished: j'ai habité là pendant un an. Pour is for a plan: je pars pour un an."],"Je pars pour neuf mois.","I'm going away for nine months."]]},
-{t:"A camping trip",g:[6],
-w:`la tente|tent|f; camper|to camp; le lac|lake|m; se baigner|to go swimming, to bathe||s'est baigné,s'est baignée,sommes baignés,me baigner; le moustique|mosquito|m; la lampe de poche|torch|f; le sac à dos|rucksack|m; la colline|hill|f; allumer|to light, to switch on; s'ennuyer|to be bored||suis ennuyé,suis ennuyée,m'ennuie,s'ennuie; s'asseoir|to sit down||s'est assis,sommes assis,s'assied; le sentier|path|m`,
-s:`Nous avons campé au bord d'un lac.|We camped beside a lake.
-Paul s'est baigné, mais l'eau était froide.|Paul went swimming, but the water was cold.
-Nous nous sommes assis devant la tente.|We sat down in front of the tent.
-Les moustiques ont mangé toute la famille !|The mosquitoes ate the whole family!
-J'ai oublié ma lampe de poche dans mon sac à dos.|I left my torch in my rucksack.
-Le sentier monte sur la colline.|The path goes up the hill.
-On a allumé un feu.|We lit a fire.
-Je ne me suis pas ennuyée.|I wasn't bored.`},
-{t:"Famous lives",g:[7],
-w:`la naissance|birth|f; la mort|death|f; le peintre|painter|m or f; le scientifique|scientist|also la scientifique; inventer|to invent; l'invention|invention|f; la découverte|discovery|f; le prix Nobel|Nobel Prize|m; l'œuvre|work (of art)|f|œuvres; peindre|to paint||peint,peins,peignent; vécu|lived (past participle of vivre)|a vécu = lived; le héros|hero|=héroïne`,
-s:`Claude Monet est un peintre célèbre. Il a peint des nymphéas.|Claude Monet is a famous painter. He painted water lilies.
-Il a vécu à Giverny jusqu'à sa mort en 1926.|He lived in Giverny until his death in 1926.
-Marie Curie est une grande scientifique.|Marie Curie is a great scientist.
-Elle a reçu le prix Nobel en 1903 et en 1911.|She received the Nobel Prize in 1903 and 1911.
-Sa découverte a changé la médecine.|Her discovery changed medicine.
-Louis Braille a inventé un alphabet au dix-neuvième siècle.|Louis Braille invented an alphabet in the nineteenth century.
-C'est une invention très utile.|It's a very useful invention.
-La naissance de mon fils a changé ma vie.|The birth of my son changed my life.
-Quelle est ton œuvre préférée ?|What's your favourite work?
-Pour moi, c'est un héros.|To me, he's a hero.`}
 ]});

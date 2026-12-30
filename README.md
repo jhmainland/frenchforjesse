@@ -1,6 +1,6 @@
 # French for Jesse
 
-A French course for English speakers, from the middle of A1 to the DELF B1. It has 20 chapters in five volumes, 160 short lessons, about 1,900 words, and five practice papers. François de la Rochefoucauld, a duck, is the guide.
+A French course for English speakers, from the middle of A1 to the DELF B1. It has 20 chapters in five volumes, 161 short lessons, about 1,900 words, and five practice papers. François de la Rochefoucauld, a duck, is the guide.
 
 It is built on the engine of [Lainim Tok Pisin](https://github.com/jhmainland/lainimtokpisin).
 

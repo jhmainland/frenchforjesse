@@ -1,8 +1,8 @@
 // The five levels, the volumes' covers and the AI Tutor's scenes. The chapters are in volume-1.js to volume-5.js.
 const LEVELS = [
   { n: 1, cefr: "A1", name: "Level 1", can: "Introduce yourself, shop for food, talk about family and home, and make plans." },
-  { n: 2, cefr: "A1 to A2", name: "Level 2", can: "Describe your day, find your way, see a doctor and say what happened." },
-  { n: 3, cefr: "A2", name: "Level 3", can: "Talk about memories and future plans, compare things, and write letters and invitations: the skills the DELF A2 asks for." },
+  { n: 2, cefr: "A1 to A2", name: "Level 2", can: "Say what you did, describe your day, find your way and see a doctor." },
+  { n: 3, cefr: "A2", name: "Level 3", can: "Compare things, talk about memories and future plans, and write letters and invitations: the skills the DELF A2 asks for." },
   { n: 4, cefr: "A2 to B1", name: "Level 4", can: "Give an opinion, imagine and regret, follow the news, and write a formal letter." },
   { n: 5, cefr: "B1", name: "Level 5", can: "Talk about working life, build an argument, tell a good story and catch the nuances: the skills the DELF B1 asks for." }
 ];
@@ -47,10 +47,10 @@ const SCENES = [
 const BONUS = [
 [1,2,"Le présent","The present",0],
 [4,4,"Le futur proche","The near future",4],
-[6,1,"L\u2019impératif","The imperative",8],
-[6,5,"Le passé récent","The recent past",3],
-[8,1,"Le passé composé","The perfect",1],
-[9,1,"L\u2019imparfait","The imperfect",2],
+[7,1,"L\u2019impératif","The imperative",8],
+[7,5,"Le passé récent","The recent past",3],
+[5,1,"Le passé composé","The perfect",1],
+[10,1,"L\u2019imparfait","The imperfect",2],
 [11,1,"Le futur simple","The simple future",5],
 [13,2,"Le subjonctif","The subjunctive",7],
 [14,1,"Le conditionnel","The conditional",6],

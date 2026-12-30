@@ -68,7 +68,8 @@ const introAt=(i,n)=>{ const g=les(i,n-1).points; return g.length?g:undefined; }
 const pointsFor=(i,n)=>{ const g=introAt(i,n); if(g) return g; const seen=[]; for(let k=1;k<n;k++) seen.push(...(introAt(i,k)||[])); return seen.length?[seen[n%seen.length]]:[0]; };
 
 /* ---------- Build the sentence ---------- */
-const lessonAt=k=>{const m=k.match(/^u(\d+)(?:-l(\d+))?$/),i=m[1]-1,n=+(m[2]||0);return{i,n,u:UNITS[i],l:les(i,n)}};
+/* k: "u3" is Chapter 3, Lesson 1; "u3-l2" its Lesson 3; "t5" the fifth bonus lesson (bonus.js). */
+const lessonAt=k=>{const b=k.match(/^t(\d+)$/);if(b){const i=BONUS[b[1]-1][0]-1;return{i,n:BONUS[b[1]-1][1],u:UNITS[i],l:BL[b[1]-1]}}const m=k.match(/^u(\d+)(?:-l(\d+))?$/),i=m[1]-1,n=+(m[2]||0);return{i,n,u:UNITS[i],l:les(i,n)}};
 const lessonKey=(i,n)=>`u${i+1}${+n?"-l"+n:""}`;
 /* Five fixed sentences per lesson, always in the same order, picked from the lesson's own sentences: 3 to 9 words, together using as many of its new words as possible. */
 const FIVE=5, JUMBLE={}, wordCount=t=>t.split(" ").length;

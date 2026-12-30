@@ -22,6 +22,7 @@ Then open http://localhost:8000. There is no build step.
 - `verbs.js`: the Verb Tables page: regular and irregular verbs in nine tenses and moods; add a verb to a list and its table and drill appear. The page offers one model verb for each regular ending; its drill asks one question at a time from the chosen tenses and verbs.
 - Every lesson drills ten questions: grammar gaps, then verbs chosen by `verbDrill` in `verbs.js`. `TENSE_AT` and `VERB_AT` say when the course teaches each tense and verb.
 - Bonus lessons, one for each new tense, are listed in `BONUS` in `content.js`. They are placeholders for now.
+- `bonus.js`: the 13 verbs-only lessons, one tense each; `BONUS` in `content.js` says where each one goes. Their forms come from `verbs.js`.
 - The Grammar and Dictionary pages are built from the volume files, so they need no upkeep (`libPage` in `index.html`).
 - `languages.js`: the flags and the language page, which links to Lainim Tok Pisin.
 - `guide.js`: François's pictures. His name is set here and in the greeting in `index.html`.

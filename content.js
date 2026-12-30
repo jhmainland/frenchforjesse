@@ -42,18 +42,18 @@ const SCENES = [
   [5,"Dinner-party conversation","a French dinner guest chatting about culture, food and life abroad, using natural everyday French with an expression or two, and explaining them if asked"]
 ];
 
-/* Bonus lessons: one tense each, and nothing but verbs. Only placeholders for now. A page's address counts from the top of this list (#tense-1), so add new ones at the end.
+/* Bonus lessons: one tense each, and nothing but verbs. What they say is in bonus.js, in the same order. A page's address counts from the top of this list (#tense-1), so add new ones at the end.
    [chapter, the lesson it comes after, French title, English name, its place in TENSES (verbs.js) or null if it has no table yet] */
 const BONUS = [
-[1,2,"Le présent","The present",0],
+[1,5,"Le présent","The present",0],
 [4,4,"Le futur proche","The near future",4],
 [7,1,"L\u2019impératif","The imperative",8],
 [7,5,"Le passé récent","The recent past",3],
-[5,1,"Le passé composé","The perfect",1],
-[10,1,"L\u2019imparfait","The imperfect",2],
-[11,1,"Le futur simple","The simple future",5],
-[13,2,"Le subjonctif","The subjunctive",7],
-[14,1,"Le conditionnel","The conditional",6],
+[5,5,"Le passé composé","The perfect",1],
+[10,2,"L\u2019imparfait","The imperfect",2],
+[11,2,"Le futur simple","The simple future",5],
+[13,3,"Le subjonctif","The subjunctive",7],
+[14,2,"Le conditionnel","The conditional",6],
 [14,3,"Le plus-que-parfait","The pluperfect",null],
 [14,4,"Le conditionnel passé","The past conditional",null],
 [17,3,"Le futur antérieur","The future perfect",null],

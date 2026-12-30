@@ -111,7 +111,7 @@ footer{font-size:17px}footer[hidden]{display:none}
 @media(max-width:700px){.peek{--k:clamp(170px,27vh,220px)}.peek-say{left:14px;width:calc(100vw - 28px);bottom:calc(var(--k) + 16px);min-height:0;max-height:calc(94vh - var(--k) - 24px)}.peek::after{left:calc(var(--k)*.3);bottom:calc(var(--k) + 7px);border-width:0 2px 2px 0}}
 .peek-x{position:sticky;float:right;top:-8px;margin:-10px -42px 0 0;background:var(--card);width:44px;height:44px;padding:0;justify-content:center;border:0;font-size:28px;line-height:1}.peek{transition:transform .28s ease-in,opacity .28s}.peek.out{transform:translateX(-40%);opacity:0}
 @keyframes peek{from{transform:translateX(-105%)}}@keyframes bubble{from{opacity:0;transform:scale(.85)}}@keyframes bubble2{from{opacity:0}}
-.party,.leaper{position:fixed;left:0;top:0;z-index:20;pointer-events:none}.party{width:100%;height:100%}.leaper{max-width:none;height:auto}
+.party,.flyer{position:fixed;left:0;top:0;z-index:20;pointer-events:none}.party{width:100%;height:100%}.flyer{max-width:none;height:auto}
 .tip+.tip{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.tip p{margin:0 0 4px}.tip .note{margin:0}
 .kpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;align-items:start}.kpair .guide{grid-template-columns:clamp(92px,10vw,124px) minmax(0,1fr);align-items:start;margin:0}@media(max-width:980px){.kpair{grid-template-columns:minmax(0,1fr)}.kpair .guide{grid-template-columns:clamp(74px,16vw,150px) minmax(0,520px)}}
 .eyebrow{margin:10px 0 2px;font-variant-caps:small-caps;letter-spacing:.09em;font-size:19px;color:var(--dim)}
@@ -614,10 +614,10 @@ function celebrate(){document.querySelector(".bravo")?.remove();
     for(const b of bits){const q=(T-b.wait)/b.fall;if(q>=1)continue;live=1;if(q<0)continue;const s=(T-b.wait)/1000;
       x.save();x.globalAlpha=Math.min(1,(1-q)*5);x.translate(b.x+Math.sin(s*b.beat*2.4+b.tip)*b.sway,-b.z+(H+b.z)*(q*.8+q*q*.2));x.rotate(b.turn+b.spin*s);x.scale(1,.35+.65*Math.abs(Math.cos(s*b.flip+b.tip)));x.drawImage(b.p,-b.z/2,-b.z/2,b.z,b.z);x.restore()}
     live?requestAnimationFrame(step):c.remove()};requestAnimationFrame(step);
-  const k=new Image();k.src="guide/fly.webp";k.alt="";k.className="leaper";const w=Math.min(290,W*.5);k.style.width=w+"px";document.body.append(k);
-  /* The top of the leap is just under the pop-up. */
-  const top=H*.24+n.offsetHeight+10,at=(p,y,a)=>({transform:`translate(${-w+(W+w)*p}px,${top+H*y}px) rotate(${a}deg)`}),path=[at(0,.26,-16),at(.25,.08,-9),at(.5,0,0),at(.75,.08,9),at(1,.26,17)];
-  (k.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>k.animate(path,{duration:2300,delay:250,fill:"both"}).finished).catch(()=>{}).finally(()=>k.remove())}
+  const k=new Image();k.src="guide/fly.webp";k.alt="";k.className="flyer";const w=Math.min(290,W*.5);k.style.width=w+"px";document.body.append(k);
+  /* François flies in a straight line, always climbing: in at the bottom left and out at the right. The line is as steep as it can be while passing just under the pop-up. */
+  const top=H*.24+n.offsetHeight+22,clear=W/2+n.offsetWidth/2,m=Math.max(.25,Math.min(.75,(H*.96-top)/(clear+w))),end=W+w*.1,at=x=>({transform:`translate(${x}px,${top+m*(clear-x)}px) rotate(${14-Math.atan(m)*57.3}deg)`}),path=[at(-w*1.1),at(end)];
+  (k.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>k.animate(path,{duration:2600,delay:250,fill:"both"}).finished).catch(()=>{}).finally(()=>k.remove())}
 const viewKey=()=>{const m=view().match(/^unit-(\d+)-(\d+)$/);const t=view().match(/^tense-(\d+)$/);return m?lessonKey(m[1]-1,m[2]):t?"t"+t[1]:""};
 /* Redraw only the sentence exercise, so nothing else on the page can move. */
 const drawBuild=k=>{const e=$("build")?.closest("section");if(!e)return draw();const t=document.createElement("template");t.innerHTML=buildBlock(k);const n=t.content.firstElementChild;n.className=e.className;e.replaceWith(n)};

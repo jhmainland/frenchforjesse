@@ -19,6 +19,7 @@ Then open http://localhost:8000. There is no build step.
 - `content.js`: levels, volume covers and the AI Tutor's scenes.
 - `exams.js`, `quiz.js`: the practice papers and the "Find my level" quiz.
 - `pages.js`: the DELF and Sounds pages.
+- `verbs.js`: the Verbs page. Regular -er, -ir and -re verbs in the present tense; add a verb to a list and its table and practice appear.
 - `guide.js`: François's pictures. His name is set here and in the greeting in `index.html`.
 - `index.html`: styles, page and app code.
 - `guide/`, `art/`, `covers/`: pictures. Crop them if you need to, but don't redraw them. Each print is used once on the whole site. `CHAPTER_ART` in `index.html` says which chapter page shows which print.

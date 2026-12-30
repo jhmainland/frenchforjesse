@@ -1,4 +1,4 @@
-// Volume V: Ready for B1 (B1.2). How a chapter is written is explained at the top of build.js.
+// Volume V: Speaking for yourself (B1). How a chapter is written is explained at the top of build.js.
 
 CH({ lv:5, tp:"Le monde du travail", en:"Working life",
 tip:["Formal French likes nouns. A headline or a report will say l'augmentation des prix where you would say les prix augmentent.","La fermeture du magasin a surpris tout le monde.","The closing of the shop surprised everyone."],

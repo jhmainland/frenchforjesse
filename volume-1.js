@@ -1,4 +1,4 @@
-// Volume I: Getting going (mid A1). How a chapter is written is explained at the top of build.js.
+// Volume I: Getting started (A1). How a chapter is written is explained at the top of build.js.
 
 CH({ lv:1, tp:"Je me présente", en:"Talking about yourself",
 tip:["French has two words where English says you. Use vous with adults you don't know, and tu with friends, family and children.","Vous êtes français, monsieur ?","Are you French, sir?"],

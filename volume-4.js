@@ -1,4 +1,4 @@
-// Volume IV: Into B1 (B1.1). How a chapter is written is explained at the top of build.js.
+// Volume IV: Heading out (A2 to B1). How a chapter is written is explained at the top of build.js.
 
 CH({ lv:4, tp:"À mon avis", en:"Giving your opinion",
 tip:["The subjunctive is a verb form that follows expressions of necessity, wish, feeling and doubt. You will nearly always see que just before it.","Il faut que je parte.","I have to go."],

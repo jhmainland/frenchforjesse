@@ -1,4 +1,4 @@
-// Volume III: Ready for the DELF (A2). How a chapter is written is explained at the top of build.js.
+// Volume III: Gaining confidence (A2). How a chapter is written is explained at the top of build.js.
 
 CH({ lv:3, tp:"Quand j'étais enfant", en:"Memories",
 tip:["The imparfait paints the background: how things were, what used to happen, how people felt. The passé composé says what happened next.","Il faisait beau. Nous avons mangé dehors.","The weather was fine. We ate outside."],

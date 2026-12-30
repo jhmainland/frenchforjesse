@@ -130,3 +130,38 @@ const verbAnswers = (g,w,t,p,who) => {const a=formText(verbForms(g,w,t)[p]),v=w.
   return[a]};
 // The words in front of a form: "je ", "j’", "que je ", "qu’il "... and nothing in the impératif.
 const verbLead = (t,who,form) => t===8?"":(t===7?(/^[aeiou]/.test(who)?"qu\u2019":"que "):"")+(who==="je"&&/^[aeiouhéèê]/.test(form)?"j\u2019":who+" ");
+
+/* ---------- The verb half of every drill ----------
+   Only verbs and tenses already taught come up. Places in the course are written chapter * 100 + lesson: 801 is Chapter 8, Lesson 1. */
+const TENSE_AT=[101,801,901,605,404,1101,1401,1302,601]; // in the order of TENSES
+const VERB_AT={"être":101,parler:102,habiter:102,avoir:105,vouloir:205,pouvoir:205,savoir:301,aller:401,faire:402,partir:406,sortir:406,dormir:406,courir:501,prendre:503,boire:503,arriver:504,finir:504,choisir:504,attendre:504,descendre:504,
+  "préférer":507,acheter:507,manger:507,commencer:507,appeler:507,payer:507,servir:507,lire:508,"écrire":508,dire:508,conduire:602,venir:604,devoir:703,ouvrir:706,rire:801,"réussir":801,vendre:801,voir:802,mettre:802,recevoir:802,mourir:803,"naître":803,croire:805,
+  "connaître":905,envoyer:1005,plaire:1005,vivre:1401,tenir:1602,craindre:1707,suivre:1901};
+// Regular verbs from the word lists that are drilled but have no table: "infinitive|English|place".
+const DRILL_ONLY="travailler|work|102;écouter|listen to|102;regarder|watch|102;chercher|look for|102;aimer|like, love|106;danser|dance|106;chanter|sing|106;commander|order|205;goûter|taste|206;porter|wear, carry|303;jouer|play|402;gagner|win|402;demander|ask|403;visiter|visit|404;inviter|invite|404;rencontrer|meet|404;rester|stay|404;préparer|prepare|503;monter|go up|504;rentrer|go home|504;ranger|tidy|504;répondre|answer|504;couper|cut|507;tourner|turn|601;traverser|cross|601;réserver|book|605;oublier|forget|606;louer|rent|606;remplir|fill|608;aider|help|703;fermer|close|706;trouver|find|801;perdre|lose|801;entrer|go in|803;tomber|fall|803;raconter|tell|806;grandir|grow up|901;entendre|hear|904;utiliser|use|906;donner|give|1005;montrer|show|1005;expliquer|explain|1005;décider|decide|1006;accepter|accept|1202;refuser|refuse|1202;réfléchir|think, reflect|1402;partager|share|1406;rendre|give back|1406;annoncer|announce|1503;vieillir|get older|1907;obéir|obey|2004"
+  .split(";").map(x=>{const [v,en,at]=x.split("|");return{g:VERBS.find(g=>g.end===v.slice(-2)),w:{v,en},at:+at}});
+WITH_ETRE.push("rester","monter","rentrer","entrer","tomber");
+const DRILL_VERBS=[...VERBS.flatMap(g=>g.verbs.map(w=>{if(!VERB_AT[w.v])throw Error("Say in VERB_AT where the course teaches "+w.v);return{g,w,at:VERB_AT[w.v]}})),...DRILL_ONLY];
+// Forms nobody says, such as "savoir" in the passé récent.
+const ODD={3:["être","avoir","savoir","connaître","devoir","pouvoir","vouloir","préférer","aimer","plaire","naître","mourir","habiter","vivre","aller","venir","rester"],4:["aimer","vouloir","préférer","naître"],8:["savoir","connaître","vouloir","préférer","plaire","naître","mourir","réussir","aimer","grandir","vieillir","tomber","recevoir","perdre","craindre","croire","habiter","vivre","devoir","pouvoir"]};
+const drillable=(x,t,now)=>{const v=x.w.v,irr=x.g.end==="irr";
+  if(x.at>now||(ODD[t]||[]).includes(v)||v==="naître"&&t!==1)return false;
+  if(t===1)return now>=803||!WITH_ETRE.includes(v)&&(now>=802||!irr);
+  if(t===2)return now>=902||v!=="être";
+  if(t===5)return !irr||now>=(["vouloir","savoir","envoyer","recevoir","devoir","tenir","courir","mourir"].includes(v)?1107:1102);
+  if(t===7)return !x.w.sj||now>=1303;
+  if(t===8)return !x.w.ip||v==="aller"||now>=705;
+  return true};
+// One typed question. label: the tense, when it has to be named.
+const verbQ=(g,w,t,p,who,label)=>{const A=verbAnswers(g,w,t,p,who),lead=verbLead(t,who,A[0]),start=t===7?"Il faut "+lead:lead&&lead[0].toUpperCase()+lead.slice(1),tail=(t===8?`, with ${who}`:"")+(label?`, ${label}`:"");
+  const q=[`${start}___${t===8?" !":""}  (${w.v}, to ${w.en}${tail})`,A[0]];q.alt=[...A,...A.map(a=>start+a),...A.map(a=>lead+a)];return q};
+/* The verb questions of one lesson, as [question, key]. i counts chapters from 0 and n lessons from 1. The newest tense comes first and most often,
+   then earlier ones. The lesson's own verbs are used when they can be, and every other question looks for an irregular verb. */
+const verbDrill=(i,n,count=5)=>{const now=(i+1)*100+n,l=les(i,n-1),own=UNITS[i].v.slice(l.from,l.to).map(v=>noArticle(v[0])),
+    T=TENSE_AT.map((a,t)=>[a,t]).filter(x=>x[0]<=now).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),first=T.length===1?count:Math.floor(TENSE_AT[T[0]]/100)===i+1?3:2,rest=T.slice(1),set=[],verbs=new Set(),asked=new Set();
+  for(let k=0;k<count;k++){const t=k<first?T[0]:rest[(i*3+n+k)%rest.length],all=DRILL_VERBS.filter(x=>drillable(x,t,now)),free=all.filter(x=>!verbs.has(x.w.v)),mine=free.filter(x=>own.includes(fold(x.w.v))),odd=free.filter(x=>x.g.end==="irr"),even=free.filter(x=>x.g.end!=="irr"),
+      L=mine.length?mine:k%2&&odd.length?odd:even.length?even:odd.length?odd:all,x=L[(i*11+n*7+k*5)%L.length],v=x.w.v,
+      P=t===8?[1,3,4]:v==="plaire"?[2,5]:v==="mourir"?(now===803?[2]:[2,5]):t===1&&now===803&&WITH_ETRE.includes(v)?[0,1,2]:[0,1,2,3,4,5],base=i+n*2+k;
+    for(let j=0;j<24;j++){const b=base+j,p=P[b%P.length],r=Math.floor(b/P.length)+i,third=now<400?["il","elle"]:["il","elle","on"],who=t===1&&now===803&&p===2?"il":["je","tu",third[r%third.length],"nous","vous",["ils","elles"][r%2]][p],key=`${v}-${t}-${who}`;
+      if(asked.has(key))continue;asked.add(key);verbs.add(v);set.push([verbQ(x.g,x.w,t,p,who,T.length>1?TENSES[t][0].toLowerCase():""),key]);break}}
+  return set};

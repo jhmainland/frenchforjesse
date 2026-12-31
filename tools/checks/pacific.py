@@ -23,7 +23,7 @@ with P() as p:
     S=lambda g,k:g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",K[k]);les=lambda n,k:json.loads(DB[n][k]['stringValue'])['les']
     def finish(g,k,l,u):g.evaluate("([k,l,v])=>{const s={...v,done:{},les:{},...JSON.parse(localStorage.getItem(k)||'{}')};s.les[l]=true;localStorage.setItem(k,JSON.stringify(s))}",[K[k],l,{'ord':2} if k=='fr' else {'v':3}]);go(g,u)
     for w in(1200,390):
-        g=dev(w,0);go(g,F);fits(g,'front');want(g.locator('.course').count()==3 and not g.locator('.me').count(),'before Firebase: three courses, no usernames');g.screenshot(path=f'/tmp/t/p{w}.png',full_page=True)
+        g=dev(w,0);go(g,F);fits(g,'front');want(g.locator('.course').count()==4 and not g.locator('.me').count(),'before Firebase: four courses, no usernames');g.screenshot(path=f'/tmp/t/p{w}.png',full_page=True)
         g.click('[data-go=fr]');g.wait_for_timeout(700);want('Learn French' in g.inner_text('nav') and 'Jesse' not in g.inner_text('body') and g.title()=='Learn French','general name',g.title());g.screenshot(path=f'/tmp/t/q{w}.png')
         go(g,FR);want('French for Jesse' in g.inner_text('h1'),'her own link')
         go(g,F);g.click('[data-go=tp]');g.wait_for_function('window.LTP?.side');g.wait_for_timeout(700);want('Lainim Tok Pisin' in g.inner_text('h1') and g.evaluate('LTP.side')=='en','tok pisin')
@@ -31,7 +31,7 @@ with P() as p:
         go(g,F);want('Pacifique' in g.inner_text('h1'),'remembers the language')
     a,c=dev(390),dev(1200);go(a,F);want(a.locator('#n').count() and not a.locator('.course').count(),'asks first');a.screenshot(path='/tmp/t/s390.png',full_page=True)
     def enter(g,m,n):g.click(f'#m-{m}');m=='new' and g.fill('#g','zoe');g.fill('#n',n);g.keyboard.press('Enter');g.wait_for_timeout(500)
-    enter(a,'in','zoe');want('no username' in M(a),'unknown');enter(a,'new','zoe');want('Hello Zoe!' in M(a) and 'Signed in as zoe' in M(a) and a.locator('.course').count()==3,'made');a.screenshot(path='/tmp/t/u390.png',full_page=True)
+    enter(a,'in','zoe');want('no username' in M(a),'unknown');enter(a,'new','zoe');want('Hello Zoe!' in M(a) and 'Signed in as zoe' in M(a) and a.locator('.course').count()==4,'made');a.screenshot(path='/tmp/t/u390.png',full_page=True)
     finish(a,'tpi','1-1',TP+'#course');finish(a,'fr','p1',FR+'#course');want(a.locator('#nav-out').is_visible(),'one sign-in for both');want(les('zoe','tpi')=={'1-1':True} and les('zoe','fr')=={'p1':True},'kept apart',DB['zoe'])
     go(c,FR);c.click('#mem-new');c.fill('#me-in','Zoe');c.keyboard.press('Enter');c.wait_for_timeout(200);want('first name too' in M(c),'asks for a first name');c.fill('#me-first','X');c.fill('#me-in','Zoe');c.keyboard.press('Enter');c.wait_for_timeout(500);want('already taken' in M(c),'taken in both')
     finish(c,'tpi','1-2',TP+'#course');go(c,F);enter(c,'in','zoe');want(S(c,'tpi')['les']=={'1-1':True,'1-2':True} and S(c,'fr')['les']=={'p1':True},'both arrive',S(c,'tpi'))

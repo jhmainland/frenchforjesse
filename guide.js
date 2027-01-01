@@ -19,6 +19,7 @@ const GUIDE_PIC = {
  wave: ["guide/wave.webp", 411, 457, "François the duck waving a wing"],
  read: ["guide/read.webp", 484, 446, "François the duck reading a French book"],
  head: ["guide/head.webp", 392, 480, "François the duck in close-up"],
+ sleep: ["guide/sleep.webp", 560, 353, "François the duck asleep with his head on his wing"],
  rest: ["guide/rest.webp", 582, 451, "François the duck resting on a mossy rock"],
  face: ["guide/face.webp", 200, 200, ""],
 };
